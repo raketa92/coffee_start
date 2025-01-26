@@ -21,6 +21,11 @@ class CreateOrder extends RemoteOrdersEvent {
   const CreateOrder(this.checkoutData);
 }
 
+class CheckOrderStatus extends RemoteOrdersEvent {
+  final String orderGuid;
+  const CheckOrderStatus(this.orderGuid);
+}
+
 class ConfirmSmsOrder extends RemoteOrdersEvent {
   final String sms;
   final String orderNumber;

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:coffee_start/core/constants/constants.dart';
 import 'package:coffee_start/core/utils/formatters.dart';
 import 'package:coffee_start/core/widgets/cart_product_list.dart';
 import 'package:coffee_start/features/orders/domain/entities/order.dart';
@@ -20,14 +21,17 @@ class OrderDetails extends StatefulWidget {
 class _OrderDetailsState extends State<OrderDetails>
     with TickerProviderStateMixin {
   late OrderEntity order;
+  late OrderStatuses orderStatus;
   late AnimationController _animationController;
   late Animation<Offset> _slideAnimation;
   bool _isTipVisible = false;
+  bool _isUpdated = false;
 
   @override
   void initState() {
     super.initState();
     order = widget.order;
+    orderStatus = widget.order.status;
 
     _animationController = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 500));
@@ -61,7 +65,7 @@ class _OrderDetailsState extends State<OrderDetails>
 
     Future.delayed(const Duration(seconds: 3), () {
       if (mounted && _isTipVisible) {
-        _animationController.reverse(); // Slide the tip back to the right
+        _animationController.reverse();
       }
     });
   }
@@ -79,15 +83,14 @@ class _OrderDetailsState extends State<OrderDetails>
       });
     }
 
-    context.read<RemoteOrdersBloc>().add(GetOrder(order.orderNumber!));
-
+    context.read<RemoteOrdersBloc>().add(CheckOrderStatus(order.guid));
     await Future.delayed(const Duration(seconds: 1));
 
-    // if (mounted) {
-    //   setState(() {
-    //     // order = order.copy
-    //   });
-    // }
+    if (mounted) {
+      setState(() {
+        _isUpdated = true;
+      });
+    }
   }
 
   @override
@@ -98,12 +101,18 @@ class _OrderDetailsState extends State<OrderDetails>
       appBar: AppBar(
         title: const Text('Order Details'),
         centerTitle: true,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.pop(context, true);
+          },
+        ),
       ),
       body: BlocConsumer<RemoteOrdersBloc, RemoteOrdersState>(
           listener: (context, state) {
-        if (state is RemoteOrderLoaded) {
+        if (state is RemoteOrderStatusCheckCompleted) {
           setState(() {
-            order = state.order;
+            orderStatus = state.status;
           });
         } else if (state is RemoteOrderError) {
           ScaffoldMessenger.of(context)
@@ -128,7 +137,7 @@ class _OrderDetailsState extends State<OrderDetails>
                   Text('Total Price: ${order.totalPrice} TMT',
                       style: const TextStyle(fontSize: 18)),
                   const SizedBox(height: 10),
-                  Text('Status: ${getOrderStatus(order.status)}',
+                  Text('Status: ${getOrderStatus(orderStatus)}',
                       style: const TextStyle(fontSize: 18)),
                   const SizedBox(height: 20),
                   const Text('Order Items:',

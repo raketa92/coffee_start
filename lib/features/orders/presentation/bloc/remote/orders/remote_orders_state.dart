@@ -55,6 +55,24 @@ final class OrderCreated extends RemoteOrdersState {
   List<Object> get props => [orderId];
 }
 
+final class RemoteOrderStatusCheckLoading extends RemoteOrdersState {}
+
+final class RemoteOrderStatusCheckCompleted extends RemoteOrdersState {
+  final OrderStatuses status;
+  const RemoteOrderStatusCheckCompleted(this.status);
+
+  @override
+  List<Object> get props => [status];
+}
+
+final class RemoteOrderStatusCheckError extends RemoteOrdersState {
+  final DioException error;
+  const RemoteOrderStatusCheckError(this.error);
+
+  @override
+  List<Object> get props => [error];
+}
+
 final class CardPaymentOrderCreated extends RemoteOrdersState {
   final String paymentUrl;
   const CardPaymentOrderCreated(this.paymentUrl);

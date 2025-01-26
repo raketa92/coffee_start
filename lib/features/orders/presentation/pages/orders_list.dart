@@ -139,13 +139,23 @@ class OrderListItem extends StatelessWidget {
         ],
       ),
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => OrderDetails(order: order),
-          ),
-        );
+        _navigateToOrderDetails(context);
       },
     );
+  }
+
+  Future<void> _navigateToOrderDetails(BuildContext context) async {
+    final isUpdated = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => OrderDetails(order: order),
+      ),
+    );
+
+    if (!context.mounted) return;
+
+    if (isUpdated == true) {
+      context.read<RemoteOrdersBloc>().add(const GetOrders());
+    }
   }
 }

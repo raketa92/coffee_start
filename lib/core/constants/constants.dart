@@ -14,8 +14,11 @@ class PaymentMethods {
 
 enum OrderStatuses {
   pending,
+  waitingClientApproval,
+  inProgress,
+  onDelivery,
   completed,
   canceled,
-  inProgress,
-  waitingClientApproval
+  rejected,
+  unknownStatus,
 }

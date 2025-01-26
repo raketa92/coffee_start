@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:coffee_start/core/api_service/api_service.dart';
 import 'package:coffee_start/core/resources/data_state.dart';
+import 'package:coffee_start/features/orders/data/datasource/dto/check_order_dto.dart';
 import 'package:coffee_start/features/orders/data/datasource/dto/create_order_dto.dart';
 import 'package:coffee_start/features/orders/data/datasource/orders_api_service.dart';
 import 'package:coffee_start/features/orders/domain/entities/order.dart';
@@ -57,6 +58,25 @@ class OrderRepositoryImpl implements OrderRepository {
       final httpResponse = await _ordersApiService.getOrder(orderNumber);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data.result[0]);
+      } else {
+        return DataFailed(DioException(
+            error: httpResponse.response.statusMessage,
+            response: httpResponse.response,
+            type: DioExceptionType.badResponse,
+            requestOptions: httpResponse.response.requestOptions));
+      }
+    } on DioException catch (e) {
+      return DataFailed(e);
+    }
+  }
+
+  @override
+  Future<DataState<CheckOrderResponseDto>> checkOrderStatus(
+      String orderGuid) async {
+    try {
+      final httpResponse = await _ordersApiService.checkOrderStatus(orderGuid);
+      if (httpResponse.response.statusCode == HttpStatus.ok) {
+        return DataSuccess(httpResponse.data.result);
       } else {
         return DataFailed(DioException(
             error: httpResponse.response.statusMessage,

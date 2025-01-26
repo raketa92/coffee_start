@@ -6,17 +6,20 @@ part of 'shops_api_service.dart';
 // RetrofitGenerator
 // **************************************************************************
 
-// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers
+// ignore_for_file: unnecessary_brace_in_string_interps,no_leading_underscores_for_local_identifiers,unused_element
 
 class _ShopsApiService implements ShopsApiService {
   _ShopsApiService(
     this._dio, {
     this.baseUrl,
+    this.errorLogger,
   });
 
   final Dio _dio;
 
   String? baseUrl;
+
+  final ParseErrorLogger? errorLogger;
 
   @override
   Future<HttpResponse<ApiResponseList<ShopModel>>> getShops() async {
@@ -24,7 +27,7 @@ class _ShopsApiService implements ShopsApiService {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<ApiResponseList<ShopModel>>>(Options(
       method: 'GET',
       headers: _headers,
@@ -40,12 +43,19 @@ class _ShopsApiService implements ShopsApiService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = ApiResponseList<ShopModel>.fromJson(
-      _result.data!,
-      (json) => ShopModel.fromJson(json as Map<String, dynamic>),
-    );
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponseList<ShopModel> _value;
+    try {
+      _value = ApiResponseList<ShopModel>.fromJson(
+        _result.data!,
+        (json) => ShopModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 
@@ -55,7 +65,7 @@ class _ShopsApiService implements ShopsApiService {
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _result = await _dio.fetch<Map<String, dynamic>>(
+    final _options =
         _setStreamType<HttpResponse<ApiResponse<ShopModel>>>(Options(
       method: 'GET',
       headers: _headers,
@@ -71,12 +81,19 @@ class _ShopsApiService implements ShopsApiService {
                 baseUrl: _combineBaseUrls(
               _dio.options.baseUrl,
               baseUrl,
-            ))));
-    final value = ApiResponse<ShopModel>.fromJson(
-      _result.data!,
-      (json) => ShopModel.fromJson(json as Map<String, dynamic>),
-    );
-    final httpResponse = HttpResponse(value, _result);
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponse<ShopModel> _value;
+    try {
+      _value = ApiResponse<ShopModel>.fromJson(
+        _result.data!,
+        (json) => ShopModel.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
     return httpResponse;
   }
 

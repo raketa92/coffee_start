@@ -23,7 +23,7 @@ class OrderEntity extends Equatable {
       required this.date});
 
   @override
-  List<Object?> get props => [guid, shopName, totalPrice, rating];
+  List<Object?> get props => [guid, shopName, totalPrice, rating, status];
 
   factory OrderEntity.fromJson(Map<String, dynamic> json) {
     var productsFromJson = json['products'] as List;

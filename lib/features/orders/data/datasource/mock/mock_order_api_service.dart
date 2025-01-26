@@ -1,6 +1,7 @@
 import 'package:coffee_start/core/api_response/api_response.dart';
 import 'package:coffee_start/core/constants/constants.dart';
 import 'package:coffee_start/features/cart/domain/entities/cart_item.dart';
+import 'package:coffee_start/features/orders/data/datasource/dto/check_order_dto.dart';
 import 'package:coffee_start/features/orders/data/datasource/dto/create_order_dto.dart';
 import 'package:coffee_start/features/orders/data/datasource/orders_api_service.dart';
 import 'package:coffee_start/features/orders/data/models/orders.dart';
@@ -109,6 +110,13 @@ class MockOrdersApiService implements OrdersApiService {
   Future<HttpResponse<ApiResponseList<OrderModel>>> getOrder(
       String categoryGuid) {
     // TODO: implement getOrder
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<HttpResponse<ApiResponse<CheckOrderResponseDto>>> checkOrderStatus(
+      String orderNumber) {
+    // TODO: implement checkOrderStatus
     throw UnimplementedError();
   }
 }

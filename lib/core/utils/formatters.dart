@@ -36,7 +36,17 @@ String getOrderStatus(OrderStatuses status) {
       return 'in progress';
     case OrderStatuses.waitingClientApproval:
       return 'waiting client approval';
+    case OrderStatuses.onDelivery:
+      return 'on delivery';
+    case OrderStatuses.rejected:
+      return 'rejected';
     default:
       return 'unknown status';
   }
+}
+
+OrderStatuses stringToOrderStatus(String status) {
+  return OrderStatuses.values.firstWhere(
+      (item) => item.toString().split(".").last == status,
+      orElse: () => OrderStatuses.unknownStatus);
 }
