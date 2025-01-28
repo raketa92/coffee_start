@@ -96,3 +96,11 @@ final class OrderSmsConfirmError extends RemoteOrdersState {
   @override
   List<Object> get props => [error];
 }
+
+final class RemoteOrderGuidsLoaded extends RemoteOrdersState {
+  final List<String> orderGuids;
+  const RemoteOrderGuidsLoaded(this.orderGuids);
+
+  @override
+  List<Object> get props => [orderGuids];
+}

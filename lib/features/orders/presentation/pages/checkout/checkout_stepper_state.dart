@@ -15,15 +15,15 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-class CheckoutStepperState extends StatefulWidget {
+class CheckoutStepperView extends StatefulWidget {
   final String shopGuid;
-  const CheckoutStepperState({super.key, required this.shopGuid});
+  const CheckoutStepperView({super.key, required this.shopGuid});
 
   @override
-  State<CheckoutStepperState> createState() => _CheckoutStepperStateState();
+  State<CheckoutStepperView> createState() => _CheckoutStepperViewState();
 }
 
-class _CheckoutStepperStateState extends State<CheckoutStepperState> {
+class _CheckoutStepperViewState extends State<CheckoutStepperView> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   int stepsCount = 3;
   @override

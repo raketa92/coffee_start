@@ -45,19 +45,22 @@ class CreateOrderDto {
 }
 
 class CreateOrderResponseDto {
+  String guid;
   String orderNumber;
   String status;
   double totalPrice;
   String? formUrl;
 
   CreateOrderResponseDto(
-      {required this.orderNumber,
+      {required this.guid,
+      required this.orderNumber,
       required this.status,
       required this.totalPrice,
       this.formUrl});
 
   factory CreateOrderResponseDto.fromJson(Map<String, dynamic> json) {
     return CreateOrderResponseDto(
+        guid: json['guid'],
         orderNumber: json['orderNumber'],
         status: json['status'],
         totalPrice: json['totalPrice'] is String

@@ -126,15 +126,19 @@ class OrderListItem extends StatelessWidget {
             'Total: ${order.totalPrice.toStringAsFixed(2)} TMT (${getOrderStatus(order.status)})',
             style: TextStyle(
               fontSize: 16,
+              fontWeight: FontWeight.bold,
               color: order.status == OrderStatuses.completed
                   ? Colors.green
-                  : Colors.grey,
+                  : Colors.black54,
             ),
           ),
           const SizedBox(height: 4), // Add some space
           Text(
             'Date: $formattedDate',
-            style: const TextStyle(color: Colors.black54, fontSize: 15),
+            style: const TextStyle(
+                color: Colors.black54,
+                fontWeight: FontWeight.bold,
+                fontSize: 15),
           ),
         ],
       ),

@@ -55,7 +55,7 @@ class AppRoutes {
 
       case checkoutRoute:
         final String shopGuid = settings.arguments as String;
-        return _materialRoute(CheckoutStepperState(shopGuid: shopGuid));
+        return _materialRoute(CheckoutStepperView(shopGuid: shopGuid));
 
       case cardsRoute:
         return _materialRoute(const CardsList());

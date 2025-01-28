@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:coffee_start/core/constants/storage_keys.dart';
 import 'package:coffee_start/features/orders/domain/entities/checkout.dart';
 import 'package:equatable/equatable.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -121,17 +122,17 @@ class LocalCheckoutBloc extends Bloc<LocalCheckoutEvent, LocalCheckoutState>
   Future<void> _saveData(CheckoutData checkoutData, int currentStep) async {
     final dataMap = {'checkoutData': checkoutData, 'currentStep': currentStep};
     final jsonString = jsonEncode(dataMap);
-    final key = 'checkoutDataStorageKey${checkoutData.shopGuid}';
+    final key = checkoutDataStorageKey(checkoutData.shopGuid);
     await storage.write(key, jsonString);
   }
 
   Future<void> _removeData(String shopGuid) async {
-    final key = 'checkoutDataStorageKey$shopGuid';
+    final key = checkoutDataStorageKey(shopGuid);
     await storage.delete(key);
   }
 
   Future<Map<String, dynamic>?> _loadData(String shopGuid) async {
-    final key = 'checkoutDataStorageKey$shopGuid';
+    final key = checkoutDataStorageKey(shopGuid);
     final jsonString = storage.read(key);
     if (jsonString != null) {
       final dataMap = json.decode(jsonString) as Map<String, dynamic>;

@@ -48,7 +48,7 @@ class MainApp extends StatelessWidget {
           create: (context) => sl<CardLocalBloc>()..add(const GetCards()),
         ),
         BlocProvider<RemoteOrdersBloc>(
-          create: (context) => sl<RemoteOrdersBloc>()..add(const GetOrders()),
+          create: (context) => sl<RemoteOrdersBloc>(),
         ),
       ],
       child: MaterialApp(

@@ -14,6 +14,11 @@ abstract class OrdersApiService {
   @GET('/order')
   Future<HttpResponse<ApiResponseList<OrderModel>>> getOrders();
 
+  @GET('/order/guids')
+  Future<HttpResponse<ApiResponseList<OrderModel>>> getOrdersByGuid({
+    @Query("orderGuids") required String orderGuids,
+  });
+
   @GET('/order')
   Future<HttpResponse<ApiResponseList<OrderModel>>> getOrder(
       @Query("orderNumbers") String orderNumber);

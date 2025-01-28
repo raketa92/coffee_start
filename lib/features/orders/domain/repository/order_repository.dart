@@ -4,7 +4,7 @@ import 'package:coffee_start/features/orders/data/datasource/dto/create_order_dt
 import 'package:coffee_start/features/orders/domain/entities/order.dart';
 
 abstract class OrderRepository {
-  Future<DataState<List<OrderEntity>>> getOrders();
+  Future<DataState<List<OrderEntity>>> getOrders({List<String>? orderGuids});
   Future<DataState<CreateOrderResponseDto>> createOrder(
       CreateOrderDto createOrderDto);
   Future<DataState<OrderEntity>> getOrder(String orderNumber);

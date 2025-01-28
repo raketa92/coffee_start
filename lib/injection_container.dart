@@ -103,7 +103,7 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<CardLocalBloc>(
       () => CardLocalBloc(sl(), sl(), sl(), sl()));
   sl.registerFactory<RemoteOrdersBloc>(
-      () => RemoteOrdersBloc(sl(), sl(), sl(), sl()));
+      () => RemoteOrdersBloc(storage, sl(), sl(), sl(), sl()));
   sl.registerFactory<LocalCheckoutBloc>(() => LocalCheckoutBloc(storage));
 
   sl.registerSingleton<GetCategoriesUseCase>(GetCategoriesUseCase(sl()));

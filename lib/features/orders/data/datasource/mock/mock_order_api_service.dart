@@ -15,7 +15,7 @@ class MockOrdersApiService implements OrdersApiService {
       CreateOrderDto createOrderDto) async {
     final String orderId = DateTime.now().microsecondsSinceEpoch.toString();
     final result = CreateOrderResponseDto(
-        orderNumber: orderId, status: "a", totalPrice: 12);
+        guid: orderId, orderNumber: orderId, status: "a", totalPrice: 12);
     return HttpResponse(
         result as ApiResponse<CreateOrderResponseDto>,
         Response(
@@ -25,7 +25,8 @@ class MockOrdersApiService implements OrdersApiService {
   }
 
   @override
-  Future<HttpResponse<ApiResponseList<OrderModel>>> getOrders() async {
+  Future<HttpResponse<ApiResponseList<OrderModel>>> getOrders(
+      {String? orderGuids}) async {
     final String orderId = DateTime.now().microsecondsSinceEpoch.toString();
     final String orderId2 = DateTime.now().microsecondsSinceEpoch.toString();
     final List<OrderModel> orders = [
@@ -117,6 +118,13 @@ class MockOrdersApiService implements OrdersApiService {
   Future<HttpResponse<ApiResponse<CheckOrderResponseDto>>> checkOrderStatus(
       String orderNumber) {
     // TODO: implement checkOrderStatus
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<HttpResponse<ApiResponseList<OrderModel>>> getOrdersByGuid(
+      {required String orderGuids}) {
+    // TODO: implement getOrdersByGuid
     throw UnimplementedError();
   }
 }

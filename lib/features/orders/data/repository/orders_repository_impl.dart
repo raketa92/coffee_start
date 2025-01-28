@@ -1,13 +1,16 @@
 import 'dart:io';
 
+import 'package:coffee_start/core/api_response/api_response.dart';
 import 'package:coffee_start/core/api_service/api_service.dart';
 import 'package:coffee_start/core/resources/data_state.dart';
 import 'package:coffee_start/features/orders/data/datasource/dto/check_order_dto.dart';
 import 'package:coffee_start/features/orders/data/datasource/dto/create_order_dto.dart';
 import 'package:coffee_start/features/orders/data/datasource/orders_api_service.dart';
+import 'package:coffee_start/features/orders/data/models/orders.dart';
 import 'package:coffee_start/features/orders/domain/entities/order.dart';
 import 'package:coffee_start/features/orders/domain/repository/order_repository.dart';
 import 'package:dio/dio.dart';
+import 'package:retrofit/retrofit.dart';
 
 class OrderRepositoryImpl implements OrderRepository {
   final OrdersApiService _ordersApiService;
@@ -16,9 +19,18 @@ class OrderRepositoryImpl implements OrderRepository {
       : _ordersApiService = ApiServiceFactory.ordersApiService;
 
   @override
-  Future<DataState<List<OrderEntity>>> getOrders() async {
+  Future<DataState<List<OrderEntity>>> getOrders(
+      {List<String>? orderGuids}) async {
     try {
-      final httpResponse = await _ordersApiService.getOrders();
+      HttpResponse<ApiResponseList<OrderModel>> httpResponse;
+
+      if (orderGuids != null && orderGuids.isNotEmpty) {
+        httpResponse = await _ordersApiService.getOrdersByGuid(
+            orderGuids: orderGuids.join(','));
+      } else {
+        httpResponse = await _ordersApiService.getOrders();
+      }
+
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         return DataSuccess(httpResponse.data.result);
       } else {
