@@ -1,6 +1,10 @@
+import 'package:coffee_start/features/auth/presentation/pages/account_menu.dart';
+import 'package:coffee_start/features/auth/presentation/pages/sign_in.dart';
+import 'package:coffee_start/features/auth/presentation/pages/sign_up.dart';
 import 'package:coffee_start/features/card/presentation/pages/cards_list.dart';
 import 'package:coffee_start/features/cart/presentation/pages/cart_items_list.dart';
 import 'package:coffee_start/features/home/main_layout.dart';
+import 'package:coffee_start/features/onboarding/presentation/pages/onboarding.dart';
 import 'package:coffee_start/features/orders/domain/entities/order.dart';
 import 'package:coffee_start/features/orders/presentation/pages/checkout/checkout_stepper_state.dart';
 import 'package:coffee_start/features/orders/presentation/pages/order_details.dart';
@@ -60,8 +64,17 @@ class AppRoutes {
       case cardsRoute:
         return _materialRoute(const CardsList());
 
-      // case orderCompleteRoute:
-      //   return _materialRoute(const OrderCompletePage());
+      case onboardingRoute:
+        return _materialRoute(const OnboardingPage());
+
+      case signInRoute:
+        return _materialRoute(const SignInPage());
+
+      case signUpRoute:
+        return _materialRoute(const SignUpPage());
+
+      case accountMenuRoute:
+        return _materialRoute(const AccountMenuPage());
 
       default:
         return _materialRoute(const MainLayout());

@@ -1,5 +1,8 @@
 import 'package:coffee_start/config/routes/app_routes.dart';
 import 'package:coffee_start/config/theme/app_theme.dart';
+import 'package:coffee_start/core/constants/routes.dart';
+import 'package:coffee_start/core/constants/storage_keys.dart';
+import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
 import 'package:coffee_start/features/card/presentation/bloc/local/card/card_local_bloc.dart';
 import 'package:coffee_start/features/cart/presentation/bloc/local/cart_items/cart_items_local_bloc.dart';
 import 'package:coffee_start/features/categories/presentation/remote/bloc/remote_category_bloc.dart';
@@ -10,15 +13,33 @@ import 'package:coffee_start/features/products/presentation/bloc/remote/popular_
 import 'package:coffee_start/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDependencies();
-  runApp(const MainApp());
+
+  final prefs = await SharedPreferences.getInstance();
+  final bool isFirstTime = prefs.getBool(firstTimeKey) ?? true;
+  final bool isGuest = prefs.getBool(isGuestKey) ?? false;
+  final bool isLoggedIn = prefs.getBool(loggedInKey) ?? false;
+
+  runApp(MainApp(
+    isFirstTime: isFirstTime,
+    isLoggedIn: isLoggedIn,
+    isGuest: isGuest,
+  ));
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  final bool isFirstTime;
+  final bool isGuest;
+  final bool isLoggedIn;
+  const MainApp(
+      {super.key,
+      required this.isFirstTime,
+      required this.isLoggedIn,
+      required this.isGuest});
 
   @override
   Widget build(BuildContext context) {
@@ -50,12 +71,26 @@ class MainApp extends StatelessWidget {
         BlocProvider<RemoteOrdersBloc>(
           create: (context) => sl<RemoteOrdersBloc>(),
         ),
+        BlocProvider<AuthBloc>(
+          create: (context) => sl<AuthBloc>(),
+        ),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: theme(),
+        initialRoute: _getInitialRoute(),
         onGenerateRoute: AppRoutes.onGenerateRoutes,
       ),
     );
+  }
+
+  String _getInitialRoute() {
+    if (isLoggedIn || isGuest) {
+      return homeRoute;
+    } else if (isFirstTime) {
+      return onboardingRoute;
+    } else {
+      return signInRoute;
+    }
   }
 }

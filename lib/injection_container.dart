@@ -1,3 +1,12 @@
+import 'package:coffee_start/features/auth/data/datasource/auth_api_service.dart';
+import 'package:coffee_start/features/auth/data/repository/auth_repository_impl.dart';
+import 'package:coffee_start/features/auth/domain/repository/auth_repository.dart';
+import 'package:coffee_start/features/auth/domain/usecases/logout.dart';
+import 'package:coffee_start/features/auth/domain/usecases/refresh_token.dart';
+import 'package:coffee_start/features/auth/domain/usecases/save_tokens.dart';
+import 'package:coffee_start/features/auth/domain/usecases/sign_in.dart';
+import 'package:coffee_start/features/auth/domain/usecases/sign_up.dart';
+import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
 import 'package:coffee_start/features/card/data/repository/card_repository_local_impl.dart';
 import 'package:coffee_start/features/card/domain/repository/card_repository_local.dart';
 import 'package:coffee_start/features/card/domain/usecases/add_card.dart';
@@ -65,12 +74,14 @@ Future<void> initializeDependencies() async {
   final storage = HydratedBloc.storage = await HydratedStorage.build(
     storageDirectory: await getApplicationDocumentsDirectory(),
   );
+
   sl.registerSingleton<Dio>(Dio());
 
   sl.registerSingleton<CategoriesApiService>(CategoriesApiService(sl()));
   sl.registerSingleton<ProductsApiService>(ProductsApiService(sl()));
   sl.registerSingleton<ShopsApiService>(ShopsApiService(sl()));
   sl.registerSingleton<OrdersApiService>(OrdersApiService(sl()));
+  sl.registerSingleton<AuthApiService>(AuthApiService(sl()));
 
   sl.registerSingleton<ProductRepository>(ProductRepositoryImpl());
   sl.registerSingleton<CategoryRepository>(CategoryRepositoryImpl());
@@ -82,6 +93,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<CardRepositoryLocal>(
       CardRepositoryLocalImpl(storage: storage));
   sl.registerSingleton<OrderRepository>(OrderRepositoryImpl());
+  sl.registerSingleton<AuthRepository>(AuthRepositoryImpl());
 
   sl.registerFactory<RemoteCategoryBloc>(() => RemoteCategoryBloc(sl()));
   sl.registerFactory<RemoteProductBloc>(() => RemoteProductBloc(sl()));
@@ -105,6 +117,13 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<RemoteOrdersBloc>(
       () => RemoteOrdersBloc(storage, sl(), sl(), sl(), sl()));
   sl.registerFactory<LocalCheckoutBloc>(() => LocalCheckoutBloc(storage));
+  sl.registerFactory<AuthBloc>(() => AuthBloc(
+        sl(),
+        sl(),
+        sl(),
+        sl(),
+        sl(),
+      ));
 
   sl.registerSingleton<GetCategoriesUseCase>(GetCategoriesUseCase(sl()));
   sl.registerSingleton<GetProductsUseCase>(GetProductsUseCase(sl()));
@@ -134,4 +153,9 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<GetOrderUseCase>(GetOrderUseCase(sl()));
   sl.registerSingleton<CheckOrderStatusUseCase>(CheckOrderStatusUseCase(sl()));
   sl.registerSingleton<CreateOrdersUseCase>(CreateOrdersUseCase(sl()));
+  sl.registerSingleton<LogoutUseCase>(LogoutUseCase(sl()));
+  sl.registerSingleton<RefreshTokenUseCase>(RefreshTokenUseCase(sl()));
+  sl.registerSingleton<SaveTokensUseCase>(SaveTokensUseCase(sl()));
+  sl.registerSingleton<SignInUseCase>(SignInUseCase(sl()));
+  sl.registerSingleton<SignUpUseCase>(SignUpUseCase(sl()));
 }

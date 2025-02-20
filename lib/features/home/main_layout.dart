@@ -54,10 +54,35 @@ class _MainLayoutState extends State<MainLayout> {
     return AppBar(
       title: Text(_titles[_selectedIndex]),
       actions: [
-        IconButton(
-            onPressed: () => {},
-            icon: const Icon(Icons.supervised_user_circle_outlined))
+        _buildIconButton(Icons.notifications_none_rounded, () {}),
+        _buildIconButton(Icons.person_outline_outlined, () {
+          Navigator.pushNamed(context, accountMenuRoute);
+        }),
       ],
+    );
+  }
+
+  _buildIconButton(IconData icon, VoidCallback onPressed) {
+    return Align(
+      alignment: Alignment.center,
+      child: Container(
+        padding: const EdgeInsets.all(4),
+        margin: const EdgeInsets.only(right: 8),
+        decoration: BoxDecoration(
+          border: Border.all(width: 1, color: Colors.blueGrey),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: IconButton(
+          onPressed: onPressed,
+          icon: Icon(
+            icon,
+            color: Colors.blue,
+          ),
+          iconSize: 20,
+          constraints: const BoxConstraints(),
+          padding: EdgeInsets.zero,
+        ),
+      ),
     );
   }
 

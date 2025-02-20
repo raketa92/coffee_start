@@ -1,0 +1,10 @@
+part of 'auth_bloc.dart';
+
+@freezed
+class AuthEvent with _$AuthEvent {
+  const factory AuthEvent.started() = _Started;
+  const factory AuthEvent.signUp(SignUpDto signUpDto) = _SignUp;
+  const factory AuthEvent.signIn(SignInDto signInDto) = _SignIn;
+  const factory AuthEvent.refreshToken(String refreshToken) = _RefreshToken;
+  const factory AuthEvent.logout() = _Logout;
+}
