@@ -1,3 +1,4 @@
+import 'package:coffee_start/features/banner/presentation/pages/banner.dart';
 import 'package:coffee_start/features/categories/presentation/pages/categories.dart';
 import 'package:coffee_start/features/products/presentation/pages/new_products_list.dart';
 import 'package:coffee_start/features/products/presentation/pages/popular_products_list.dart';
@@ -24,6 +25,10 @@ class _HomeState extends State<Home> {
       child: SingleChildScrollView(
         child: Column(
           children: [
+            const HomeBanner(),
+            const SizedBox(
+              height: 8,
+            ),
             Categories(
               selectedCategory: _selectedCategory,
             ),

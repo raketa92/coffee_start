@@ -3,6 +3,7 @@ import 'package:coffee_start/config/theme/app_theme.dart';
 import 'package:coffee_start/core/constants/routes.dart';
 import 'package:coffee_start/core/constants/storage_keys.dart';
 import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
+import 'package:coffee_start/features/banner/presentation/bloc/remote/banner_bloc.dart';
 import 'package:coffee_start/features/card/presentation/bloc/local/card/card_local_bloc.dart';
 import 'package:coffee_start/features/cart/presentation/bloc/local/cart_items/cart_items_local_bloc.dart';
 import 'package:coffee_start/features/categories/presentation/remote/bloc/remote_category_bloc.dart';
@@ -73,6 +74,10 @@ class MainApp extends StatelessWidget {
         ),
         BlocProvider<AuthBloc>(
           create: (context) => sl<AuthBloc>(),
+        ),
+        BlocProvider<BannerBloc>(
+          create: (context) =>
+              sl<BannerBloc>()..add(const BannerEvent.getBanners()),
         ),
       ],
       child: MaterialApp(

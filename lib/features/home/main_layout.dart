@@ -1,5 +1,5 @@
 import 'package:coffee_start/core/constants/routes.dart';
-import 'package:coffee_start/core/widgets/google_navbar.dart';
+import 'package:coffee_start/core/widgets/bottom_navbar.dart';
 import 'package:coffee_start/features/cart/presentation/pages/cart_items_list.dart';
 import 'package:coffee_start/features/home/home.dart';
 import 'package:coffee_start/features/products/presentation/pages/products_liked.dart';
@@ -45,7 +45,8 @@ class _MainLayoutState extends State<MainLayout> {
       appBar: _buildAppBar(context),
       drawer: _buildDrawer(context),
       body: _buildBody(),
-      bottomNavigationBar: GoogleBottomNavigation(
+      // bottomNavigationBar: BottomNavBar(),
+      bottomNavigationBar: CoffeeBottomNavBar(
           onItemTapped: _onItemTapped, selectedIndex: _selectedIndex),
     );
   }

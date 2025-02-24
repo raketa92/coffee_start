@@ -7,6 +7,11 @@ import 'package:coffee_start/features/auth/domain/usecases/save_tokens.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_in.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_up.dart';
 import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
+import 'package:coffee_start/features/banner/data/datasource/remote/banner_api_service.dart';
+import 'package:coffee_start/features/banner/data/repository/banner_repository_impl.dart';
+import 'package:coffee_start/features/banner/domain/repository/banner_repository.dart';
+import 'package:coffee_start/features/banner/domain/usecases/get_banners.dart';
+import 'package:coffee_start/features/banner/presentation/bloc/remote/banner_bloc.dart';
 import 'package:coffee_start/features/card/data/repository/card_repository_local_impl.dart';
 import 'package:coffee_start/features/card/domain/repository/card_repository_local.dart';
 import 'package:coffee_start/features/card/domain/usecases/add_card.dart';
@@ -82,6 +87,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<ShopsApiService>(ShopsApiService(sl()));
   sl.registerSingleton<OrdersApiService>(OrdersApiService(sl()));
   sl.registerSingleton<AuthApiService>(AuthApiService(sl()));
+  sl.registerSingleton<BannerApiService>(BannerApiService(sl()));
 
   sl.registerSingleton<ProductRepository>(ProductRepositoryImpl());
   sl.registerSingleton<CategoryRepository>(CategoryRepositoryImpl());
@@ -94,6 +100,7 @@ Future<void> initializeDependencies() async {
       CardRepositoryLocalImpl(storage: storage));
   sl.registerSingleton<OrderRepository>(OrderRepositoryImpl());
   sl.registerSingleton<AuthRepository>(AuthRepositoryImpl());
+  sl.registerSingleton<BannerRepository>(BannerRepositoryImpl());
 
   sl.registerFactory<RemoteCategoryBloc>(() => RemoteCategoryBloc(sl()));
   sl.registerFactory<RemoteProductBloc>(() => RemoteProductBloc(sl()));
@@ -124,6 +131,7 @@ Future<void> initializeDependencies() async {
         sl(),
         sl(),
       ));
+  sl.registerFactory<BannerBloc>(() => BannerBloc(sl()));
 
   sl.registerSingleton<GetCategoriesUseCase>(GetCategoriesUseCase(sl()));
   sl.registerSingleton<GetProductsUseCase>(GetProductsUseCase(sl()));
@@ -158,4 +166,5 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<SaveTokensUseCase>(SaveTokensUseCase(sl()));
   sl.registerSingleton<SignInUseCase>(SignInUseCase(sl()));
   sl.registerSingleton<SignUpUseCase>(SignUpUseCase(sl()));
+  sl.registerSingleton<GetBannersUseCase>(GetBannersUseCase(sl()));
 }
