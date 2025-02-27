@@ -7,6 +7,8 @@ import 'package:coffee_start/features/auth/domain/usecases/refresh_token.dart';
 import 'package:coffee_start/features/auth/domain/usecases/save_tokens.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_in.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_up.dart';
+import 'package:coffee_start/features/user/data/model/user.dart';
+import 'package:coffee_start/features/user/domain/entities/user.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 
@@ -14,7 +16,7 @@ part 'auth_event.dart';
 part 'auth_state.dart';
 part 'auth_bloc.freezed.dart';
 
-class AuthBloc extends Bloc<AuthEvent, AuthState> with HydratedMixin {
+class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
   final SignUpUseCase _signUpUseCase;
   final SignInUseCase _signInUseCase;
   final LogoutUseCase _logoutUseCase;
@@ -40,18 +42,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with HydratedMixin {
             refreshToken: dataState.data!.refreshToken);
         await _saveTokensUseCase(params: tokens);
 
-        emit(AuthState.authenticated(
-          guid: userData.guid,
-          phone: userData.phone,
-          gender: userData.gender,
-          role: userData.role,
-          isVerified: userData.isVerified,
-          isActive: userData.isActive,
-          email: userData.email,
-          userName: userData.userName,
-          firstName: userData.firstName,
-          lastName: userData.lastName,
-        ));
+        emit(AuthState.authenticated(user: UserModel.toEntity(userData)));
       } else if (dataState is DataFailed) {
         print('Sign up Failed:');
         emit(AuthState.error(
@@ -77,17 +68,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with HydratedMixin {
         await _saveTokensUseCase(params: tokens);
 
         emit(AuthState.authenticated(
-          guid: dataState.data!.user.guid,
-          phone: dataState.data!.user.phone,
-          gender: dataState.data!.user.gender,
-          role: dataState.data!.user.role,
-          isVerified: dataState.data!.user.isVerified,
-          isActive: dataState.data!.user.isActive,
-          email: dataState.data!.user.email,
-          userName: dataState.data!.user.userName,
-          firstName: dataState.data!.user.firstName,
-          lastName: dataState.data!.user.lastName,
-        ));
+            user: UserModel.toEntity(dataState.data!.user)));
       } else if (dataState is DataFailed) {
         print('Sign in Failed:');
         print(dataState.error?.response?.data['message']);
@@ -97,9 +78,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with HydratedMixin {
         emit(const AuthState.error('onSignIn Unhandled case'));
       }
     } catch (error, stackTrace) {
-      print('SignIp Error: $error\n$stackTrace');
+      print('SignIn Error: $error\n$stackTrace');
       emit(const AuthState.error(
-          'An unexpected error occurred onSignIp. Please try again.'));
+          'An unexpected error occurred onSignIn. Please try again.'));
     }
   }
 
@@ -149,16 +130,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with HydratedMixin {
   AuthState? fromJson(Map<String, dynamic> json) {
     if (json.containsKey('guid')) {
       return AuthState.authenticated(
-          guid: json['guid'],
-          phone: json['phone'],
-          gender: json['gender'],
-          role: json['role'],
-          isVerified: json['isVerified'],
-          isActive: json['isActive'],
-          email: json['email'],
-          userName: json['userName'],
-          firstName: json['firstName'],
-          lastName: json['lastName']);
+          user: UserEntity(
+              guid: json['guid'],
+              phone: json['phone'],
+              gender: json['gender'],
+              role: json['role'],
+              isVerified: json['isVerified'],
+              isActive: json['isActive'],
+              email: json['email'],
+              userName: json['userName'],
+              firstName: json['firstName'],
+              lastName: json['lastName'],
+              lastLogin: DateTime.parse(json['lastLogin'])));
     }
     return const AuthState.unauthenticated();
   }
@@ -168,21 +151,24 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with HydratedMixin {
     try {
       return state.maybeMap(
         authenticated: (state) => {
-          'guid': state.guid,
-          'phone': state.phone,
-          'gender': state.gender,
-          'role': state.role,
-          'isVerified': state.isVerified,
-          'isActive': state.isActive,
-          'email': state.email,
-          'userName': state.userName,
-          'firstName': state.firstName,
-          'lastName': state.lastName,
+          'guid': state.user.guid,
+          'phone': state.user.phone,
+          'gender': state.user.gender,
+          'role': state.user.role,
+          'isVerified': state.user.isVerified,
+          'isActive': state.user.isActive,
+          'email': state.user.email,
+          'userName': state.user.userName,
+          'firstName': state.user.firstName,
+          'lastName': state.user.lastName,
+          'lastLogin': state.user.lastLogin.toIso8601String(),
         },
+        unauthenticated: (_) => {},
         orElse: () => null,
       );
-    } catch (_) {
-      return null;
+    } catch (e) {
+      print(e);
+      return state.maybeMap(unauthenticated: (_) => {}, orElse: () => {});
     }
   }
 }

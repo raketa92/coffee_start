@@ -14,6 +14,8 @@ import 'package:coffee_start/features/products/presentation/pages/products_by_ca
 import 'package:coffee_start/features/products/presentation/pages/products_liked.dart';
 import 'package:coffee_start/features/shops/presentation/pages/shop_details.dart';
 import 'package:coffee_start/features/shops/presentation/pages/shops_list.dart';
+import 'package:coffee_start/features/user/presentation/pages/security.dart';
+import 'package:coffee_start/features/user/presentation/pages/user_profile.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/constants/routes.dart';
@@ -75,6 +77,12 @@ class AppRoutes {
 
       case accountMenuRoute:
         return _materialRoute(const AccountMenuPage());
+
+      case profileRoute:
+        return _materialRoute(const UserProfilePage());
+
+      case securityRoute:
+        return _materialRoute(const SecurityPage());
 
       default:
         return _materialRoute(const MainLayout());

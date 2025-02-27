@@ -27,14 +27,10 @@ mixin _$UserEntity {
   String get lastName => throw _privateConstructorUsedError;
   String get phone => throw _privateConstructorUsedError;
   String get gender => throw _privateConstructorUsedError;
-  String get passwordHash => throw _privateConstructorUsedError;
   String get role => throw _privateConstructorUsedError;
   bool get isVerified => throw _privateConstructorUsedError;
   bool get isActive => throw _privateConstructorUsedError;
   DateTime get lastLogin => throw _privateConstructorUsedError;
-  String get refreshToken => throw _privateConstructorUsedError;
-  DateTime get createdAt => throw _privateConstructorUsedError;
-  DateTime get updatedAt => throw _privateConstructorUsedError;
 
   /// Serializes this UserEntity to a JSON map.
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -60,14 +56,10 @@ abstract class $UserEntityCopyWith<$Res> {
       String lastName,
       String phone,
       String gender,
-      String passwordHash,
       String role,
       bool isVerified,
       bool isActive,
-      DateTime lastLogin,
-      String refreshToken,
-      DateTime createdAt,
-      DateTime updatedAt});
+      DateTime lastLogin});
 }
 
 /// @nodoc
@@ -92,14 +84,10 @@ class _$UserEntityCopyWithImpl<$Res, $Val extends UserEntity>
     Object? lastName = null,
     Object? phone = null,
     Object? gender = null,
-    Object? passwordHash = null,
     Object? role = null,
     Object? isVerified = null,
     Object? isActive = null,
     Object? lastLogin = null,
-    Object? refreshToken = null,
-    Object? createdAt = null,
-    Object? updatedAt = null,
   }) {
     return _then(_value.copyWith(
       guid: null == guid
@@ -130,10 +118,6 @@ class _$UserEntityCopyWithImpl<$Res, $Val extends UserEntity>
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
               as String,
-      passwordHash: null == passwordHash
-          ? _value.passwordHash
-          : passwordHash // ignore: cast_nullable_to_non_nullable
-              as String,
       role: null == role
           ? _value.role
           : role // ignore: cast_nullable_to_non_nullable
@@ -149,18 +133,6 @@ class _$UserEntityCopyWithImpl<$Res, $Val extends UserEntity>
       lastLogin: null == lastLogin
           ? _value.lastLogin
           : lastLogin // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      refreshToken: null == refreshToken
-          ? _value.refreshToken
-          : refreshToken // ignore: cast_nullable_to_non_nullable
-              as String,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      updatedAt: null == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
               as DateTime,
     ) as $Val);
   }
@@ -182,14 +154,10 @@ abstract class _$$UserEntityImplCopyWith<$Res>
       String lastName,
       String phone,
       String gender,
-      String passwordHash,
       String role,
       bool isVerified,
       bool isActive,
-      DateTime lastLogin,
-      String refreshToken,
-      DateTime createdAt,
-      DateTime updatedAt});
+      DateTime lastLogin});
 }
 
 /// @nodoc
@@ -212,14 +180,10 @@ class __$$UserEntityImplCopyWithImpl<$Res>
     Object? lastName = null,
     Object? phone = null,
     Object? gender = null,
-    Object? passwordHash = null,
     Object? role = null,
     Object? isVerified = null,
     Object? isActive = null,
     Object? lastLogin = null,
-    Object? refreshToken = null,
-    Object? createdAt = null,
-    Object? updatedAt = null,
   }) {
     return _then(_$UserEntityImpl(
       guid: null == guid
@@ -250,10 +214,6 @@ class __$$UserEntityImplCopyWithImpl<$Res>
           ? _value.gender
           : gender // ignore: cast_nullable_to_non_nullable
               as String,
-      passwordHash: null == passwordHash
-          ? _value.passwordHash
-          : passwordHash // ignore: cast_nullable_to_non_nullable
-              as String,
       role: null == role
           ? _value.role
           : role // ignore: cast_nullable_to_non_nullable
@@ -270,18 +230,6 @@ class __$$UserEntityImplCopyWithImpl<$Res>
           ? _value.lastLogin
           : lastLogin // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      refreshToken: null == refreshToken
-          ? _value.refreshToken
-          : refreshToken // ignore: cast_nullable_to_non_nullable
-              as String,
-      createdAt: null == createdAt
-          ? _value.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      updatedAt: null == updatedAt
-          ? _value.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
     ));
   }
 }
@@ -297,14 +245,10 @@ class _$UserEntityImpl implements _UserEntity {
       required this.lastName,
       required this.phone,
       required this.gender,
-      required this.passwordHash,
       required this.role,
       required this.isVerified,
       required this.isActive,
-      required this.lastLogin,
-      required this.refreshToken,
-      required this.createdAt,
-      required this.updatedAt});
+      required this.lastLogin});
 
   factory _$UserEntityImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserEntityImplFromJson(json);
@@ -324,8 +268,6 @@ class _$UserEntityImpl implements _UserEntity {
   @override
   final String gender;
   @override
-  final String passwordHash;
-  @override
   final String role;
   @override
   final bool isVerified;
@@ -333,16 +275,10 @@ class _$UserEntityImpl implements _UserEntity {
   final bool isActive;
   @override
   final DateTime lastLogin;
-  @override
-  final String refreshToken;
-  @override
-  final DateTime createdAt;
-  @override
-  final DateTime updatedAt;
 
   @override
   String toString() {
-    return 'UserEntity(guid: $guid, email: $email, userName: $userName, firstName: $firstName, lastName: $lastName, phone: $phone, gender: $gender, passwordHash: $passwordHash, role: $role, isVerified: $isVerified, isActive: $isActive, lastLogin: $lastLogin, refreshToken: $refreshToken, createdAt: $createdAt, updatedAt: $updatedAt)';
+    return 'UserEntity(guid: $guid, email: $email, userName: $userName, firstName: $firstName, lastName: $lastName, phone: $phone, gender: $gender, role: $role, isVerified: $isVerified, isActive: $isActive, lastLogin: $lastLogin)';
   }
 
   @override
@@ -360,42 +296,19 @@ class _$UserEntityImpl implements _UserEntity {
                 other.lastName == lastName) &&
             (identical(other.phone, phone) || other.phone == phone) &&
             (identical(other.gender, gender) || other.gender == gender) &&
-            (identical(other.passwordHash, passwordHash) ||
-                other.passwordHash == passwordHash) &&
             (identical(other.role, role) || other.role == role) &&
             (identical(other.isVerified, isVerified) ||
                 other.isVerified == isVerified) &&
             (identical(other.isActive, isActive) ||
                 other.isActive == isActive) &&
             (identical(other.lastLogin, lastLogin) ||
-                other.lastLogin == lastLogin) &&
-            (identical(other.refreshToken, refreshToken) ||
-                other.refreshToken == refreshToken) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt));
+                other.lastLogin == lastLogin));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      guid,
-      email,
-      userName,
-      firstName,
-      lastName,
-      phone,
-      gender,
-      passwordHash,
-      role,
-      isVerified,
-      isActive,
-      lastLogin,
-      refreshToken,
-      createdAt,
-      updatedAt);
+  int get hashCode => Object.hash(runtimeType, guid, email, userName, firstName,
+      lastName, phone, gender, role, isVerified, isActive, lastLogin);
 
   /// Create a copy of UserEntity
   /// with the given fields replaced by the non-null parameter values.
@@ -422,14 +335,10 @@ abstract class _UserEntity implements UserEntity {
       required final String lastName,
       required final String phone,
       required final String gender,
-      required final String passwordHash,
       required final String role,
       required final bool isVerified,
       required final bool isActive,
-      required final DateTime lastLogin,
-      required final String refreshToken,
-      required final DateTime createdAt,
-      required final DateTime updatedAt}) = _$UserEntityImpl;
+      required final DateTime lastLogin}) = _$UserEntityImpl;
 
   factory _UserEntity.fromJson(Map<String, dynamic> json) =
       _$UserEntityImpl.fromJson;
@@ -449,8 +358,6 @@ abstract class _UserEntity implements UserEntity {
   @override
   String get gender;
   @override
-  String get passwordHash;
-  @override
   String get role;
   @override
   bool get isVerified;
@@ -458,12 +365,6 @@ abstract class _UserEntity implements UserEntity {
   bool get isActive;
   @override
   DateTime get lastLogin;
-  @override
-  String get refreshToken;
-  @override
-  DateTime get createdAt;
-  @override
-  DateTime get updatedAt;
 
   /// Create a copy of UserEntity
   /// with the given fields replaced by the non-null parameter values.

@@ -2,7 +2,7 @@ import 'package:coffee_start/features/cart/domain/entities/cart_item.dart';
 import 'package:coffee_start/features/cart/domain/usecases/cart_params.dart';
 import 'package:coffee_start/features/cart/presentation/bloc/local/cart_items/cart_items_local_bloc.dart';
 import 'package:coffee_start/features/orders/domain/entities/checkout.dart';
-import 'package:coffee_start/features/orders/presentation/bloc/remote/checkout/local_checkout_bloc.dart';
+import 'package:coffee_start/features/orders/presentation/bloc/local/checkout/local_checkout_bloc.dart';
 import 'package:coffee_start/features/orders/presentation/bloc/remote/orders/remote_orders_bloc.dart';
 import 'package:coffee_start/features/orders/presentation/pages/checkout/order_complete.dart';
 import 'package:coffee_start/features/orders/presentation/pages/checkout/checkout.dart';

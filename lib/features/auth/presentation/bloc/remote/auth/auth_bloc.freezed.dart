@@ -823,18 +823,7 @@ mixin _$AuthState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)
-        authenticated,
+    required TResult Function(UserEntity user) authenticated,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -844,18 +833,7 @@ mixin _$AuthState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult? Function(UserEntity user)? authenticated,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -865,18 +843,7 @@ mixin _$AuthState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult Function(UserEntity user)? authenticated,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -979,18 +946,7 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)
-        authenticated,
+    required TResult Function(UserEntity user) authenticated,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1003,18 +959,7 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult? Function(UserEntity user)? authenticated,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1027,18 +972,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult Function(UserEntity user)? authenticated,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1141,18 +1075,7 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)
-        authenticated,
+    required TResult Function(UserEntity user) authenticated,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1165,18 +1088,7 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult? Function(UserEntity user)? authenticated,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1189,18 +1101,7 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult Function(UserEntity user)? authenticated,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1266,17 +1167,9 @@ abstract class _$$AuthenticatedImplCopyWith<$Res> {
           _$AuthenticatedImpl value, $Res Function(_$AuthenticatedImpl) then) =
       __$$AuthenticatedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call(
-      {String guid,
-      String? email,
-      String? userName,
-      String? firstName,
-      String? lastName,
-      String? gender,
-      String phone,
-      String role,
-      bool isVerified,
-      bool isActive});
+  $Res call({UserEntity user});
+
+  $UserEntityCopyWith<$Res> get user;
 }
 
 /// @nodoc
@@ -1292,101 +1185,38 @@ class __$$AuthenticatedImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? guid = null,
-    Object? email = freezed,
-    Object? userName = freezed,
-    Object? firstName = freezed,
-    Object? lastName = freezed,
-    Object? gender = freezed,
-    Object? phone = null,
-    Object? role = null,
-    Object? isVerified = null,
-    Object? isActive = null,
+    Object? user = null,
   }) {
     return _then(_$AuthenticatedImpl(
-      guid: null == guid
-          ? _value.guid
-          : guid // ignore: cast_nullable_to_non_nullable
-              as String,
-      email: freezed == email
-          ? _value.email
-          : email // ignore: cast_nullable_to_non_nullable
-              as String?,
-      userName: freezed == userName
-          ? _value.userName
-          : userName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      firstName: freezed == firstName
-          ? _value.firstName
-          : firstName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      lastName: freezed == lastName
-          ? _value.lastName
-          : lastName // ignore: cast_nullable_to_non_nullable
-              as String?,
-      gender: freezed == gender
-          ? _value.gender
-          : gender // ignore: cast_nullable_to_non_nullable
-              as String?,
-      phone: null == phone
-          ? _value.phone
-          : phone // ignore: cast_nullable_to_non_nullable
-              as String,
-      role: null == role
-          ? _value.role
-          : role // ignore: cast_nullable_to_non_nullable
-              as String,
-      isVerified: null == isVerified
-          ? _value.isVerified
-          : isVerified // ignore: cast_nullable_to_non_nullable
-              as bool,
-      isActive: null == isActive
-          ? _value.isActive
-          : isActive // ignore: cast_nullable_to_non_nullable
-              as bool,
+      user: null == user
+          ? _value.user
+          : user // ignore: cast_nullable_to_non_nullable
+              as UserEntity,
     ));
+  }
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserEntityCopyWith<$Res> get user {
+    return $UserEntityCopyWith<$Res>(_value.user, (value) {
+      return _then(_value.copyWith(user: value));
+    });
   }
 }
 
 /// @nodoc
 
 class _$AuthenticatedImpl implements _Authenticated {
-  const _$AuthenticatedImpl(
-      {required this.guid,
-      this.email,
-      this.userName,
-      this.firstName,
-      this.lastName,
-      this.gender,
-      required this.phone,
-      required this.role,
-      required this.isVerified,
-      required this.isActive});
+  const _$AuthenticatedImpl({required this.user});
 
   @override
-  final String guid;
-  @override
-  final String? email;
-  @override
-  final String? userName;
-  @override
-  final String? firstName;
-  @override
-  final String? lastName;
-  @override
-  final String? gender;
-  @override
-  final String phone;
-  @override
-  final String role;
-  @override
-  final bool isVerified;
-  @override
-  final bool isActive;
+  final UserEntity user;
 
   @override
   String toString() {
-    return 'AuthState.authenticated(guid: $guid, email: $email, userName: $userName, firstName: $firstName, lastName: $lastName, gender: $gender, phone: $phone, role: $role, isVerified: $isVerified, isActive: $isActive)';
+    return 'AuthState.authenticated(user: $user)';
   }
 
   @override
@@ -1394,26 +1224,11 @@ class _$AuthenticatedImpl implements _Authenticated {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$AuthenticatedImpl &&
-            (identical(other.guid, guid) || other.guid == guid) &&
-            (identical(other.email, email) || other.email == email) &&
-            (identical(other.userName, userName) ||
-                other.userName == userName) &&
-            (identical(other.firstName, firstName) ||
-                other.firstName == firstName) &&
-            (identical(other.lastName, lastName) ||
-                other.lastName == lastName) &&
-            (identical(other.gender, gender) || other.gender == gender) &&
-            (identical(other.phone, phone) || other.phone == phone) &&
-            (identical(other.role, role) || other.role == role) &&
-            (identical(other.isVerified, isVerified) ||
-                other.isVerified == isVerified) &&
-            (identical(other.isActive, isActive) ||
-                other.isActive == isActive));
+            (identical(other.user, user) || other.user == user));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, guid, email, userName, firstName,
-      lastName, gender, phone, role, isVerified, isActive);
+  int get hashCode => Object.hash(runtimeType, user);
 
   /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
@@ -1428,24 +1243,12 @@ class _$AuthenticatedImpl implements _Authenticated {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)
-        authenticated,
+    required TResult Function(UserEntity user) authenticated,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
   }) {
-    return authenticated(guid, email, userName, firstName, lastName, gender,
-        phone, role, isVerified, isActive);
+    return authenticated(user);
   }
 
   @override
@@ -1453,24 +1256,12 @@ class _$AuthenticatedImpl implements _Authenticated {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult? Function(UserEntity user)? authenticated,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
   }) {
-    return authenticated?.call(guid, email, userName, firstName, lastName,
-        gender, phone, role, isVerified, isActive);
+    return authenticated?.call(user);
   }
 
   @override
@@ -1478,26 +1269,14 @@ class _$AuthenticatedImpl implements _Authenticated {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult Function(UserEntity user)? authenticated,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
     required TResult orElse(),
   }) {
     if (authenticated != null) {
-      return authenticated(guid, email, userName, firstName, lastName, gender,
-          phone, role, isVerified, isActive);
+      return authenticated(user);
     }
     return orElse();
   }
@@ -1547,28 +1326,10 @@ class _$AuthenticatedImpl implements _Authenticated {
 }
 
 abstract class _Authenticated implements AuthState {
-  const factory _Authenticated(
-      {required final String guid,
-      final String? email,
-      final String? userName,
-      final String? firstName,
-      final String? lastName,
-      final String? gender,
-      required final String phone,
-      required final String role,
-      required final bool isVerified,
-      required final bool isActive}) = _$AuthenticatedImpl;
+  const factory _Authenticated({required final UserEntity user}) =
+      _$AuthenticatedImpl;
 
-  String get guid;
-  String? get email;
-  String? get userName;
-  String? get firstName;
-  String? get lastName;
-  String? get gender;
-  String get phone;
-  String get role;
-  bool get isVerified;
-  bool get isActive;
+  UserEntity get user;
 
   /// Create a copy of AuthState
   /// with the given fields replaced by the non-null parameter values.
@@ -1620,18 +1381,7 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)
-        authenticated,
+    required TResult Function(UserEntity user) authenticated,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1644,18 +1394,7 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult? Function(UserEntity user)? authenticated,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1668,18 +1407,7 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult Function(UserEntity user)? authenticated,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1782,18 +1510,7 @@ class _$TokenRenewedImpl implements _TokenRenewed {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)
-        authenticated,
+    required TResult Function(UserEntity user) authenticated,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1806,18 +1523,7 @@ class _$TokenRenewedImpl implements _TokenRenewed {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult? Function(UserEntity user)? authenticated,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1830,18 +1536,7 @@ class _$TokenRenewedImpl implements _TokenRenewed {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult Function(UserEntity user)? authenticated,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1971,18 +1666,7 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)
-        authenticated,
+    required TResult Function(UserEntity user) authenticated,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1995,18 +1679,7 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult? Function(UserEntity user)? authenticated,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -2019,18 +1692,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(
-            String guid,
-            String? email,
-            String? userName,
-            String? firstName,
-            String? lastName,
-            String? gender,
-            String phone,
-            String role,
-            bool isVerified,
-            bool isActive)?
-        authenticated,
+    TResult Function(UserEntity user)? authenticated,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,

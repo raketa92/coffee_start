@@ -92,8 +92,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   errorMessage = '';
                 });
               },
-              authenticated: (guid, email, userName, firstName, lastName, phone,
-                  gender, role, isVerified, isActive) {
+              authenticated: (user) {
                 setState(() {
                   isLoading = false;
                 });

@@ -6,6 +6,7 @@ import 'package:coffee_start/features/categories/data/datasources/remote/categor
 import 'package:coffee_start/features/orders/data/datasource/orders_api_service.dart';
 import 'package:coffee_start/features/products/data/datasource/remote/products_api_service.dart';
 import 'package:coffee_start/features/shops/data/datasource/shops_api_service.dart';
+import 'package:coffee_start/features/user/data/datasource/remote/user_api_service.dart';
 import 'package:dio/dio.dart';
 
 class ApiServiceFactory {
@@ -22,4 +23,5 @@ class ApiServiceFactory {
   static final OrdersApiService ordersApiService = OrdersApiService(_dio);
   static final AuthApiService authApiService = AuthApiService(_dio);
   static final BannerApiService bannerApiService = BannerApiService(_dio);
+  static final UserApiService userApiService = UserApiService(_dio);
 }

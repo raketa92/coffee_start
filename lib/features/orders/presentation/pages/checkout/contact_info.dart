@@ -1,6 +1,6 @@
 import 'package:coffee_start/core/constants/constants.dart';
 import 'package:coffee_start/features/orders/domain/entities/checkout.dart';
-import 'package:coffee_start/features/orders/presentation/bloc/remote/checkout/local_checkout_bloc.dart';
+import 'package:coffee_start/features/orders/presentation/bloc/local/checkout/local_checkout_bloc.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

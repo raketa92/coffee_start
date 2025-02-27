@@ -37,8 +37,7 @@ class AccountMenuPage extends StatelessWidget {
           menuItems = _getMenuItems(context, MenuType.guest);
         },
         loading: () {},
-        authenticated: (guid, email, userName, firstName, lastName, phone,
-            gender, role, isVerified, isActive) {
+        authenticated: (user) {
           menuItems = _getMenuItems(context, MenuType.user);
         },
         unauthenticated: () {
@@ -68,10 +67,8 @@ class AccountMenuPage extends StatelessWidget {
         child: SizedBox(
           width: double.infinity,
           child: Row(
-            mainAxisAlignment:
-                MainAxisAlignment.start, // Align items to the left
-            crossAxisAlignment:
-                CrossAxisAlignment.center, // Center the children vertically
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Container(
                 padding: const EdgeInsets.all(10),
@@ -159,14 +156,15 @@ class AccountMenuPage extends StatelessWidget {
       ];
     } else if (type == MenuType.user) {
       return [
-        _menuItem('Details', 'Set account details',
-            Icons.person_outline_rounded, () {}),
-        menuDivider(),
-        _menuItem('Verification', 'Verify your account',
-            Icons.domain_verification_outlined, () {}),
+        _menuItem(
+            'Details', 'Set account details', Icons.person_outline_rounded, () {
+          Navigator.pushNamed(context, profileRoute);
+        }),
         menuDivider(),
         _menuItem('Security', 'Manage account security', Icons.shield_outlined,
-            () {}),
+            () {
+          Navigator.pushNamed(context, securityRoute);
+        }),
         menuDivider(),
         _menuItem('Logout', 'Logout from account', Icons.logout, () {
           _showLogoutConfirmationDialog(context);

@@ -100,8 +100,7 @@ class _SignInPageState extends State<SignInPage> {
                 errorMessage = '';
               });
             },
-            authenticated: (guid, email, userName, firstName, lastName, phone,
-                gender, role, isVerified, isActive) {
+            authenticated: (user) {
               setState(() {
                 isLoading = false;
               });
@@ -215,6 +214,20 @@ class _SignInPageState extends State<SignInPage> {
                                       child: const Text('Sign In'),
                                     ),
                                   ),
+                            const SizedBox(height: 16),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.pushNamed(
+                                    context, forgotPasswordRoute);
+                              },
+                              child: const Text(
+                                'Forgot Password?',
+                                style: TextStyle(
+                                  color: Colors.blue,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                       ),

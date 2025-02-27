@@ -77,7 +77,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<DataState<AuthResponseDto>> singIn(SignInDto signInDto) async {
+  Future<DataState<AuthResponseDto>> signIn(SignInDto signInDto) async {
     try {
       final httpResponse = await _authApiService.signIn(signInDto);
       if (httpResponse.response.statusCode == HttpStatus.ok) {

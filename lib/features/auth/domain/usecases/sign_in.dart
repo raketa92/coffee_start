@@ -12,6 +12,6 @@ class SignInUseCase implements UseCase<DataState<AuthResponseDto>, SignInDto> {
     if (params == null) {
       throw ArgumentError('params cannot be null');
     }
-    return _authRepository.singIn(params);
+    return _authRepository.signIn(params);
   }
 }

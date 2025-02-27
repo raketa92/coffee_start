@@ -13,3 +13,7 @@ const String onboardingRoute = '/onboarding';
 const String signInRoute = '/sign_in';
 const String signUpRoute = '/sign_up';
 const String accountMenuRoute = '/account_menu';
+const String profileRoute = '/profile';
+const String securityRoute = '/security';
+const String forgotPasswordRoute = '/forgot_password';
+const String resetPasswordRoute = '/reset_password';

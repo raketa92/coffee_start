@@ -1,4 +1,4 @@
-import 'package:coffee_start/features/auth/data/models/user.dart';
+import 'package:coffee_start/features/user/data/model/user.dart';
 
 class SignUpDto {
   String password;

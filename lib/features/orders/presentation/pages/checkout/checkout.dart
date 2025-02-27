@@ -1,7 +1,7 @@
 import 'package:coffee_start/core/widgets/cart_product_list.dart';
 import 'package:coffee_start/features/cart/presentation/bloc/local/cart_items/cart_items_local_bloc.dart';
 import 'package:coffee_start/features/orders/domain/entities/checkout.dart';
-import 'package:coffee_start/features/orders/presentation/bloc/remote/checkout/local_checkout_bloc.dart';
+import 'package:coffee_start/features/orders/presentation/bloc/local/checkout/local_checkout_bloc.dart';
 import 'package:coffee_start/injection_container.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

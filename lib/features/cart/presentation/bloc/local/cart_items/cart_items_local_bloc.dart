@@ -13,8 +13,8 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 part 'cart_items_local_event.dart';
 part 'cart_items_local_state.dart';
 
-class CartItemsLocalBloc extends Bloc<CartItemsLocalEvent, CartItemsLocalState>
-    with HydratedMixin {
+class CartItemsLocalBloc
+    extends HydratedBloc<CartItemsLocalEvent, CartItemsLocalState> {
   final GetCartItemsUseCase _getCartItemsUseCase;
   final AddToCartUseCase _addToCartUseCase;
   final RemoveFromCartUseCase _removeFromCartUseCase;

@@ -1,3 +1,5 @@
+import 'package:coffee_start/features/user/domain/entities/user.dart';
+
 class UserModel {
   final String guid;
   final String? email;
@@ -9,6 +11,7 @@ class UserModel {
   final String role;
   final bool isVerified;
   final bool isActive;
+  final DateTime lastLogin;
 
   const UserModel(
       {required this.guid,
@@ -20,7 +23,8 @@ class UserModel {
       required this.phone,
       required this.role,
       required this.isVerified,
-      required this.isActive});
+      required this.isActive,
+      required this.lastLogin});
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
@@ -34,6 +38,22 @@ class UserModel {
       role: json['role'],
       isVerified: json['isVerified'],
       isActive: json['isActive'],
+      lastLogin: DateTime.parse(json['lastLogin']),
     );
+  }
+
+  static UserEntity toEntity(UserModel model) {
+    return UserEntity(
+        guid: model.guid,
+        email: model.email ?? '',
+        userName: model.userName ?? '',
+        firstName: model.firstName ?? '',
+        lastName: model.lastName ?? '',
+        phone: model.phone,
+        gender: model.gender ?? '',
+        role: model.role,
+        isVerified: model.isVerified,
+        isActive: model.isActive,
+        lastLogin: model.lastLogin);
   }
 }

@@ -1,0 +1,140 @@
+import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
+import 'package:coffee_start/features/user/domain/entities/user.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+class UserProfilePage extends StatefulWidget {
+  const UserProfilePage({super.key});
+
+  @override
+  State<UserProfilePage> createState() => _UserProfilePageState();
+}
+
+class _UserProfilePageState extends State<UserProfilePage> {
+  bool _isEditing = false;
+  final _formKey = GlobalKey<FormState>();
+
+  final TextEditingController _userNameController = TextEditingController();
+  final TextEditingController _firstNameController = TextEditingController();
+  final TextEditingController _lastNameController = TextEditingController();
+  final TextEditingController _genderController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _phoneController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final authState = context.read<AuthBloc>().state;
+    authState.maybeWhen(
+        authenticated: (user) {
+          _userNameController.text = user.userName;
+          _firstNameController.text = user.firstName;
+          _lastNameController.text = user.lastName;
+          _genderController.text = user.gender;
+          _emailController.text = user.email;
+          _phoneController.text = user.phone;
+        },
+        orElse: () {});
+  }
+
+  @override
+  void dispose() {
+    _userNameController.dispose();
+    _firstNameController.dispose();
+    _lastNameController.dispose();
+    _genderController.dispose();
+    _emailController.dispose();
+    _phoneController.dispose();
+    super.dispose();
+  }
+
+  void toggleEdit() {
+    setState(() {
+      _isEditing = !_isEditing;
+    });
+  }
+
+  void saveChanges() {
+    if (_formKey.currentState!.validate()) {
+      // TODO: Dispatch an event to update user profile
+      toggleEdit();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<AuthBloc, AuthState>(builder: (context, state) {
+      return state.maybeWhen(
+        authenticated: (user) {
+          return _buildProfilePage(user);
+        },
+        orElse: () {
+          return const Center(child: CircularProgressIndicator());
+        },
+      );
+    });
+  }
+
+  Widget _buildTextField(String label, TextEditingController controller,
+      {bool enabled = true}) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: TextField(
+        controller: controller,
+        enabled: enabled,
+        decoration: InputDecoration(
+          labelText: label,
+          filled: !enabled,
+          fillColor: !enabled ? Colors.grey[50] : null,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8.0),
+          ),
+          disabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(8.0),
+            borderSide: const BorderSide(color: Colors.grey, width: 1),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProfilePage(UserEntity user) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("User Profile"),
+        actions: [
+          if (!_isEditing)
+            IconButton(
+              icon: const Icon(Icons.edit),
+              onPressed: toggleEdit,
+            )
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              _buildTextField("Username", _userNameController,
+                  enabled: _isEditing),
+              _buildTextField("First Name", _firstNameController,
+                  enabled: _isEditing),
+              _buildTextField("Last Name", _lastNameController,
+                  enabled: _isEditing),
+              _buildTextField("Email", _emailController, enabled: false),
+              _buildTextField("Phone", _phoneController, enabled: false),
+              _buildTextField("Gender", _genderController, enabled: _isEditing),
+              const SizedBox(height: 20),
+              if (_isEditing)
+                ElevatedButton(
+                  onPressed: saveChanges,
+                  child: const Text("Save"),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
