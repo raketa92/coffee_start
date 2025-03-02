@@ -17,3 +17,4 @@ const String profileRoute = '/profile';
 const String securityRoute = '/security';
 const String forgotPasswordRoute = '/forgot_password';
 const String resetPasswordRoute = '/reset_password';
+const String otpRoute = '/otp';

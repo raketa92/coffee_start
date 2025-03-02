@@ -96,8 +96,12 @@ class _SignUpPageState extends State<SignUpPage> {
                 setState(() {
                   isLoading = false;
                 });
-                Navigator.pushNamedAndRemoveUntil(
-                    context, homeRoute, (route) => false);
+                Navigator.pushNamed(
+                  context,
+                  otpRoute,
+                );
+                // Navigator.pushNamedAndRemoveUntil(
+                // context, homeRoute, (route) => false);
               },
               unauthenticated: () {},
               tokenRenewed: () {},
@@ -168,21 +172,6 @@ class _SignUpPageState extends State<SignUpPage> {
                               controller: phoneController,
                               focusNode: phoneFocusNode,
                             ),
-                            // TextFormField(
-                            //   controller: phoneController,
-                            //   keyboardType: TextInputType.phone,
-                            //   inputFormatters: [
-                            //     FilteringTextInputFormatter.digitsOnly
-                            //   ],
-                            //   decoration:
-                            //       _inputDecoration("Phone", phoneFocusNode),
-                            //   validator: (value) {
-                            //     if (value == null || value.isEmpty) {
-                            //       return 'Phone is required';
-                            //     }
-                            //     return null;
-                            //   },
-                            // ),
                             const SizedBox(height: 16),
                             TextFormField(
                               controller: passwordController,

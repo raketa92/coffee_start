@@ -39,8 +39,8 @@ class OnboardingPage extends StatelessWidget {
               ),
               child: Center(
                 child: Image.asset(
-                  'assets/images/logo.png',
-                  height: 250,
+                  'assets/images/coffee-cup.png',
+                  height: 400,
                   errorBuilder: (context, error, stackTrace) {
                     debugPrint("Image loading failed: $error");
                     return const Text("Image not found");

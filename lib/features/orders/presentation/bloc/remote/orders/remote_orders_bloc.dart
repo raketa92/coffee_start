@@ -67,9 +67,7 @@ class RemoteOrdersBloc extends Bloc<RemoteOrdersEvent, RemoteOrdersState>
               requestOptions: RequestOptions(path: 'order'))));
         }
       } else {
-        emit(RemoteOrdersError(DioException(
-            error: "No orders found in local storage",
-            requestOptions: RequestOptions(path: 'order'))));
+        emit(RemoteOrdersInitial());
       }
     }
   }

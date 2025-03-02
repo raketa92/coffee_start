@@ -25,6 +25,10 @@ class _OrdersListState extends State<OrdersList> {
         appBar: _appBar(),
         body: BlocBuilder<RemoteOrdersBloc, RemoteOrdersState>(
           builder: (context, state) {
+            print(state);
+            if (state is RemoteOrdersInitial) {
+              return _emptyOrdersView();
+            }
             if (state is RemoteOrdersLoading) {
               return const Center(child: CupertinoActivityIndicator());
             }

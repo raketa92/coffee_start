@@ -1,4 +1,5 @@
 import 'package:coffee_start/features/auth/presentation/pages/account_menu.dart';
+import 'package:coffee_start/features/auth/presentation/pages/otp.dart';
 import 'package:coffee_start/features/auth/presentation/pages/sign_in.dart';
 import 'package:coffee_start/features/auth/presentation/pages/sign_up.dart';
 import 'package:coffee_start/features/card/presentation/pages/cards_list.dart';
@@ -14,6 +15,7 @@ import 'package:coffee_start/features/products/presentation/pages/products_by_ca
 import 'package:coffee_start/features/products/presentation/pages/products_liked.dart';
 import 'package:coffee_start/features/shops/presentation/pages/shop_details.dart';
 import 'package:coffee_start/features/shops/presentation/pages/shops_list.dart';
+import 'package:coffee_start/features/user/presentation/pages/reset_password.dart';
 import 'package:coffee_start/features/user/presentation/pages/security.dart';
 import 'package:coffee_start/features/user/presentation/pages/user_profile.dart';
 import 'package:flutter/material.dart';
@@ -83,6 +85,12 @@ class AppRoutes {
 
       case securityRoute:
         return _materialRoute(const SecurityPage());
+
+      case forgotPasswordRoute:
+        return _materialRoute(const ResetPasswordPage());
+
+      case otpRoute:
+        return _materialRoute(const OtpPage());
 
       default:
         return _materialRoute(const MainLayout());
