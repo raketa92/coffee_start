@@ -54,4 +54,16 @@ class ProductModel extends ProductEntity {
         rating: entity.rating,
         ingredients: entity.ingredients);
   }
+
+  static ProductEntity toEntity(ProductModel model) {
+    return ProductEntity(
+        guid: model.guid,
+        name: model.name,
+        image: model.image,
+        price: model.price,
+        categoryGuid: model.categoryGuid,
+        shopGuid: model.shopGuid,
+        rating: model.rating,
+        ingredients: model.ingredients);
+  }
 }

@@ -61,6 +61,12 @@ import 'package:coffee_start/features/products/presentation/bloc/remote/product_
 import 'package:coffee_start/features/products/presentation/bloc/remote/products_by_category/remote_products_by_category_bloc.dart';
 import 'package:coffee_start/features/products/presentation/bloc/remote/products_by_shop/remote_products_by_shop_bloc.dart';
 import 'package:coffee_start/features/products/presentation/bloc/remote/remote_product_bloc.dart';
+import 'package:coffee_start/features/search/data/datasource/remote/search_api_service.dart';
+import 'package:coffee_start/features/search/data/repository/search_repository_impl.dart';
+import 'package:coffee_start/features/search/domain/repository/search_repository.dart';
+import 'package:coffee_start/features/search/domain/usecases/search_products.dart';
+import 'package:coffee_start/features/search/domain/usecases/search_shops.dart';
+import 'package:coffee_start/features/search/presentation/bloc/remote/search_bloc.dart';
 import 'package:coffee_start/features/shops/data/datasource/shops_api_service.dart';
 import 'package:coffee_start/features/shops/data/repository/shop_repository_impl.dart';
 import 'package:coffee_start/features/shops/domain/repository/shop_repository.dart';
@@ -94,6 +100,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AuthApiService>(AuthApiService(sl()));
   sl.registerSingleton<BannerApiService>(BannerApiService(sl()));
   sl.registerSingleton<UserApiService>(UserApiService(sl()));
+  sl.registerSingleton<SearchApiService>(SearchApiService(sl()));
 
   sl.registerSingleton<ProductRepository>(ProductRepositoryImpl());
   sl.registerSingleton<CategoryRepository>(CategoryRepositoryImpl());
@@ -108,6 +115,7 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<AuthRepository>(AuthRepositoryImpl());
   sl.registerSingleton<BannerRepository>(BannerRepositoryImpl());
   sl.registerSingleton<UserRepository>(UserRepositoryImpl());
+  sl.registerSingleton<SearchRepository>(SearchRepositoryImpl());
 
   sl.registerFactory<RemoteCategoryBloc>(() => RemoteCategoryBloc(sl()));
   sl.registerFactory<RemoteProductBloc>(() => RemoteProductBloc(sl()));
@@ -140,6 +148,7 @@ Future<void> initializeDependencies() async {
       ));
   sl.registerFactory<BannerBloc>(() => BannerBloc(sl()));
   sl.registerFactory<UserBloc>(() => UserBloc(sl()));
+  sl.registerFactory<SearchBloc>(() => SearchBloc(sl(), sl()));
 
   sl.registerSingleton<GetCategoriesUseCase>(GetCategoriesUseCase(sl()));
   sl.registerSingleton<GetProductsUseCase>(GetProductsUseCase(sl()));
@@ -176,4 +185,6 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<SignUpUseCase>(SignUpUseCase(sl()));
   sl.registerSingleton<GetBannersUseCase>(GetBannersUseCase(sl()));
   sl.registerSingleton<UpdateProfileUseCase>(UpdateProfileUseCase(sl()));
+  sl.registerSingleton<SearchProductsUseCase>(SearchProductsUseCase(sl()));
+  sl.registerSingleton<SearchShopsUseCase>(SearchShopsUseCase(sl()));
 }

@@ -14,4 +14,12 @@ class ShopModel extends ShopEntity {
         name: json['name'],
         rating: json['rating']);
   }
+
+  static ShopEntity toEntity(ShopModel model) {
+    return ShopEntity(
+        guid: model.guid,
+        name: model.name,
+        image: model.image,
+        rating: model.rating);
+  }
 }
