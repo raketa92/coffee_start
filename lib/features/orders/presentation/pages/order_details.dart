@@ -25,7 +25,6 @@ class _OrderDetailsState extends State<OrderDetails>
   late AnimationController _animationController;
   late Animation<Offset> _slideAnimation;
   bool _isTipVisible = false;
-  bool _isUpdated = false;
 
   @override
   void initState() {
@@ -87,16 +86,14 @@ class _OrderDetailsState extends State<OrderDetails>
     await Future.delayed(const Duration(seconds: 1));
 
     if (mounted) {
-      setState(() {
-        _isUpdated = true;
-      });
+      setState(() {});
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate =
-        DateFormat('dd.MM.yyyy – kk:mm').format(DateTime.now());
+    DateTime parsedDate = DateTime.parse(order.date.toString()).toLocal();
+    String formattedDate = DateFormat('dd.MM.yyyy – kk:mm').format(parsedDate);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Order Details'),
@@ -132,6 +129,9 @@ class _OrderDetailsState extends State<OrderDetails>
                           fontSize: 20, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 10),
                   Text('Order Date: $formattedDate',
+                      style: const TextStyle(fontSize: 18)),
+                  const SizedBox(height: 10),
+                  Text('Delivery Time: ${order.deliveryTime}',
                       style: const TextStyle(fontSize: 18)),
                   const SizedBox(height: 10),
                   Text('Total Price: ${order.totalPrice} TMT',

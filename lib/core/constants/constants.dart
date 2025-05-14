@@ -18,3 +18,11 @@ enum OrderStatuses {
   rejected,
   unknownStatus,
 }
+
+const List<String> deliveryTimeOptions = [
+  '07:00-09:00',
+  '09:00-11:00',
+  '11:00-14:00',
+  '14:00-16:00',
+  '16:00-20:00',
+];

@@ -17,6 +17,7 @@ class LocalCheckoutBloc extends Bloc<LocalCheckoutEvent, LocalCheckoutState>
     on<UpdateContactInfo>(_onUpdateContactInfo);
     on<UpdatePhone>(_onUpdatePhone);
     on<UpdateAddress>(_onUpdateAddress);
+    on<UpdateDeliveryTime>(_onUpdateDeliveryTime);
     on<UpdatePaymentInfo>(_onUpdatePaymentInfo);
     on<UpdateOrderItemsInfo>(_onUpdateOrderItemsInfo);
     on<UpdateCurrentStep>(_onUpdateCurrentStep);
@@ -110,7 +111,7 @@ class LocalCheckoutBloc extends Bloc<LocalCheckoutEvent, LocalCheckoutState>
       emit(LocalCheckoutLoaded(
         checkoutData: CheckoutData(
           shopGuid: event.shopGuid,
-          contactInfo: ContactInfo(phone: '', address: ''),
+          contactInfo: ContactInfo(phone: '', address: '', deliveryTime: ''),
           paymentInfo: PaymentInfo(),
           orderItemsInfo: OrderItemsInfo(totalPrice: 0.0, orderItems: []),
         ),
@@ -150,6 +151,7 @@ class LocalCheckoutBloc extends Bloc<LocalCheckoutEvent, LocalCheckoutState>
       final updatedContactInfo = ContactInfo(
         phone: event.phone,
         address: currentState.checkoutData.contactInfo.address,
+        deliveryTime: currentState.checkoutData.contactInfo.deliveryTime,
       );
 
       final updatedCheckoutData =
@@ -171,6 +173,29 @@ class LocalCheckoutBloc extends Bloc<LocalCheckoutEvent, LocalCheckoutState>
       final updatedContactInfo = ContactInfo(
         phone: currentState.checkoutData.contactInfo.phone,
         address: event.address,
+        deliveryTime: currentState.checkoutData.contactInfo.deliveryTime,
+      );
+
+      final updatedCheckoutData =
+          currentState.checkoutData.copyWith(contactInfo: updatedContactInfo);
+
+      emit(LocalCheckoutLoaded(
+        checkoutData: updatedCheckoutData,
+        currentStep: currentState.currentStep,
+      ));
+
+      await _saveData(updatedCheckoutData, currentState.currentStep);
+    }
+  }
+
+  void _onUpdateDeliveryTime(
+      UpdateDeliveryTime event, Emitter<LocalCheckoutState> emit) async {
+    final currentState = state;
+    if (currentState is LocalCheckoutLoaded) {
+      final updatedContactInfo = ContactInfo(
+        phone: currentState.checkoutData.contactInfo.phone,
+        address: currentState.checkoutData.contactInfo.address,
+        deliveryTime: event.deliveryTime,
       );
 
       final updatedCheckoutData =

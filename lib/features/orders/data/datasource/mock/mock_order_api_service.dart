@@ -62,7 +62,8 @@ class MockOrdersApiService implements OrdersApiService {
             )
           ],
           status: OrderStatuses.pending,
-          date: DateTime.now()),
+          date: DateTime.now(),
+          deliveryTime: ""),
       OrderModel(
           guid: orderId2,
           shopName: 'Shop 2',
@@ -95,7 +96,8 @@ class MockOrdersApiService implements OrdersApiService {
             )
           ],
           status: OrderStatuses.completed,
-          date: DateTime.now()),
+          date: DateTime.now(),
+          deliveryTime: ""),
     ];
 
     final response = HttpResponse(

@@ -83,6 +83,7 @@ class RemoteOrdersBloc extends Bloc<RemoteOrdersEvent, RemoteOrdersState>
         shopGuid: event.checkoutData.shopGuid,
         phone: event.checkoutData.contactInfo.phone,
         address: event.checkoutData.contactInfo.address,
+        deliveryTime: event.checkoutData.contactInfo.deliveryTime,
         paymentMethod: event.checkoutData.paymentInfo.paymentMethod,
         totalPrice: event.checkoutData.orderItemsInfo.totalPrice,
         orderItems: orderItems);

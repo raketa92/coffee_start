@@ -154,10 +154,10 @@ class _CheckoutStepperViewState extends State<CheckoutStepperView> {
 
   void stepContinue(int currentStep, CheckoutData checkoutData,
       LocalCheckoutBloc checkoutBloc, RemoteOrdersBloc orderBloc) {
-    if (currentStep == 0) {
-      checkoutBloc.add(UpdateCurrentStep(currentStep + 1));
-    } else if (_formKey.currentState!.validate()) {
-      _formKey.currentState!.save();
+    if (_formKey.currentState == null ||
+        _formKey.currentState!.validate() ||
+        currentStep == 0) {
+      _formKey.currentState?.save();
 
       if (currentStep < stepsCount - 1) {
         checkoutBloc.add(UpdateCurrentStep(currentStep + 1));

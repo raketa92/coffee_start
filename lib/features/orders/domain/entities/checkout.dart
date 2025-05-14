@@ -5,13 +5,16 @@ import 'package:coffee_start/features/cart/domain/entities/cart_item.dart';
 class ContactInfo {
   String phone;
   String address;
+  String deliveryTime;
 
-  ContactInfo({required this.phone, required this.address});
+  ContactInfo(
+      {required this.phone, required this.address, required this.deliveryTime});
 
   factory ContactInfo.fromJson(Map<String, dynamic> json) {
     return ContactInfo(
       phone: json['phone'] ?? '',
       address: json['address'] ?? '',
+      deliveryTime: json['deliveryTime'] ?? '',
     );
   }
 
@@ -19,13 +22,15 @@ class ContactInfo {
     return {
       'phone': phone,
       'address': address,
+      'deliveryTime': deliveryTime,
     };
   }
 
-  ContactInfo copyWith({String? phone, String? address}) {
+  ContactInfo copyWith({String? phone, String? address, String? deliveryTime}) {
     return ContactInfo(
       phone: phone ?? this.phone,
       address: address ?? this.address,
+      deliveryTime: deliveryTime ?? this.deliveryTime,
     );
   }
 }

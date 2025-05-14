@@ -11,6 +11,7 @@ class OrderEntity extends Equatable {
   final List<CartItemProductEntity> products;
   final OrderStatuses status;
   final DateTime date;
+  final String deliveryTime;
 
   const OrderEntity(
       {required this.guid,
@@ -20,7 +21,8 @@ class OrderEntity extends Equatable {
       required this.rating,
       required this.products,
       required this.status,
-      required this.date});
+      required this.date,
+      required this.deliveryTime});
 
   @override
   List<Object?> get props => [guid, shopName, totalPrice, rating, status];
@@ -40,6 +42,7 @@ class OrderEntity extends Equatable {
         products: products,
         status: OrderStatuses.values
             .firstWhere((e) => e.toString().split('.').last == json['status']),
-        date: json['date']);
+        date: json['date'],
+        deliveryTime: json['deliveryTime'] ?? '00:00');
   }
 }

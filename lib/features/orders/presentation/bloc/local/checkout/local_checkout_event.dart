@@ -31,6 +31,14 @@ class UpdateAddress extends LocalCheckoutEvent {
   List<Object> get props => [address];
 }
 
+class UpdateDeliveryTime extends LocalCheckoutEvent {
+  final String deliveryTime;
+  const UpdateDeliveryTime(this.deliveryTime);
+
+  @override
+  List<Object> get props => [deliveryTime];
+}
+
 class UpdatePaymentInfo extends LocalCheckoutEvent {
   final PaymentInfo paymentInfo;
   const UpdatePaymentInfo(this.paymentInfo);

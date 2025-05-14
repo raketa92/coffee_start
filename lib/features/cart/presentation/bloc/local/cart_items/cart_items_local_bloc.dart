@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:coffee_start/core/constants/storage_keys.dart';
 import 'package:coffee_start/features/cart/data/models/cart_item.dart';
 import 'package:coffee_start/features/cart/domain/entities/cart_item.dart';
 import 'package:coffee_start/features/cart/domain/usecases/add_to_cart.dart';
@@ -13,14 +14,19 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 part 'cart_items_local_event.dart';
 part 'cart_items_local_state.dart';
 
-class CartItemsLocalBloc
-    extends HydratedBloc<CartItemsLocalEvent, CartItemsLocalState> {
+class CartItemsLocalBloc extends Bloc<CartItemsLocalEvent, CartItemsLocalState>
+    with HydratedMixin {
+  final HydratedStorage storage;
   final GetCartItemsUseCase _getCartItemsUseCase;
   final AddToCartUseCase _addToCartUseCase;
   final RemoveFromCartUseCase _removeFromCartUseCase;
   final SaveCartItemsUseCase _saveCartItemsUseCase;
-  CartItemsLocalBloc(this._addToCartUseCase, this._getCartItemsUseCase,
-      this._removeFromCartUseCase, this._saveCartItemsUseCase)
+  CartItemsLocalBloc(
+      this.storage,
+      this._addToCartUseCase,
+      this._getCartItemsUseCase,
+      this._removeFromCartUseCase,
+      this._saveCartItemsUseCase)
       : super(CartItemsLocalInitial()) {
     on<GetCartItems>(onGetCartItems);
     on<AddToCart>(onAddToCart);
@@ -91,8 +97,20 @@ class CartItemsLocalBloc
             params: CartParams(shopGuid: item.shopGuid, product: item.product));
       }
       final updatedCartItems = await _getCartItemsUseCase();
+      final shopGuid = event.cartParams[0].shopGuid;
+      final isShopGuidNotInCart =
+          !updatedCartItems.any((cartItem) => cartItem.shopGuid == shopGuid);
+      if (isShopGuidNotInCart) {
+        await _removeCartData(shopGuid);
+      }
+
       emit(currentState.copyWith(cartItems: updatedCartItems));
     }
+  }
+
+  Future<void> _removeCartData(String shopGuid) async {
+    final key = checkoutDataStorageKey(shopGuid);
+    await storage.delete(key);
   }
 
   FutureOr<void> onIncreaseQuantity(

@@ -11,7 +11,8 @@ class OrderModel extends OrderEntity {
       required super.totalPrice,
       required super.products,
       required super.status,
-      required super.date});
+      required super.date,
+      required super.deliveryTime});
 
   factory OrderModel.fromJson(Map<String, dynamic> json) {
     var productsFromJson = json['OrderItems'] as List;
@@ -20,16 +21,18 @@ class OrderModel extends OrderEntity {
         .toList();
 
     return OrderModel(
-        guid: json['guid'] ?? '',
-        orderNumber: json['orderNumber'],
-        totalPrice: json['totalPrice'] is String
-            ? double.parse(json['totalPrice'])
-            : json['totalPrice'].toDouble(),
-        shopName: json['shopName'],
-        rating: json['shopRating'],
-        products: products,
-        status: OrderStatuses.values
-            .firstWhere((e) => e.toString().split('.').last == json['status']),
-        date: DateTime.parse(json['date']));
+      guid: json['guid'] ?? '',
+      orderNumber: json['orderNumber'],
+      totalPrice: json['totalPrice'] is String
+          ? double.parse(json['totalPrice'])
+          : json['totalPrice'].toDouble(),
+      shopName: json['shopName'],
+      rating: json['shopRating'],
+      products: products,
+      status: OrderStatuses.values
+          .firstWhere((e) => e.toString().split('.').last == json['status']),
+      date: DateTime.parse(json['date']),
+      deliveryTime: json['deliveryTime'] ?? '00:00',
+    );
   }
 }

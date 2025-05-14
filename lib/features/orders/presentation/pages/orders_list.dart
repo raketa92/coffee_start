@@ -25,7 +25,6 @@ class _OrdersListState extends State<OrdersList> {
         appBar: _appBar(),
         body: BlocBuilder<RemoteOrdersBloc, RemoteOrdersState>(
           builder: (context, state) {
-            print(state);
             if (state is RemoteOrdersInitial) {
               return _emptyOrdersView();
             }
@@ -115,8 +114,8 @@ class OrderListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String formattedDate =
-        DateFormat('dd.MM.yyyy – kk:mm').format(DateTime.now());
+    DateTime parsedDate = DateTime.parse(order.date.toString()).toLocal();
+    String formattedDate = DateFormat('dd.MM.yyyy – kk:mm').format(parsedDate);
     return ListTile(
       leading: Icon(Icons.shopping_bag, color: Colors.blue[700], size: 30),
       title: Text(

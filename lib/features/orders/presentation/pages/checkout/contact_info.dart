@@ -13,7 +13,6 @@ class ContactInfoForm extends StatefulWidget {
       {super.key, required this.formKey, required this.checkoutBloc});
   static var phoneController = TextEditingController();
   static var addressController = TextEditingController();
-  static var paymentMethodController = TextEditingController();
 
   @override
   State<ContactInfoForm> createState() => _ContactInfoFormState();
@@ -21,6 +20,15 @@ class ContactInfoForm extends StatefulWidget {
 
 class _ContactInfoFormState extends State<ContactInfoForm> {
   String? _paymentMethod;
+  String? _deliveryTime;
+
+  String? validateDeliveryTime() {
+    final value = _deliveryTime?.trim();
+    if (value == null || value.isEmpty) {
+      return 'Please select a delivery time';
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +50,11 @@ class _ContactInfoFormState extends State<ContactInfoForm> {
                 checkoutDataState.checkoutData.contactInfo.phone;
             ContactInfoForm.addressController.text =
                 checkoutDataState.checkoutData.contactInfo.address;
+            _deliveryTime ??=
+                checkoutDataState.checkoutData.contactInfo.deliveryTime;
             return Form(
               key: widget.formKey,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               child: Column(
                 children: [
                   TextFormField(
@@ -108,7 +119,11 @@ class _ContactInfoFormState extends State<ContactInfoForm> {
                     const Text(
                       "You will be redirected to bank website to fill card details",
                       style: TextStyle(fontSize: 16),
-                    )
+                    ),
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  deliveryTimes()
                 ],
               ),
             );
@@ -173,6 +188,49 @@ class _ContactInfoFormState extends State<ContactInfoForm> {
               }),
         ),
       ],
+    );
+  }
+
+  Widget deliveryTimes() {
+    return FormField(
+      validator: (value) => validateDeliveryTime(),
+      builder: (formFieldState) => Column(
+        children: [
+          const Text(
+            "Delivery time",
+            style: TextStyle(fontSize: 18),
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          ...deliveryTimeOptions.map((time) {
+            return RadioListTile<String>(
+                title: Text(time, style: const TextStyle(fontSize: 18)),
+                value: time,
+                groupValue: _deliveryTime,
+                onChanged: (String? value) {
+                  setState(() {
+                    if (value == null) return;
+                    _deliveryTime = value;
+                    formFieldState.didChange(value);
+                    widget.checkoutBloc.add(UpdateDeliveryTime(value));
+                    widget.formKey.currentState!.validate();
+                  });
+                });
+          }),
+          if (formFieldState.hasError)
+            Align(
+              alignment: Alignment.bottomLeft,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 16, top: 4),
+                child: Text(
+                  formFieldState.errorText ?? '',
+                  style: const TextStyle(color: Colors.red),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

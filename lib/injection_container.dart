@@ -133,7 +133,7 @@ Future<void> initializeDependencies() async {
   sl.registerFactory<LikedProductsLocalBloc>(
       () => LikedProductsLocalBloc(sl(), sl(), sl()));
   sl.registerFactory<CartItemsLocalBloc>(
-      () => CartItemsLocalBloc(sl(), sl(), sl(), sl()));
+      () => CartItemsLocalBloc(storage, sl(), sl(), sl(), sl()));
   sl.registerFactory<CardLocalBloc>(
       () => CardLocalBloc(sl(), sl(), sl(), sl()));
   sl.registerFactory<RemoteOrdersBloc>(

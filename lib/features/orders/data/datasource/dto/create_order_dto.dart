@@ -17,6 +17,7 @@ class CreateOrderDto {
   String shopGuid;
   String phone;
   String address;
+  String deliveryTime;
   String paymentMethod;
   double totalPrice;
   List<CartProductDto> orderItems;
@@ -26,6 +27,7 @@ class CreateOrderDto {
     required this.shopGuid,
     required this.phone,
     required this.address,
+    required this.deliveryTime,
     required this.paymentMethod,
     required this.totalPrice,
     required this.orderItems,
@@ -37,6 +39,7 @@ class CreateOrderDto {
       'shopGuid': shopGuid,
       'phone': phone,
       'address': address,
+      'deliveryTime': deliveryTime,
       'paymentMethod': paymentMethod,
       'totalPrice': totalPrice,
       'orderItems': orderItems.map((item) => item.toJson()).toList()
