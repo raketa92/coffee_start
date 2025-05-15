@@ -58,6 +58,20 @@ android {
             signingConfig signingConfigs.debug
         }
     }
+
+    flavorDimensions += "default"
+    productFlavors {
+        create("dev") {
+            dimension = "default"
+            resValue(type = "string", name = "app_name", value = "Coffee Start dev")
+            applicationSuffix = ".dev"
+        }
+        create("prod") {
+            dimension = "default"
+            resValue(type = "string", name = "app_name", value = "Coffee Start")
+            applicationSuffix = ".prod"
+        }
+    }
 }
 
 flutter {

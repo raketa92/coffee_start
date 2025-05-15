@@ -1,4 +1,6 @@
-const String apiBaseUrl = 'http://localhost:3000';
+import 'package:coffee_start/config/app_config.dart';
+
+const String apiBaseUrl = AppConfig.baseUrl;
 const String productImageUrl = '$apiBaseUrl/images/product';
 const String categoryImageUrl = '$apiBaseUrl/images/category';
 const String shopImageUrl = '$apiBaseUrl/images/shop';
