@@ -23,7 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.example.coffee_start"
+    namespace "com.coffee_start.coffee"
     compileSdk flutter.compileSdkVersion
     ndkVersion flutter.ndkVersion
 
