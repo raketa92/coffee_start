@@ -23,7 +23,7 @@ if (flutterVersionName == null) {
 }
 
 android {
-    namespace "com.coffee_start.coffee"
+    namespace "com.example.coffee_start"
     compileSdk flutter.compileSdkVersion
     ndkVersion flutter.ndkVersion
 
@@ -61,17 +61,17 @@ android {
 
     flavorDimensions += "default"
     productFlavors {
-        create("dev") {
-            dimension = "default"
-            resValue(type = "string", name = "app_name", value = "Coffee Start dev")
-            applicationSuffix = ".dev"
+        dev {
+            dimension "default"
+            resValue "string", "app_name", "Coffee Start dev"
+            applicationIdSuffix ".dev"
         }
-        create("prod") {
-            dimension = "default"
-            resValue(type = "string", name = "app_name", value = "Coffee Start")
-            applicationSuffix = ".prod"
+        prod {
+            dimension "default"
+            resValue "string", "app_name", "Coffee Start"
+            applicationIdSuffix ".prod"
         }
-    }
+}
 }
 
 flutter {
