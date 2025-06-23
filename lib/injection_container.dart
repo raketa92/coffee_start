@@ -3,9 +3,11 @@ import 'package:coffee_start/features/auth/data/repository/auth_repository_impl.
 import 'package:coffee_start/features/auth/domain/repository/auth_repository.dart';
 import 'package:coffee_start/features/auth/domain/usecases/logout.dart';
 import 'package:coffee_start/features/auth/domain/usecases/refresh_token.dart';
+import 'package:coffee_start/features/auth/domain/usecases/request_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/save_tokens.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_in.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_up.dart';
+import 'package:coffee_start/features/auth/domain/usecases/verify_otp.dart';
 import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
 import 'package:coffee_start/features/banner/data/datasource/remote/banner_api_service.dart';
 import 'package:coffee_start/features/banner/data/repository/banner_repository_impl.dart';
@@ -145,6 +147,8 @@ Future<void> initializeDependencies() async {
         sl(),
         sl(),
         sl(),
+        sl(),
+        sl(),
       ));
   sl.registerFactory<BannerBloc>(() => BannerBloc(sl()));
   sl.registerFactory<UserBloc>(() => UserBloc(sl()));
@@ -187,4 +191,6 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<UpdateProfileUseCase>(UpdateProfileUseCase(sl()));
   sl.registerSingleton<SearchProductsUseCase>(SearchProductsUseCase(sl()));
   sl.registerSingleton<SearchShopsUseCase>(SearchShopsUseCase(sl()));
+  sl.registerSingleton<VerifyOtpUseCase>(VerifyOtpUseCase(sl()));
+  sl.registerSingleton<RequestOtpUseCase>(RequestOtpUseCase(sl()));
 }

@@ -13,7 +13,7 @@ abstract class AuthApiService {
   @Headers({
     'Content-Type': 'application/json',
   })
-  Future<HttpResponse<ApiResponse<AuthResponseDto>>> signUp(
+  Future<HttpResponse<ApiResponse<UserSignUpResponseDto>>> signUp(
       @Body() SignUpDto signUpDto);
 
   @POST('/auth/login')
@@ -36,4 +36,18 @@ abstract class AuthApiService {
   })
   Future<HttpResponse<ApiResponse<LogoutResponse>>> logout(
       @Header('Authorization') String refreshToken);
+
+  @POST('/otp/response')
+  @Headers({
+    'Content-Type': 'application/json',
+  })
+  Future<HttpResponse<ApiResponse<AuthResponseDto>>> verifyOtp(
+      @Body() VerifyOtpDto verifyOtpDto);
+
+  @POST('/otp/request')
+  @Headers({
+    'Content-Type': 'application/json',
+  })
+  Future<HttpResponse<ApiResponse<AuthResponseDto>>> requestOtp(
+      @Body() RequestOtpDto requestOtpDto);
 }

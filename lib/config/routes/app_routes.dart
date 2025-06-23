@@ -90,7 +90,8 @@ class AppRoutes {
         return _materialRoute(const ResetPasswordPage());
 
       case otpRoute:
-        return _materialRoute(const OtpPage());
+        final String userPhone = settings.arguments as String;
+        return _materialRoute(OtpPage(userPhone: userPhone));
 
       default:
         return _materialRoute(const MainLayout());

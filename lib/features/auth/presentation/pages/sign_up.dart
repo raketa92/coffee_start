@@ -29,6 +29,14 @@ class _SignUpPageState extends State<SignUpPage> {
   String errorMessage = '';
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FocusScope.of(context).requestFocus(phoneFocusNode);
+    });
+  }
+
+  @override
   void dispose() {
     passwordController.dispose();
     confirmPasswordController.dispose();
@@ -66,7 +74,7 @@ class _SignUpPageState extends State<SignUpPage> {
 
       final signUpDto = SignUpDto(
         password: passwordController.text,
-        phone: phoneController.text,
+        phone: phone,
       );
       authBloc.add(AuthEvent.signUp(signUpDto));
 
@@ -84,27 +92,20 @@ class _SignUpPageState extends State<SignUpPage> {
       ),
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          state.when(
-              initial: () {},
+          state.maybeWhen(
               loading: () {
                 setState(() {
                   isLoading = true;
                   errorMessage = '';
                 });
               },
-              authenticated: (user) {
+              registered: (user) {
                 setState(() {
                   isLoading = false;
                 });
-                Navigator.pushNamed(
-                  context,
-                  otpRoute,
-                );
-                // Navigator.pushNamedAndRemoveUntil(
-                // context, homeRoute, (route) => false);
+                Navigator.pushNamed(context, otpRoute, arguments: user.phone);
               },
-              unauthenticated: () {},
-              tokenRenewed: () {},
+              orElse: () {},
               error: (error) {
                 setState(() {
                   isLoading = false;
@@ -167,7 +168,6 @@ class _SignUpPageState extends State<SignUpPage> {
                                 }
                                 return null;
                               },
-                              // autofocus: true,
                               autovalidateMode: AutovalidateMode.always,
                               controller: phoneController,
                               focusNode: phoneFocusNode,
@@ -184,7 +184,8 @@ class _SignUpPageState extends State<SignUpPage> {
                                 }
                                 return null;
                               },
-                              autovalidateMode: AutovalidateMode.always,
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
                             ),
                             const SizedBox(height: 16),
                             TextFormField(
@@ -200,7 +201,8 @@ class _SignUpPageState extends State<SignUpPage> {
                                 }
                                 return null;
                               },
-                              autovalidateMode: AutovalidateMode.always,
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
                             ),
                             const SizedBox(height: 40),
                             if (errorMessage.isNotEmpty)
