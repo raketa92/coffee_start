@@ -32,6 +32,14 @@ class _SignInPageState extends State<SignInPage> {
   String phone = '';
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      FocusScope.of(context).requestFocus(phoneFocusNode);
+    });
+  }
+
+  @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
@@ -92,8 +100,7 @@ class _SignInPageState extends State<SignInPage> {
       ),
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          state.when(
-            initial: () {},
+          state.maybeWhen(
             loading: () {
               setState(() {
                 isLoading = true;
@@ -107,8 +114,13 @@ class _SignInPageState extends State<SignInPage> {
               Navigator.pushNamedAndRemoveUntil(
                   context, homeRoute, (route) => false);
             },
-            unauthenticated: () {},
-            tokenRenewed: () {},
+            registered: (user) {
+              Navigator.pushNamed(context, otpRoute, arguments: user.phone);
+            },
+            unverified: () {
+              Navigator.pushNamed(context, otpRoute, arguments: phone);
+            },
+            orElse: () {},
             error: (error) {
               setState(() {
                 isLoading = false;
@@ -171,7 +183,6 @@ class _SignInPageState extends State<SignInPage> {
                                 }
                                 return null;
                               },
-                              // autofocus: true,
                               autovalidateMode: AutovalidateMode.always,
                               controller: phoneController,
                               focusNode: phoneFocusNode,
@@ -189,7 +200,8 @@ class _SignInPageState extends State<SignInPage> {
                                 }
                                 return null;
                               },
-                              autovalidateMode: AutovalidateMode.always,
+                              autovalidateMode:
+                                  AutovalidateMode.onUserInteraction,
                             ),
                             if (errorMessage.isNotEmpty)
                               Padding(

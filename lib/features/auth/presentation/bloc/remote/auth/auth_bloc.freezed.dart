@@ -23,6 +23,8 @@ mixin _$AuthEvent {
     required TResult Function(SignInDto signInDto) signIn,
     required TResult Function(String refreshToken) refreshToken,
     required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -32,6 +34,8 @@ mixin _$AuthEvent {
     TResult? Function(SignInDto signInDto)? signIn,
     TResult? Function(String refreshToken)? refreshToken,
     TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -41,6 +45,8 @@ mixin _$AuthEvent {
     TResult Function(SignInDto signInDto)? signIn,
     TResult Function(String refreshToken)? refreshToken,
     TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -51,6 +57,8 @@ mixin _$AuthEvent {
     required TResult Function(_SignIn value) signIn,
     required TResult Function(_RefreshToken value) refreshToken,
     required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -60,6 +68,8 @@ mixin _$AuthEvent {
     TResult? Function(_SignIn value)? signIn,
     TResult? Function(_RefreshToken value)? refreshToken,
     TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -69,6 +79,8 @@ mixin _$AuthEvent {
     TResult Function(_SignIn value)? signIn,
     TResult Function(_RefreshToken value)? refreshToken,
     TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -140,6 +152,8 @@ class _$StartedImpl implements _Started {
     required TResult Function(SignInDto signInDto) signIn,
     required TResult Function(String refreshToken) refreshToken,
     required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
   }) {
     return started();
   }
@@ -152,6 +166,8 @@ class _$StartedImpl implements _Started {
     TResult? Function(SignInDto signInDto)? signIn,
     TResult? Function(String refreshToken)? refreshToken,
     TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
   }) {
     return started?.call();
   }
@@ -164,6 +180,8 @@ class _$StartedImpl implements _Started {
     TResult Function(SignInDto signInDto)? signIn,
     TResult Function(String refreshToken)? refreshToken,
     TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -180,6 +198,8 @@ class _$StartedImpl implements _Started {
     required TResult Function(_SignIn value) signIn,
     required TResult Function(_RefreshToken value) refreshToken,
     required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
   }) {
     return started(this);
   }
@@ -192,6 +212,8 @@ class _$StartedImpl implements _Started {
     TResult? Function(_SignIn value)? signIn,
     TResult? Function(_RefreshToken value)? refreshToken,
     TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
   }) {
     return started?.call(this);
   }
@@ -204,6 +226,8 @@ class _$StartedImpl implements _Started {
     TResult Function(_SignIn value)? signIn,
     TResult Function(_RefreshToken value)? refreshToken,
     TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -291,6 +315,8 @@ class _$SignUpImpl implements _SignUp {
     required TResult Function(SignInDto signInDto) signIn,
     required TResult Function(String refreshToken) refreshToken,
     required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
   }) {
     return signUp(signUpDto);
   }
@@ -303,6 +329,8 @@ class _$SignUpImpl implements _SignUp {
     TResult? Function(SignInDto signInDto)? signIn,
     TResult? Function(String refreshToken)? refreshToken,
     TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
   }) {
     return signUp?.call(signUpDto);
   }
@@ -315,6 +343,8 @@ class _$SignUpImpl implements _SignUp {
     TResult Function(SignInDto signInDto)? signIn,
     TResult Function(String refreshToken)? refreshToken,
     TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
     required TResult orElse(),
   }) {
     if (signUp != null) {
@@ -331,6 +361,8 @@ class _$SignUpImpl implements _SignUp {
     required TResult Function(_SignIn value) signIn,
     required TResult Function(_RefreshToken value) refreshToken,
     required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
   }) {
     return signUp(this);
   }
@@ -343,6 +375,8 @@ class _$SignUpImpl implements _SignUp {
     TResult? Function(_SignIn value)? signIn,
     TResult? Function(_RefreshToken value)? refreshToken,
     TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
   }) {
     return signUp?.call(this);
   }
@@ -355,6 +389,8 @@ class _$SignUpImpl implements _SignUp {
     TResult Function(_SignIn value)? signIn,
     TResult Function(_RefreshToken value)? refreshToken,
     TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
     required TResult orElse(),
   }) {
     if (signUp != null) {
@@ -450,6 +486,8 @@ class _$SignInImpl implements _SignIn {
     required TResult Function(SignInDto signInDto) signIn,
     required TResult Function(String refreshToken) refreshToken,
     required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
   }) {
     return signIn(signInDto);
   }
@@ -462,6 +500,8 @@ class _$SignInImpl implements _SignIn {
     TResult? Function(SignInDto signInDto)? signIn,
     TResult? Function(String refreshToken)? refreshToken,
     TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
   }) {
     return signIn?.call(signInDto);
   }
@@ -474,6 +514,8 @@ class _$SignInImpl implements _SignIn {
     TResult Function(SignInDto signInDto)? signIn,
     TResult Function(String refreshToken)? refreshToken,
     TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
     required TResult orElse(),
   }) {
     if (signIn != null) {
@@ -490,6 +532,8 @@ class _$SignInImpl implements _SignIn {
     required TResult Function(_SignIn value) signIn,
     required TResult Function(_RefreshToken value) refreshToken,
     required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
   }) {
     return signIn(this);
   }
@@ -502,6 +546,8 @@ class _$SignInImpl implements _SignIn {
     TResult? Function(_SignIn value)? signIn,
     TResult? Function(_RefreshToken value)? refreshToken,
     TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
   }) {
     return signIn?.call(this);
   }
@@ -514,6 +560,8 @@ class _$SignInImpl implements _SignIn {
     TResult Function(_SignIn value)? signIn,
     TResult Function(_RefreshToken value)? refreshToken,
     TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
     required TResult orElse(),
   }) {
     if (signIn != null) {
@@ -609,6 +657,8 @@ class _$RefreshTokenImpl implements _RefreshToken {
     required TResult Function(SignInDto signInDto) signIn,
     required TResult Function(String refreshToken) refreshToken,
     required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
   }) {
     return refreshToken(this.refreshToken);
   }
@@ -621,6 +671,8 @@ class _$RefreshTokenImpl implements _RefreshToken {
     TResult? Function(SignInDto signInDto)? signIn,
     TResult? Function(String refreshToken)? refreshToken,
     TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
   }) {
     return refreshToken?.call(this.refreshToken);
   }
@@ -633,6 +685,8 @@ class _$RefreshTokenImpl implements _RefreshToken {
     TResult Function(SignInDto signInDto)? signIn,
     TResult Function(String refreshToken)? refreshToken,
     TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
     required TResult orElse(),
   }) {
     if (refreshToken != null) {
@@ -649,6 +703,8 @@ class _$RefreshTokenImpl implements _RefreshToken {
     required TResult Function(_SignIn value) signIn,
     required TResult Function(_RefreshToken value) refreshToken,
     required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
   }) {
     return refreshToken(this);
   }
@@ -661,6 +717,8 @@ class _$RefreshTokenImpl implements _RefreshToken {
     TResult? Function(_SignIn value)? signIn,
     TResult? Function(_RefreshToken value)? refreshToken,
     TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
   }) {
     return refreshToken?.call(this);
   }
@@ -673,6 +731,8 @@ class _$RefreshTokenImpl implements _RefreshToken {
     TResult Function(_SignIn value)? signIn,
     TResult Function(_RefreshToken value)? refreshToken,
     TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
     required TResult orElse(),
   }) {
     if (refreshToken != null) {
@@ -740,6 +800,8 @@ class _$LogoutImpl implements _Logout {
     required TResult Function(SignInDto signInDto) signIn,
     required TResult Function(String refreshToken) refreshToken,
     required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
   }) {
     return logout();
   }
@@ -752,6 +814,8 @@ class _$LogoutImpl implements _Logout {
     TResult? Function(SignInDto signInDto)? signIn,
     TResult? Function(String refreshToken)? refreshToken,
     TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
   }) {
     return logout?.call();
   }
@@ -764,6 +828,8 @@ class _$LogoutImpl implements _Logout {
     TResult Function(SignInDto signInDto)? signIn,
     TResult Function(String refreshToken)? refreshToken,
     TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
     required TResult orElse(),
   }) {
     if (logout != null) {
@@ -780,6 +846,8 @@ class _$LogoutImpl implements _Logout {
     required TResult Function(_SignIn value) signIn,
     required TResult Function(_RefreshToken value) refreshToken,
     required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
   }) {
     return logout(this);
   }
@@ -792,6 +860,8 @@ class _$LogoutImpl implements _Logout {
     TResult? Function(_SignIn value)? signIn,
     TResult? Function(_RefreshToken value)? refreshToken,
     TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
   }) {
     return logout?.call(this);
   }
@@ -804,6 +874,8 @@ class _$LogoutImpl implements _Logout {
     TResult Function(_SignIn value)? signIn,
     TResult Function(_RefreshToken value)? refreshToken,
     TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
     required TResult orElse(),
   }) {
     if (logout != null) {
@@ -818,12 +890,357 @@ abstract class _Logout implements AuthEvent {
 }
 
 /// @nodoc
+abstract class _$$VerifyOtpImplCopyWith<$Res> {
+  factory _$$VerifyOtpImplCopyWith(
+          _$VerifyOtpImpl value, $Res Function(_$VerifyOtpImpl) then) =
+      __$$VerifyOtpImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({VerifyOtpDto verifyOtpDto});
+}
+
+/// @nodoc
+class __$$VerifyOtpImplCopyWithImpl<$Res>
+    extends _$AuthEventCopyWithImpl<$Res, _$VerifyOtpImpl>
+    implements _$$VerifyOtpImplCopyWith<$Res> {
+  __$$VerifyOtpImplCopyWithImpl(
+      _$VerifyOtpImpl _value, $Res Function(_$VerifyOtpImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? verifyOtpDto = null,
+  }) {
+    return _then(_$VerifyOtpImpl(
+      null == verifyOtpDto
+          ? _value.verifyOtpDto
+          : verifyOtpDto // ignore: cast_nullable_to_non_nullable
+              as VerifyOtpDto,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$VerifyOtpImpl implements _VerifyOtp {
+  const _$VerifyOtpImpl(this.verifyOtpDto);
+
+  @override
+  final VerifyOtpDto verifyOtpDto;
+
+  @override
+  String toString() {
+    return 'AuthEvent.verifyOtp(verifyOtpDto: $verifyOtpDto)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$VerifyOtpImpl &&
+            (identical(other.verifyOtpDto, verifyOtpDto) ||
+                other.verifyOtpDto == verifyOtpDto));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, verifyOtpDto);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$VerifyOtpImplCopyWith<_$VerifyOtpImpl> get copyWith =>
+      __$$VerifyOtpImplCopyWithImpl<_$VerifyOtpImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function(SignUpDto signUpDto) signUp,
+    required TResult Function(SignInDto signInDto) signIn,
+    required TResult Function(String refreshToken) refreshToken,
+    required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+  }) {
+    return verifyOtp(verifyOtpDto);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function(SignUpDto signUpDto)? signUp,
+    TResult? Function(SignInDto signInDto)? signIn,
+    TResult? Function(String refreshToken)? refreshToken,
+    TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+  }) {
+    return verifyOtp?.call(verifyOtpDto);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function(SignUpDto signUpDto)? signUp,
+    TResult Function(SignInDto signInDto)? signIn,
+    TResult Function(String refreshToken)? refreshToken,
+    TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    required TResult orElse(),
+  }) {
+    if (verifyOtp != null) {
+      return verifyOtp(verifyOtpDto);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(_SignUp value) signUp,
+    required TResult Function(_SignIn value) signIn,
+    required TResult Function(_RefreshToken value) refreshToken,
+    required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
+  }) {
+    return verifyOtp(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(_SignUp value)? signUp,
+    TResult? Function(_SignIn value)? signIn,
+    TResult? Function(_RefreshToken value)? refreshToken,
+    TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
+  }) {
+    return verifyOtp?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(_SignUp value)? signUp,
+    TResult Function(_SignIn value)? signIn,
+    TResult Function(_RefreshToken value)? refreshToken,
+    TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
+    required TResult orElse(),
+  }) {
+    if (verifyOtp != null) {
+      return verifyOtp(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _VerifyOtp implements AuthEvent {
+  const factory _VerifyOtp(final VerifyOtpDto verifyOtpDto) = _$VerifyOtpImpl;
+
+  VerifyOtpDto get verifyOtpDto;
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$VerifyOtpImplCopyWith<_$VerifyOtpImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$RequestOtpImplCopyWith<$Res> {
+  factory _$$RequestOtpImplCopyWith(
+          _$RequestOtpImpl value, $Res Function(_$RequestOtpImpl) then) =
+      __$$RequestOtpImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({RequestOtpDto requestOtpDto});
+}
+
+/// @nodoc
+class __$$RequestOtpImplCopyWithImpl<$Res>
+    extends _$AuthEventCopyWithImpl<$Res, _$RequestOtpImpl>
+    implements _$$RequestOtpImplCopyWith<$Res> {
+  __$$RequestOtpImplCopyWithImpl(
+      _$RequestOtpImpl _value, $Res Function(_$RequestOtpImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? requestOtpDto = null,
+  }) {
+    return _then(_$RequestOtpImpl(
+      null == requestOtpDto
+          ? _value.requestOtpDto
+          : requestOtpDto // ignore: cast_nullable_to_non_nullable
+              as RequestOtpDto,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$RequestOtpImpl implements _RequestOtp {
+  const _$RequestOtpImpl(this.requestOtpDto);
+
+  @override
+  final RequestOtpDto requestOtpDto;
+
+  @override
+  String toString() {
+    return 'AuthEvent.requestOtp(requestOtpDto: $requestOtpDto)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$RequestOtpImpl &&
+            (identical(other.requestOtpDto, requestOtpDto) ||
+                other.requestOtpDto == requestOtpDto));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, requestOtpDto);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RequestOtpImplCopyWith<_$RequestOtpImpl> get copyWith =>
+      __$$RequestOtpImplCopyWithImpl<_$RequestOtpImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function(SignUpDto signUpDto) signUp,
+    required TResult Function(SignInDto signInDto) signIn,
+    required TResult Function(String refreshToken) refreshToken,
+    required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+  }) {
+    return requestOtp(requestOtpDto);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function(SignUpDto signUpDto)? signUp,
+    TResult? Function(SignInDto signInDto)? signIn,
+    TResult? Function(String refreshToken)? refreshToken,
+    TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+  }) {
+    return requestOtp?.call(requestOtpDto);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function(SignUpDto signUpDto)? signUp,
+    TResult Function(SignInDto signInDto)? signIn,
+    TResult Function(String refreshToken)? refreshToken,
+    TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    required TResult orElse(),
+  }) {
+    if (requestOtp != null) {
+      return requestOtp(requestOtpDto);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(_SignUp value) signUp,
+    required TResult Function(_SignIn value) signIn,
+    required TResult Function(_RefreshToken value) refreshToken,
+    required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
+  }) {
+    return requestOtp(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(_SignUp value)? signUp,
+    TResult? Function(_SignIn value)? signIn,
+    TResult? Function(_RefreshToken value)? refreshToken,
+    TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
+  }) {
+    return requestOtp?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(_SignUp value)? signUp,
+    TResult Function(_SignIn value)? signIn,
+    TResult Function(_RefreshToken value)? refreshToken,
+    TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
+    required TResult orElse(),
+  }) {
+    if (requestOtp != null) {
+      return requestOtp(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _RequestOtp implements AuthEvent {
+  const factory _RequestOtp(final RequestOtpDto requestOtpDto) =
+      _$RequestOtpImpl;
+
+  RequestOtpDto get requestOtpDto;
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$RequestOtpImplCopyWith<_$RequestOtpImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
 mixin _$AuthState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -834,6 +1251,8 @@ mixin _$AuthState {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -844,6 +1263,8 @@ mixin _$AuthState {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -855,6 +1276,8 @@ mixin _$AuthState {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
     required TResult Function(_Unauthenticated value) unauthenticated,
     required TResult Function(_TokenRenewed value) tokenRenewed,
     required TResult Function(_Error value) error,
@@ -865,6 +1288,8 @@ mixin _$AuthState {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
     TResult? Function(_Unauthenticated value)? unauthenticated,
     TResult? Function(_TokenRenewed value)? tokenRenewed,
     TResult? Function(_Error value)? error,
@@ -875,6 +1300,8 @@ mixin _$AuthState {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
     TResult Function(_Unauthenticated value)? unauthenticated,
     TResult Function(_TokenRenewed value)? tokenRenewed,
     TResult Function(_Error value)? error,
@@ -947,6 +1374,8 @@ class _$InitialImpl implements _Initial {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -960,6 +1389,8 @@ class _$InitialImpl implements _Initial {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -973,6 +1404,8 @@ class _$InitialImpl implements _Initial {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -990,6 +1423,8 @@ class _$InitialImpl implements _Initial {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
     required TResult Function(_Unauthenticated value) unauthenticated,
     required TResult Function(_TokenRenewed value) tokenRenewed,
     required TResult Function(_Error value) error,
@@ -1003,6 +1438,8 @@ class _$InitialImpl implements _Initial {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
     TResult? Function(_Unauthenticated value)? unauthenticated,
     TResult? Function(_TokenRenewed value)? tokenRenewed,
     TResult? Function(_Error value)? error,
@@ -1016,6 +1453,8 @@ class _$InitialImpl implements _Initial {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
     TResult Function(_Unauthenticated value)? unauthenticated,
     TResult Function(_TokenRenewed value)? tokenRenewed,
     TResult Function(_Error value)? error,
@@ -1076,6 +1515,8 @@ class _$LoadingImpl implements _Loading {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1089,6 +1530,8 @@ class _$LoadingImpl implements _Loading {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1102,6 +1545,8 @@ class _$LoadingImpl implements _Loading {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1119,6 +1564,8 @@ class _$LoadingImpl implements _Loading {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
     required TResult Function(_Unauthenticated value) unauthenticated,
     required TResult Function(_TokenRenewed value) tokenRenewed,
     required TResult Function(_Error value) error,
@@ -1132,6 +1579,8 @@ class _$LoadingImpl implements _Loading {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
     TResult? Function(_Unauthenticated value)? unauthenticated,
     TResult? Function(_TokenRenewed value)? tokenRenewed,
     TResult? Function(_Error value)? error,
@@ -1145,6 +1594,8 @@ class _$LoadingImpl implements _Loading {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
     TResult Function(_Unauthenticated value)? unauthenticated,
     TResult Function(_TokenRenewed value)? tokenRenewed,
     TResult Function(_Error value)? error,
@@ -1244,6 +1695,8 @@ class _$AuthenticatedImpl implements _Authenticated {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1257,6 +1710,8 @@ class _$AuthenticatedImpl implements _Authenticated {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1270,6 +1725,8 @@ class _$AuthenticatedImpl implements _Authenticated {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1287,6 +1744,8 @@ class _$AuthenticatedImpl implements _Authenticated {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
     required TResult Function(_Unauthenticated value) unauthenticated,
     required TResult Function(_TokenRenewed value) tokenRenewed,
     required TResult Function(_Error value) error,
@@ -1300,6 +1759,8 @@ class _$AuthenticatedImpl implements _Authenticated {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
     TResult? Function(_Unauthenticated value)? unauthenticated,
     TResult? Function(_TokenRenewed value)? tokenRenewed,
     TResult? Function(_Error value)? error,
@@ -1313,6 +1774,8 @@ class _$AuthenticatedImpl implements _Authenticated {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
     TResult Function(_Unauthenticated value)? unauthenticated,
     TResult Function(_TokenRenewed value)? tokenRenewed,
     TResult Function(_Error value)? error,
@@ -1336,6 +1799,336 @@ abstract class _Authenticated implements AuthState {
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$AuthenticatedImplCopyWith<_$AuthenticatedImpl> get copyWith =>
       throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$RegisteredImplCopyWith<$Res> {
+  factory _$$RegisteredImplCopyWith(
+          _$RegisteredImpl value, $Res Function(_$RegisteredImpl) then) =
+      __$$RegisteredImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({UserEntity user});
+
+  $UserEntityCopyWith<$Res> get user;
+}
+
+/// @nodoc
+class __$$RegisteredImplCopyWithImpl<$Res>
+    extends _$AuthStateCopyWithImpl<$Res, _$RegisteredImpl>
+    implements _$$RegisteredImplCopyWith<$Res> {
+  __$$RegisteredImplCopyWithImpl(
+      _$RegisteredImpl _value, $Res Function(_$RegisteredImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? user = null,
+  }) {
+    return _then(_$RegisteredImpl(
+      user: null == user
+          ? _value.user
+          : user // ignore: cast_nullable_to_non_nullable
+              as UserEntity,
+    ));
+  }
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserEntityCopyWith<$Res> get user {
+    return $UserEntityCopyWith<$Res>(_value.user, (value) {
+      return _then(_value.copyWith(user: value));
+    });
+  }
+}
+
+/// @nodoc
+
+class _$RegisteredImpl implements _Registered {
+  const _$RegisteredImpl({required this.user});
+
+  @override
+  final UserEntity user;
+
+  @override
+  String toString() {
+    return 'AuthState.registered(user: $user)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$RegisteredImpl &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, user);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$RegisteredImplCopyWith<_$RegisteredImpl> get copyWith =>
+      __$$RegisteredImplCopyWithImpl<_$RegisteredImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
+    required TResult Function() unauthenticated,
+    required TResult Function() tokenRenewed,
+    required TResult Function(String error) error,
+  }) {
+    return registered(user);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
+    TResult? Function()? unauthenticated,
+    TResult? Function()? tokenRenewed,
+    TResult? Function(String error)? error,
+  }) {
+    return registered?.call(user);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
+    TResult Function()? unauthenticated,
+    TResult Function()? tokenRenewed,
+    TResult Function(String error)? error,
+    required TResult orElse(),
+  }) {
+    if (registered != null) {
+      return registered(user);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
+    required TResult Function(_Unauthenticated value) unauthenticated,
+    required TResult Function(_TokenRenewed value) tokenRenewed,
+    required TResult Function(_Error value) error,
+  }) {
+    return registered(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
+    TResult? Function(_Unauthenticated value)? unauthenticated,
+    TResult? Function(_TokenRenewed value)? tokenRenewed,
+    TResult? Function(_Error value)? error,
+  }) {
+    return registered?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
+    TResult Function(_Unauthenticated value)? unauthenticated,
+    TResult Function(_TokenRenewed value)? tokenRenewed,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (registered != null) {
+      return registered(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Registered implements AuthState {
+  const factory _Registered({required final UserEntity user}) =
+      _$RegisteredImpl;
+
+  UserEntity get user;
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$RegisteredImplCopyWith<_$RegisteredImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$UnverifiedImplCopyWith<$Res> {
+  factory _$$UnverifiedImplCopyWith(
+          _$UnverifiedImpl value, $Res Function(_$UnverifiedImpl) then) =
+      __$$UnverifiedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$UnverifiedImplCopyWithImpl<$Res>
+    extends _$AuthStateCopyWithImpl<$Res, _$UnverifiedImpl>
+    implements _$$UnverifiedImplCopyWith<$Res> {
+  __$$UnverifiedImplCopyWithImpl(
+      _$UnverifiedImpl _value, $Res Function(_$UnverifiedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$UnverifiedImpl implements _Unverified {
+  const _$UnverifiedImpl();
+
+  @override
+  String toString() {
+    return 'AuthState.unverified()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$UnverifiedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
+    required TResult Function() unauthenticated,
+    required TResult Function() tokenRenewed,
+    required TResult Function(String error) error,
+  }) {
+    return unverified();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
+    TResult? Function()? unauthenticated,
+    TResult? Function()? tokenRenewed,
+    TResult? Function(String error)? error,
+  }) {
+    return unverified?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
+    TResult Function()? unauthenticated,
+    TResult Function()? tokenRenewed,
+    TResult Function(String error)? error,
+    required TResult orElse(),
+  }) {
+    if (unverified != null) {
+      return unverified();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
+    required TResult Function(_Unauthenticated value) unauthenticated,
+    required TResult Function(_TokenRenewed value) tokenRenewed,
+    required TResult Function(_Error value) error,
+  }) {
+    return unverified(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
+    TResult? Function(_Unauthenticated value)? unauthenticated,
+    TResult? Function(_TokenRenewed value)? tokenRenewed,
+    TResult? Function(_Error value)? error,
+  }) {
+    return unverified?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
+    TResult Function(_Unauthenticated value)? unauthenticated,
+    TResult Function(_TokenRenewed value)? tokenRenewed,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (unverified != null) {
+      return unverified(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _Unverified implements AuthState {
+  const factory _Unverified() = _$UnverifiedImpl;
 }
 
 /// @nodoc
@@ -1382,6 +2175,8 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1395,6 +2190,8 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1408,6 +2205,8 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1425,6 +2224,8 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
     required TResult Function(_Unauthenticated value) unauthenticated,
     required TResult Function(_TokenRenewed value) tokenRenewed,
     required TResult Function(_Error value) error,
@@ -1438,6 +2239,8 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
     TResult? Function(_Unauthenticated value)? unauthenticated,
     TResult? Function(_TokenRenewed value)? tokenRenewed,
     TResult? Function(_Error value)? error,
@@ -1451,6 +2254,8 @@ class _$UnauthenticatedImpl implements _Unauthenticated {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
     TResult Function(_Unauthenticated value)? unauthenticated,
     TResult Function(_TokenRenewed value)? tokenRenewed,
     TResult Function(_Error value)? error,
@@ -1511,6 +2316,8 @@ class _$TokenRenewedImpl implements _TokenRenewed {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1524,6 +2331,8 @@ class _$TokenRenewedImpl implements _TokenRenewed {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1537,6 +2346,8 @@ class _$TokenRenewedImpl implements _TokenRenewed {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1554,6 +2365,8 @@ class _$TokenRenewedImpl implements _TokenRenewed {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
     required TResult Function(_Unauthenticated value) unauthenticated,
     required TResult Function(_TokenRenewed value) tokenRenewed,
     required TResult Function(_Error value) error,
@@ -1567,6 +2380,8 @@ class _$TokenRenewedImpl implements _TokenRenewed {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
     TResult? Function(_Unauthenticated value)? unauthenticated,
     TResult? Function(_TokenRenewed value)? tokenRenewed,
     TResult? Function(_Error value)? error,
@@ -1580,6 +2395,8 @@ class _$TokenRenewedImpl implements _TokenRenewed {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
     TResult Function(_Unauthenticated value)? unauthenticated,
     TResult Function(_TokenRenewed value)? tokenRenewed,
     TResult Function(_Error value)? error,
@@ -1667,6 +2484,8 @@ class _$ErrorImpl implements _Error {
     required TResult Function() initial,
     required TResult Function() loading,
     required TResult Function(UserEntity user) authenticated,
+    required TResult Function(UserEntity user) registered,
+    required TResult Function() unverified,
     required TResult Function() unauthenticated,
     required TResult Function() tokenRenewed,
     required TResult Function(String error) error,
@@ -1680,6 +2499,8 @@ class _$ErrorImpl implements _Error {
     TResult? Function()? initial,
     TResult? Function()? loading,
     TResult? Function(UserEntity user)? authenticated,
+    TResult? Function(UserEntity user)? registered,
+    TResult? Function()? unverified,
     TResult? Function()? unauthenticated,
     TResult? Function()? tokenRenewed,
     TResult? Function(String error)? error,
@@ -1693,6 +2514,8 @@ class _$ErrorImpl implements _Error {
     TResult Function()? initial,
     TResult Function()? loading,
     TResult Function(UserEntity user)? authenticated,
+    TResult Function(UserEntity user)? registered,
+    TResult Function()? unverified,
     TResult Function()? unauthenticated,
     TResult Function()? tokenRenewed,
     TResult Function(String error)? error,
@@ -1710,6 +2533,8 @@ class _$ErrorImpl implements _Error {
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
     required TResult Function(_Authenticated value) authenticated,
+    required TResult Function(_Registered value) registered,
+    required TResult Function(_Unverified value) unverified,
     required TResult Function(_Unauthenticated value) unauthenticated,
     required TResult Function(_TokenRenewed value) tokenRenewed,
     required TResult Function(_Error value) error,
@@ -1723,6 +2548,8 @@ class _$ErrorImpl implements _Error {
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
     TResult? Function(_Authenticated value)? authenticated,
+    TResult? Function(_Registered value)? registered,
+    TResult? Function(_Unverified value)? unverified,
     TResult? Function(_Unauthenticated value)? unauthenticated,
     TResult? Function(_TokenRenewed value)? tokenRenewed,
     TResult? Function(_Error value)? error,
@@ -1736,6 +2563,8 @@ class _$ErrorImpl implements _Error {
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
     TResult Function(_Authenticated value)? authenticated,
+    TResult Function(_Registered value)? registered,
+    TResult Function(_Unverified value)? unverified,
     TResult Function(_Unauthenticated value)? unauthenticated,
     TResult Function(_TokenRenewed value)? tokenRenewed,
     TResult Function(_Error value)? error,

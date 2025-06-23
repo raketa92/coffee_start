@@ -1,11 +1,12 @@
 import 'package:coffee_start/core/constants/routes.dart';
 import 'package:coffee_start/core/constants/storage_keys.dart';
+import 'package:coffee_start/features/auth/data/datasource/dto/auth.dart';
 import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-enum MenuType { guest, user }
+enum MenuType { guest, authenticated, unverified, registered }
 
 class AccountMenuPage extends StatelessWidget {
   const AccountMenuPage({super.key});
@@ -32,21 +33,14 @@ class AccountMenuPage extends StatelessWidget {
 
   _buildBody(BuildContext context, AuthState state) {
     List<Widget> menuItems = [];
-    state.when(
-        initial: () {
-          menuItems = _getMenuItems(context, MenuType.guest);
-        },
-        loading: () {},
-        authenticated: (user) {
-          menuItems = _getMenuItems(context, MenuType.user);
-        },
-        unauthenticated: () {
-          menuItems = _getMenuItems(context, MenuType.guest);
-        },
-        tokenRenewed: () {},
-        error: (error) {
-          menuItems = _getMenuItems(context, MenuType.guest);
-        });
+    state.maybeWhen(registered: (user) {
+      menuItems = _getMenuItems(context, MenuType.registered, user.phone);
+    }, authenticated: (user) {
+      menuItems = _getMenuItems(context, MenuType.authenticated);
+    }, orElse: () {
+      menuItems = _getMenuItems(context, MenuType.guest);
+    });
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 24),
       child: Column(
@@ -136,7 +130,8 @@ class AccountMenuPage extends StatelessWidget {
     );
   }
 
-  List<Widget> _getMenuItems(BuildContext context, MenuType type) {
+  List<Widget> _getMenuItems(BuildContext context, MenuType type,
+      [String? userPhone]) {
     if (type == MenuType.guest) {
       return [
         _menuItem('Sign in', 'login to your account', Icons.login_outlined, () {
@@ -154,7 +149,7 @@ class AccountMenuPage extends StatelessWidget {
           await prefs.setBool(isGuestKey, false);
         }),
       ];
-    } else if (type == MenuType.user) {
+    } else if (type == MenuType.authenticated) {
       return [
         _menuItem(
             'Details', 'Set account details', Icons.person_outline_rounded, () {
@@ -172,6 +167,31 @@ class AccountMenuPage extends StatelessWidget {
         menuDivider(),
         _menuItem('Delete account', 'Delete your account', Icons.delete_outline,
             () {}),
+      ];
+    } else if (type == MenuType.registered) {
+      return [
+        _menuItem('Verify phone', 'verify phone number via otp',
+            Icons.pending_actions_outlined, () {
+          context.read()<AuthBloc>().add(
+                AuthEvent.requestOtp(RequestOtpDto(phone: userPhone!)),
+              );
+          Navigator.pushNamed(context, otpRoute, arguments: userPhone);
+        }),
+        menuDivider(),
+        _menuItem('Sign in', 'login to your account', Icons.login_outlined, () {
+          Navigator.pushNamed(context, signInRoute);
+        }),
+        menuDivider(),
+        _menuItem('Sign up', 'Create account', Icons.person_add_alt_1_outlined,
+            () {
+          Navigator.pushNamed(context, signUpRoute);
+        }),
+        menuDivider(),
+        _menuItem('Clear data', 'Clear storage', Icons.clear_rounded, () async {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setBool(firstTimeKey, true);
+          await prefs.setBool(isGuestKey, false);
+        }),
       ];
     } else {
       return [const Text('Invalid auth state')];

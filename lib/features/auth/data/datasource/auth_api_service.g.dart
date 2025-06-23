@@ -22,7 +22,7 @@ class _AuthApiService implements AuthApiService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<HttpResponse<ApiResponse<AuthResponseDto>>> signUp(
+  Future<HttpResponse<ApiResponse<UserSignUpResponseDto>>> signUp(
       SignUpDto signUpDto) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -31,29 +31,30 @@ class _AuthApiService implements AuthApiService {
     final _data = <String, dynamic>{};
     _data.addAll(signUpDto.toJson());
     final _options =
-        _setStreamType<HttpResponse<ApiResponse<AuthResponseDto>>>(Options(
+        _setStreamType<HttpResponse<ApiResponse<UserSignUpResponseDto>>>(
+            Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
       contentType: 'application/json',
     )
-            .compose(
-              _dio.options,
-              '/auth/register',
-              queryParameters: queryParameters,
-              data: _data,
-            )
-            .copyWith(
-                baseUrl: _combineBaseUrls(
-              _dio.options.baseUrl,
-              baseUrl,
-            )));
+                .compose(
+                  _dio.options,
+                  '/auth/register',
+                  queryParameters: queryParameters,
+                  data: _data,
+                )
+                .copyWith(
+                    baseUrl: _combineBaseUrls(
+                  _dio.options.baseUrl,
+                  baseUrl,
+                )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiResponse<AuthResponseDto> _value;
+    late ApiResponse<UserSignUpResponseDto> _value;
     try {
-      _value = ApiResponse<AuthResponseDto>.fromJson(
+      _value = ApiResponse<UserSignUpResponseDto>.fromJson(
         _result.data!,
-        (json) => AuthResponseDto.fromJson(json as Map<String, dynamic>),
+        (json) => UserSignUpResponseDto.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);
@@ -184,6 +185,90 @@ class _AuthApiService implements AuthApiService {
       _value = ApiResponse<LogoutResponse>.fromJson(
         _result.data!,
         (json) => LogoutResponse.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
+    return httpResponse;
+  }
+
+  @override
+  Future<HttpResponse<ApiResponse<AuthResponseDto>>> verifyOtp(
+      VerifyOtpDto verifyOtpDto) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    _data.addAll(verifyOtpDto.toJson());
+    final _options =
+        _setStreamType<HttpResponse<ApiResponse<AuthResponseDto>>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'application/json',
+    )
+            .compose(
+              _dio.options,
+              '/otp/response',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponse<AuthResponseDto> _value;
+    try {
+      _value = ApiResponse<AuthResponseDto>.fromJson(
+        _result.data!,
+        (json) => AuthResponseDto.fromJson(json as Map<String, dynamic>),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    final httpResponse = HttpResponse(_value, _result);
+    return httpResponse;
+  }
+
+  @override
+  Future<HttpResponse<ApiResponse<AuthResponseDto>>> requestOtp(
+      RequestOtpDto requestOtpDto) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
+    _headers.removeWhere((k, v) => v == null);
+    final _data = <String, dynamic>{};
+    _data.addAll(requestOtpDto.toJson());
+    final _options =
+        _setStreamType<HttpResponse<ApiResponse<AuthResponseDto>>>(Options(
+      method: 'POST',
+      headers: _headers,
+      extra: _extra,
+      contentType: 'application/json',
+    )
+            .compose(
+              _dio.options,
+              '/otp/request',
+              queryParameters: queryParameters,
+              data: _data,
+            )
+            .copyWith(
+                baseUrl: _combineBaseUrls(
+              _dio.options.baseUrl,
+              baseUrl,
+            )));
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponse<AuthResponseDto> _value;
+    try {
+      _value = ApiResponse<AuthResponseDto>.fromJson(
+        _result.data!,
+        (json) => AuthResponseDto.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);

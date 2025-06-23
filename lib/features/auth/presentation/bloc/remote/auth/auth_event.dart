@@ -7,4 +7,6 @@ class AuthEvent with _$AuthEvent {
   const factory AuthEvent.signIn(SignInDto signInDto) = _SignIn;
   const factory AuthEvent.refreshToken(String refreshToken) = _RefreshToken;
   const factory AuthEvent.logout() = _Logout;
+  const factory AuthEvent.verifyOtp(VerifyOtpDto verifyOtpDto) = _VerifyOtp;
+  const factory AuthEvent.requestOtp(RequestOtpDto requestOtpDto) = _RequestOtp;
 }

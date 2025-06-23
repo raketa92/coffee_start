@@ -1,3 +1,6 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'dart:convert';
+
 import 'package:coffee_start/features/user/data/model/user.dart';
 
 class SignUpDto {
@@ -45,6 +48,54 @@ class SignInDto {
   }
 }
 
+class VerifyOtpDto {
+  String phone;
+  String otp;
+  VerifyOtpDto({
+    required this.phone,
+    required this.otp,
+  });
+
+  factory VerifyOtpDto.fromMap(Map<String, dynamic> map) {
+    return VerifyOtpDto(
+      phone: map['phone'] as String,
+      otp: map['otp'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'phone': phone,
+      'otp': otp,
+    };
+  }
+
+  factory VerifyOtpDto.fromJson(String source) =>
+      VerifyOtpDto.fromMap(json.decode(source) as Map<String, dynamic>);
+}
+
+class RequestOtpDto {
+  String phone;
+  RequestOtpDto({
+    required this.phone,
+  });
+
+  factory RequestOtpDto.fromMap(Map<String, dynamic> map) {
+    return RequestOtpDto(
+      phone: map['phone'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'phone': phone,
+    };
+  }
+
+  factory RequestOtpDto.fromJson(String source) =>
+      RequestOtpDto.fromMap(json.decode(source) as Map<String, dynamic>);
+}
+
 class AuthResponseDto {
   String accessToken;
   String refreshToken;
@@ -60,6 +111,17 @@ class AuthResponseDto {
         accessToken: json['accessToken'],
         refreshToken: json['refreshToken'],
         user: UserModel.fromJson(json['user']));
+  }
+}
+
+class UserSignUpResponseDto {
+  UserModel user;
+  UserSignUpResponseDto({
+    required this.user,
+  });
+
+  factory UserSignUpResponseDto.fromJson(Map<String, dynamic> json) {
+    return UserSignUpResponseDto(user: UserModel.fromJson(json));
   }
 }
 

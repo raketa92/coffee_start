@@ -59,7 +59,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<DataState<AuthResponseDto>> signUp(SignUpDto signUpDto) async {
+  Future<DataState<UserSignUpResponseDto>> signUp(SignUpDto signUpDto) async {
     try {
       final httpResponse = await _authApiService.signUp(signUpDto);
       if (httpResponse.response.statusCode == HttpStatus.created) {
@@ -120,5 +120,43 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<void> clearTokens() async {
     await _secureStorage.delete(key: accessTokenKey);
     await _secureStorage.delete(key: refreshTokenKey);
+  }
+
+  @override
+  Future<DataState<AuthResponseDto>> verifyOtp(
+      VerifyOtpDto verifyOtpDto) async {
+    try {
+      final httpResponse = await _authApiService.verifyOtp(verifyOtpDto);
+      if (httpResponse.response.statusCode == HttpStatus.ok) {
+        return DataSuccess(httpResponse.data.result);
+      } else {
+        return DataFailed(DioException(
+            error: httpResponse.response.statusMessage,
+            response: httpResponse.response,
+            type: DioExceptionType.badResponse,
+            requestOptions: httpResponse.response.requestOptions));
+      }
+    } on DioException catch (e) {
+      return DataFailed(e);
+    }
+  }
+
+  @override
+  Future<DataState<AuthResponseDto>> requestOtp(
+      RequestOtpDto requestOtpDto) async {
+    try {
+      final httpResponse = await _authApiService.requestOtp(requestOtpDto);
+      if (httpResponse.response.statusCode == HttpStatus.ok) {
+        return DataSuccess(httpResponse.data.result);
+      } else {
+        return DataFailed(DioException(
+            error: httpResponse.response.statusMessage,
+            response: httpResponse.response,
+            type: DioExceptionType.badResponse,
+            requestOptions: httpResponse.response.requestOptions));
+      }
+    } on DioException catch (e) {
+      return DataFailed(e);
+    }
   }
 }

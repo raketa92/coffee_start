@@ -1,10 +1,15 @@
 import 'dart:async';
 
+import 'package:coffee_start/features/auth/data/datasource/dto/auth.dart';
+import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
+import 'package:coffee_start/features/home/main_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class OtpPage extends StatefulWidget {
-  const OtpPage({super.key});
+  final String userPhone;
+  const OtpPage({required this.userPhone, super.key});
 
   @override
   State<OtpPage> createState() => _OtpPageState();
@@ -12,6 +17,7 @@ class OtpPage extends StatefulWidget {
 
 class _OtpPageState extends State<OtpPage> {
   final _otpFormKey = GlobalKey<FormState>();
+  bool _otpVerified = false;
 
   final _controllers = List.generate(4, (index) => TextEditingController());
   final _focusNodes = List.generate(4, (index) => FocusNode());
@@ -43,7 +49,6 @@ class _OtpPageState extends State<OtpPage> {
   }
 
   void _resendCode() {
-    // implement resend logic
     _startTimer();
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context)
@@ -72,9 +77,45 @@ class _OtpPageState extends State<OtpPage> {
     super.dispose();
   }
 
+  void _verifyOtp(AuthBloc authBloc) async {
+    if (_otpFormKey.currentState!.validate()) {
+      String otp = _controllers.map((e) => e.text).join();
+      print('Entered OTP: $otp');
+
+      final verifyOtpDto = VerifyOtpDto(
+        phone: widget.userPhone,
+        otp: otp,
+      );
+      authBloc.add(AuthEvent.verifyOtp(verifyOtpDto));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return _buildOtpPage();
+  }
+
+  Future<void> _handleSuccessfulOtpVerification() async {
+    setState(() {
+      _otpVerified = true;
+    });
+
+    await Future.delayed(const Duration(seconds: 2));
+
+    if (!mounted) return;
+
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder(
+        pageBuilder: (_, __, ___) => const MainLayout(),
+        transitionDuration: const Duration(milliseconds: 600),
+        transitionsBuilder: (_, animation, __, child) {
+          return FadeTransition(
+            opacity: animation,
+            child: child,
+          );
+        },
+      ),
+    );
   }
 
   Widget _buildOtpPage() {
@@ -82,80 +123,106 @@ class _OtpPageState extends State<OtpPage> {
       appBar: AppBar(
         title: const Text('OTP Verification'),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const SizedBox(height: 90),
-              const Column(
-                children: [
-                  Center(
-                    child: Icon(
-                      Icons.verified_user,
-                      size: 100,
-                      color: Colors.blueGrey,
+      body: BlocListener<AuthBloc, AuthState>(
+        listener: (context, state) {
+          state.maybeWhen(
+            authenticated: (user) async {
+              await _handleSuccessfulOtpVerification();
+            },
+            error: (message) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(message)),
+              );
+            },
+            orElse: () {},
+          );
+        },
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SizedBox(height: 90),
+                const Column(
+                  children: [
+                    Center(
+                      child: Icon(
+                        Icons.verified_user,
+                        size: 100,
+                        color: Colors.blueGrey,
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    Text("OTP Verification",
+                        style: TextStyle(
+                            fontSize: 24, fontWeight: FontWeight.bold)),
+                  ],
+                ),
+                const SizedBox(height: 90),
+                const Text(
+                  'Enter the OTP sent to your phone',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 20),
+                Form(
+                  key: _otpFormKey,
+                  child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: List.generate(4, (index) {
+                        return _buildTextField(
+                            controller: _controllers[index],
+                            focusNode: _focusNodes[index],
+                            index: index,
+                            validator: (value) {
+                              if (value == null || value.isEmpty) {
+                                return '';
+                              }
+                              return null;
+                            });
+                      })),
+                ),
+                const SizedBox(height: 20),
+                ElevatedButton(
+                  onPressed: () {
+                    if (_otpFormKey.currentState!.validate()) {
+                      final authBloc = context.read<AuthBloc>();
+                      _verifyOtp(authBloc);
+                    }
+                  },
+                  child: const Text('Verify OTP'),
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                Text(
+                  _remainingTime > 0
+                      ? "Resend code in $_remainingTime sec"
+                      : "You can resend code now",
+                  style: const TextStyle(fontSize: 16, color: Colors.grey),
+                ),
+                TextButton(
+                    onPressed: _canResend ? _resendCode : null,
+                    child: Text(
+                      "Resend Code",
+                      style: TextStyle(
+                          color: _canResend ? Colors.blue : Colors.grey,
+                          fontWeight: FontWeight.bold),
+                    )),
+                if (_otpVerified)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 20),
+                    child: Text(
+                      'OTP Verified! Redirecting...',
+                      style: TextStyle(
+                        color: Colors.green,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                      ),
                     ),
                   ),
-                  SizedBox(height: 10),
-                  Text("OTP Verification",
-                      style:
-                          TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
-                ],
-              ),
-              const SizedBox(height: 90),
-              const Text(
-                'Enter the OTP sent to your phone',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 20),
-              Form(
-                key: _otpFormKey,
-                child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: List.generate(4, (index) {
-                      return _buildTextField(
-                          controller: _controllers[index],
-                          focusNode: _focusNodes[index],
-                          index: index,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return '';
-                            }
-                            return null;
-                          });
-                    })),
-              ),
-              const SizedBox(height: 20),
-              ElevatedButton(
-                onPressed: () {
-                  if (_otpFormKey.currentState!.validate()) {
-                    // Handle OTP verification
-                    String otp = _controllers.map((e) => e.text).join();
-                    print('Entered OTP: $otp');
-                  }
-                },
-                child: const Text('Verify OTP'),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              Text(
-                _remainingTime > 0
-                    ? "Resend code in $_remainingTime sec"
-                    : "You can resend code now",
-                style: const TextStyle(fontSize: 16, color: Colors.grey),
-              ),
-              TextButton(
-                  onPressed: _canResend ? _resendCode : null,
-                  child: Text(
-                    "Resend Code",
-                    style: TextStyle(
-                        color: _canResend ? Colors.blue : Colors.grey,
-                        fontWeight: FontWeight.bold),
-                  ))
-            ],
+              ],
+            ),
           ),
         ),
       ),
