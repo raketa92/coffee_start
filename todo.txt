@@ -1,2 +1,2 @@
 issues:
-if data is saved on client storage and shop or product deleted, then ui crashes because that guids does not exist in db but exist in client storage
+- if data is saved on client storage and shop or product deleted, then ui crashes because that guids does not exist in db but exist in client storage

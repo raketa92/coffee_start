@@ -23,7 +23,9 @@ class _UserApiService implements UserApiService {
 
   @override
   Future<HttpResponse<ApiResponse<UserModel>>> updateProfile(
-      UpdateProfileDto updateProfileDto) async {
+    String userGuid,
+    UpdateProfileDto updateProfileDto,
+  ) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{r'Content-Type': 'application/json'};
@@ -32,14 +34,14 @@ class _UserApiService implements UserApiService {
     _data.addAll(updateProfileDto.toJson());
     final _options =
         _setStreamType<HttpResponse<ApiResponse<UserModel>>>(Options(
-      method: 'POST',
+      method: 'PUT',
       headers: _headers,
       extra: _extra,
       contentType: 'application/json',
     )
             .compose(
               _dio.options,
-              '/user/{userGuid}',
+              '/user/profile/${userGuid}',
               queryParameters: queryParameters,
               data: _data,
             )

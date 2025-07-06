@@ -41,6 +41,7 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
     on<_RefreshToken>(onRefreshToken);
     on<_VerifyOtp>(onVerifyOtp);
     on<_RequestOtp>(onRequestOtp);
+    on<_SetUser>(onSetUser);
   }
 
   FutureOr<void> onSignUp(_SignUp event, Emitter<AuthState> emit) async {
@@ -185,6 +186,10 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
     }
   }
 
+  void onSetUser(_SetUser event, Emitter<AuthState> emit) {
+    print('userprofile->onSetUser: ${event.user.toString()}');
+    emit(AuthState.authenticated(user: event.user));
+  }
   @override
   AuthState? fromJson(Map<String, dynamic> json) {
     if (json.containsKey('guid')) {

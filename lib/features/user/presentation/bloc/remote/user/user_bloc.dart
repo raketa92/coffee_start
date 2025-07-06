@@ -24,7 +24,8 @@ class UserBloc extends Bloc<UserEvent, UserState> with HydratedMixin {
       emit(const UserState.loading());
       final dataState = await _updateProfileUseCase(params: event.dto);
       if (dataState is DataSuccess && dataState.data != null) {
-        emit(UserState.profileUpdated(dataState.data!));
+        final updatedUser = dataState.data!;
+        emit(UserState.profileUpdated(updatedUser));
       } else if (dataState is DataFailed) {
         print('Update Profile Failed:');
         emit(UserState.error(dataState.error!.response?.data['message'] ??

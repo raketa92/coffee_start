@@ -172,7 +172,7 @@ class AccountMenuPage extends StatelessWidget {
       return [
         _menuItem('Verify phone', 'verify phone number via otp',
             Icons.pending_actions_outlined, () {
-          context.read()<AuthBloc>().add(
+          context.read<AuthBloc>().add(
                 AuthEvent.requestOtp(RequestOtpDto(phone: userPhone!)),
               );
           Navigator.pushNamed(context, otpRoute, arguments: userPhone);

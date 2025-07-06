@@ -9,4 +9,5 @@ class AuthEvent with _$AuthEvent {
   const factory AuthEvent.logout() = _Logout;
   const factory AuthEvent.verifyOtp(VerifyOtpDto verifyOtpDto) = _VerifyOtp;
   const factory AuthEvent.requestOtp(RequestOtpDto requestOtpDto) = _RequestOtp;
+  const factory AuthEvent.setUser(UserEntity user) = _SetUser;
 }

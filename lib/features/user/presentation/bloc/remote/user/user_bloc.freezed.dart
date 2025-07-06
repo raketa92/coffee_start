@@ -19,33 +19,33 @@ mixin _$UserEvent {
   UpdateProfileDto get dto => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(UpdateProfileDto dto) started,
+    required TResult Function(UpdateProfileDto dto) updateProfile,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(UpdateProfileDto dto)? started,
+    TResult? Function(UpdateProfileDto dto)? updateProfile,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(UpdateProfileDto dto)? started,
+    TResult Function(UpdateProfileDto dto)? updateProfile,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_UpdateProfile value) started,
+    required TResult Function(_UpdateProfile value) updateProfile,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_UpdateProfile value)? started,
+    TResult? Function(_UpdateProfile value)? updateProfile,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_UpdateProfile value)? started,
+    TResult Function(_UpdateProfile value)? updateProfile,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -136,7 +136,7 @@ class _$UpdateProfileImpl implements _UpdateProfile {
 
   @override
   String toString() {
-    return 'UserEvent.started(dto: $dto)';
+    return 'UserEvent.updateProfile(dto: $dto)';
   }
 
   @override
@@ -161,27 +161,27 @@ class _$UpdateProfileImpl implements _UpdateProfile {
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
-    required TResult Function(UpdateProfileDto dto) started,
+    required TResult Function(UpdateProfileDto dto) updateProfile,
   }) {
-    return started(dto);
+    return updateProfile(dto);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(UpdateProfileDto dto)? started,
+    TResult? Function(UpdateProfileDto dto)? updateProfile,
   }) {
-    return started?.call(dto);
+    return updateProfile?.call(dto);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
-    TResult Function(UpdateProfileDto dto)? started,
+    TResult Function(UpdateProfileDto dto)? updateProfile,
     required TResult orElse(),
   }) {
-    if (started != null) {
-      return started(dto);
+    if (updateProfile != null) {
+      return updateProfile(dto);
     }
     return orElse();
   }
@@ -189,27 +189,27 @@ class _$UpdateProfileImpl implements _UpdateProfile {
   @override
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
-    required TResult Function(_UpdateProfile value) started,
+    required TResult Function(_UpdateProfile value) updateProfile,
   }) {
-    return started(this);
+    return updateProfile(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_UpdateProfile value)? started,
+    TResult? Function(_UpdateProfile value)? updateProfile,
   }) {
-    return started?.call(this);
+    return updateProfile?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(_UpdateProfile value)? started,
+    TResult Function(_UpdateProfile value)? updateProfile,
     required TResult orElse(),
   }) {
-    if (started != null) {
-      return started(this);
+    if (updateProfile != null) {
+      return updateProfile(this);
     }
     return orElse();
   }

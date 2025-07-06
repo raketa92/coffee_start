@@ -1,5 +1,7 @@
 import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
+import 'package:coffee_start/features/user/data/datasource/dto/user.dart';
 import 'package:coffee_start/features/user/domain/entities/user.dart';
+import 'package:coffee_start/features/user/presentation/bloc/remote/user/user_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,22 +24,6 @@ class _UserProfilePageState extends State<UserProfilePage> {
   final TextEditingController _phoneController = TextEditingController();
 
   @override
-  void initState() {
-    super.initState();
-    final authState = context.read<AuthBloc>().state;
-    authState.maybeWhen(
-        authenticated: (user) {
-          _userNameController.text = user.userName;
-          _firstNameController.text = user.firstName;
-          _lastNameController.text = user.lastName;
-          _genderController.text = user.gender;
-          _emailController.text = user.email;
-          _phoneController.text = user.phone;
-        },
-        orElse: () {});
-  }
-
-  @override
   void dispose() {
     _userNameController.dispose();
     _firstNameController.dispose();
@@ -48,6 +34,19 @@ class _UserProfilePageState extends State<UserProfilePage> {
     super.dispose();
   }
 
+  @override
+  void initState() {
+    super.initState();
+
+    final authState = context.read<AuthBloc>().state;
+    authState.maybeWhen(
+      authenticated: (user) {
+        _populateControllers(user);
+      },
+      orElse: () {},
+    );
+  }
+
   void toggleEdit() {
     setState(() {
       _isEditing = !_isEditing;
@@ -56,23 +55,69 @@ class _UserProfilePageState extends State<UserProfilePage> {
 
   void saveChanges() {
     if (_formKey.currentState!.validate()) {
-      // TODO: Dispatch an event to update user profile
-      toggleEdit();
+      final authState = context.read<AuthBloc>().state;
+
+      authState.maybeWhen(
+          authenticated: (user) {
+            final UpdateProfileDto dto = UpdateProfileDto(
+              userGuid: user.guid,
+              userName: _userNameController.text,
+              firstName: _firstNameController.text,
+              lastName: _lastNameController.text,
+              gender: _genderController.text,
+            );
+            context.read<UserBloc>().add(UserEvent.updateProfile(dto));
+
+            final updatedUser = user.copyWith(
+              userName: _userNameController.text,
+              firstName: _firstNameController.text,
+              lastName: _lastNameController.text,
+              gender: _genderController.text,
+            );
+            context.read<AuthBloc>().add(
+                  AuthEvent.setUser(updatedUser),
+                );
+            toggleEdit();
+          },
+          orElse: () {});
     }
+  }
+
+  void _populateControllers(UserEntity user) {
+    _userNameController.text = user.userName;
+    _firstNameController.text = user.firstName;
+    _lastNameController.text = user.lastName;
+    _genderController.text = user.gender;
+    _emailController.text = user.email;
+    _phoneController.text = user.phone;
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AuthBloc, AuthState>(builder: (context, state) {
-      return state.maybeWhen(
-        authenticated: (user) {
-          return _buildProfilePage(user);
-        },
-        orElse: () {
-          return const Center(child: CircularProgressIndicator());
-        },
-      );
-    });
+    return BlocListener<AuthBloc, AuthState>(
+      listenWhen: (previous, current) {
+        return current.maybeWhen(
+            authenticated: (_) => true, orElse: () => false);
+      },
+      listener: (context, state) {
+        state.maybeWhen(
+          authenticated: (user) {
+            _populateControllers(user);
+          },
+          orElse: () {},
+        );
+      },
+      child: BlocBuilder<AuthBloc, AuthState>(builder: (context, state) {
+        return state.maybeWhen(
+          authenticated: (user) {
+            return _buildProfilePage(user);
+          },
+          orElse: () {
+            return const Center(child: CircularProgressIndicator());
+          },
+        );
+      }),
+    );
   }
 
   Widget _buildTextField(String label, TextEditingController controller,

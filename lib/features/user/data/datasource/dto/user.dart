@@ -1,14 +1,12 @@
 class UpdateProfileDto {
-  String? email;
-  String phone;
+  String userGuid;
   String? userName;
   String? gender;
   String? firstName;
   String? lastName;
 
   UpdateProfileDto(
-      {this.email,
-      required this.phone,
+      {required this.userGuid,
       this.userName,
       this.gender,
       this.firstName,
@@ -16,8 +14,7 @@ class UpdateProfileDto {
 
   Map<String, dynamic> toJson() {
     return {
-      'email': email,
-      'phone': phone,
+      'userGuid': userGuid,
       'userName': userName,
       'gender': gender,
       'firstName': firstName,

@@ -25,6 +25,7 @@ mixin _$AuthEvent {
     required TResult Function() logout,
     required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
     required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -36,6 +37,7 @@ mixin _$AuthEvent {
     TResult? Function()? logout,
     TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -47,6 +49,7 @@ mixin _$AuthEvent {
     TResult Function()? logout,
     TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -59,6 +62,7 @@ mixin _$AuthEvent {
     required TResult Function(_Logout value) logout,
     required TResult Function(_VerifyOtp value) verifyOtp,
     required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -70,6 +74,7 @@ mixin _$AuthEvent {
     TResult? Function(_Logout value)? logout,
     TResult? Function(_VerifyOtp value)? verifyOtp,
     TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -81,6 +86,7 @@ mixin _$AuthEvent {
     TResult Function(_Logout value)? logout,
     TResult Function(_VerifyOtp value)? verifyOtp,
     TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -154,6 +160,7 @@ class _$StartedImpl implements _Started {
     required TResult Function() logout,
     required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
     required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
   }) {
     return started();
   }
@@ -168,6 +175,7 @@ class _$StartedImpl implements _Started {
     TResult? Function()? logout,
     TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
   }) {
     return started?.call();
   }
@@ -182,6 +190,7 @@ class _$StartedImpl implements _Started {
     TResult Function()? logout,
     TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -200,6 +209,7 @@ class _$StartedImpl implements _Started {
     required TResult Function(_Logout value) logout,
     required TResult Function(_VerifyOtp value) verifyOtp,
     required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
   }) {
     return started(this);
   }
@@ -214,6 +224,7 @@ class _$StartedImpl implements _Started {
     TResult? Function(_Logout value)? logout,
     TResult? Function(_VerifyOtp value)? verifyOtp,
     TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
   }) {
     return started?.call(this);
   }
@@ -228,6 +239,7 @@ class _$StartedImpl implements _Started {
     TResult Function(_Logout value)? logout,
     TResult Function(_VerifyOtp value)? verifyOtp,
     TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -317,6 +329,7 @@ class _$SignUpImpl implements _SignUp {
     required TResult Function() logout,
     required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
     required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
   }) {
     return signUp(signUpDto);
   }
@@ -331,6 +344,7 @@ class _$SignUpImpl implements _SignUp {
     TResult? Function()? logout,
     TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
   }) {
     return signUp?.call(signUpDto);
   }
@@ -345,6 +359,7 @@ class _$SignUpImpl implements _SignUp {
     TResult Function()? logout,
     TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
     required TResult orElse(),
   }) {
     if (signUp != null) {
@@ -363,6 +378,7 @@ class _$SignUpImpl implements _SignUp {
     required TResult Function(_Logout value) logout,
     required TResult Function(_VerifyOtp value) verifyOtp,
     required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
   }) {
     return signUp(this);
   }
@@ -377,6 +393,7 @@ class _$SignUpImpl implements _SignUp {
     TResult? Function(_Logout value)? logout,
     TResult? Function(_VerifyOtp value)? verifyOtp,
     TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
   }) {
     return signUp?.call(this);
   }
@@ -391,6 +408,7 @@ class _$SignUpImpl implements _SignUp {
     TResult Function(_Logout value)? logout,
     TResult Function(_VerifyOtp value)? verifyOtp,
     TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
     required TResult orElse(),
   }) {
     if (signUp != null) {
@@ -488,6 +506,7 @@ class _$SignInImpl implements _SignIn {
     required TResult Function() logout,
     required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
     required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
   }) {
     return signIn(signInDto);
   }
@@ -502,6 +521,7 @@ class _$SignInImpl implements _SignIn {
     TResult? Function()? logout,
     TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
   }) {
     return signIn?.call(signInDto);
   }
@@ -516,6 +536,7 @@ class _$SignInImpl implements _SignIn {
     TResult Function()? logout,
     TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
     required TResult orElse(),
   }) {
     if (signIn != null) {
@@ -534,6 +555,7 @@ class _$SignInImpl implements _SignIn {
     required TResult Function(_Logout value) logout,
     required TResult Function(_VerifyOtp value) verifyOtp,
     required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
   }) {
     return signIn(this);
   }
@@ -548,6 +570,7 @@ class _$SignInImpl implements _SignIn {
     TResult? Function(_Logout value)? logout,
     TResult? Function(_VerifyOtp value)? verifyOtp,
     TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
   }) {
     return signIn?.call(this);
   }
@@ -562,6 +585,7 @@ class _$SignInImpl implements _SignIn {
     TResult Function(_Logout value)? logout,
     TResult Function(_VerifyOtp value)? verifyOtp,
     TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
     required TResult orElse(),
   }) {
     if (signIn != null) {
@@ -659,6 +683,7 @@ class _$RefreshTokenImpl implements _RefreshToken {
     required TResult Function() logout,
     required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
     required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
   }) {
     return refreshToken(this.refreshToken);
   }
@@ -673,6 +698,7 @@ class _$RefreshTokenImpl implements _RefreshToken {
     TResult? Function()? logout,
     TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
   }) {
     return refreshToken?.call(this.refreshToken);
   }
@@ -687,6 +713,7 @@ class _$RefreshTokenImpl implements _RefreshToken {
     TResult Function()? logout,
     TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
     required TResult orElse(),
   }) {
     if (refreshToken != null) {
@@ -705,6 +732,7 @@ class _$RefreshTokenImpl implements _RefreshToken {
     required TResult Function(_Logout value) logout,
     required TResult Function(_VerifyOtp value) verifyOtp,
     required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
   }) {
     return refreshToken(this);
   }
@@ -719,6 +747,7 @@ class _$RefreshTokenImpl implements _RefreshToken {
     TResult? Function(_Logout value)? logout,
     TResult? Function(_VerifyOtp value)? verifyOtp,
     TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
   }) {
     return refreshToken?.call(this);
   }
@@ -733,6 +762,7 @@ class _$RefreshTokenImpl implements _RefreshToken {
     TResult Function(_Logout value)? logout,
     TResult Function(_VerifyOtp value)? verifyOtp,
     TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
     required TResult orElse(),
   }) {
     if (refreshToken != null) {
@@ -802,6 +832,7 @@ class _$LogoutImpl implements _Logout {
     required TResult Function() logout,
     required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
     required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
   }) {
     return logout();
   }
@@ -816,6 +847,7 @@ class _$LogoutImpl implements _Logout {
     TResult? Function()? logout,
     TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
   }) {
     return logout?.call();
   }
@@ -830,6 +862,7 @@ class _$LogoutImpl implements _Logout {
     TResult Function()? logout,
     TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
     required TResult orElse(),
   }) {
     if (logout != null) {
@@ -848,6 +881,7 @@ class _$LogoutImpl implements _Logout {
     required TResult Function(_Logout value) logout,
     required TResult Function(_VerifyOtp value) verifyOtp,
     required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
   }) {
     return logout(this);
   }
@@ -862,6 +896,7 @@ class _$LogoutImpl implements _Logout {
     TResult? Function(_Logout value)? logout,
     TResult? Function(_VerifyOtp value)? verifyOtp,
     TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
   }) {
     return logout?.call(this);
   }
@@ -876,6 +911,7 @@ class _$LogoutImpl implements _Logout {
     TResult Function(_Logout value)? logout,
     TResult Function(_VerifyOtp value)? verifyOtp,
     TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
     required TResult orElse(),
   }) {
     if (logout != null) {
@@ -965,6 +1001,7 @@ class _$VerifyOtpImpl implements _VerifyOtp {
     required TResult Function() logout,
     required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
     required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
   }) {
     return verifyOtp(verifyOtpDto);
   }
@@ -979,6 +1016,7 @@ class _$VerifyOtpImpl implements _VerifyOtp {
     TResult? Function()? logout,
     TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
   }) {
     return verifyOtp?.call(verifyOtpDto);
   }
@@ -993,6 +1031,7 @@ class _$VerifyOtpImpl implements _VerifyOtp {
     TResult Function()? logout,
     TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
     required TResult orElse(),
   }) {
     if (verifyOtp != null) {
@@ -1011,6 +1050,7 @@ class _$VerifyOtpImpl implements _VerifyOtp {
     required TResult Function(_Logout value) logout,
     required TResult Function(_VerifyOtp value) verifyOtp,
     required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
   }) {
     return verifyOtp(this);
   }
@@ -1025,6 +1065,7 @@ class _$VerifyOtpImpl implements _VerifyOtp {
     TResult? Function(_Logout value)? logout,
     TResult? Function(_VerifyOtp value)? verifyOtp,
     TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
   }) {
     return verifyOtp?.call(this);
   }
@@ -1039,6 +1080,7 @@ class _$VerifyOtpImpl implements _VerifyOtp {
     TResult Function(_Logout value)? logout,
     TResult Function(_VerifyOtp value)? verifyOtp,
     TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
     required TResult orElse(),
   }) {
     if (verifyOtp != null) {
@@ -1136,6 +1178,7 @@ class _$RequestOtpImpl implements _RequestOtp {
     required TResult Function() logout,
     required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
     required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
   }) {
     return requestOtp(requestOtpDto);
   }
@@ -1150,6 +1193,7 @@ class _$RequestOtpImpl implements _RequestOtp {
     TResult? Function()? logout,
     TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
   }) {
     return requestOtp?.call(requestOtpDto);
   }
@@ -1164,6 +1208,7 @@ class _$RequestOtpImpl implements _RequestOtp {
     TResult Function()? logout,
     TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
     TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
     required TResult orElse(),
   }) {
     if (requestOtp != null) {
@@ -1182,6 +1227,7 @@ class _$RequestOtpImpl implements _RequestOtp {
     required TResult Function(_Logout value) logout,
     required TResult Function(_VerifyOtp value) verifyOtp,
     required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
   }) {
     return requestOtp(this);
   }
@@ -1196,6 +1242,7 @@ class _$RequestOtpImpl implements _RequestOtp {
     TResult? Function(_Logout value)? logout,
     TResult? Function(_VerifyOtp value)? verifyOtp,
     TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
   }) {
     return requestOtp?.call(this);
   }
@@ -1210,6 +1257,7 @@ class _$RequestOtpImpl implements _RequestOtp {
     TResult Function(_Logout value)? logout,
     TResult Function(_VerifyOtp value)? verifyOtp,
     TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
     required TResult orElse(),
   }) {
     if (requestOtp != null) {
@@ -1229,6 +1277,194 @@ abstract class _RequestOtp implements AuthEvent {
   /// with the given fields replaced by the non-null parameter values.
   @JsonKey(includeFromJson: false, includeToJson: false)
   _$$RequestOtpImplCopyWith<_$RequestOtpImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class _$$SetUserImplCopyWith<$Res> {
+  factory _$$SetUserImplCopyWith(
+          _$SetUserImpl value, $Res Function(_$SetUserImpl) then) =
+      __$$SetUserImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({UserEntity user});
+
+  $UserEntityCopyWith<$Res> get user;
+}
+
+/// @nodoc
+class __$$SetUserImplCopyWithImpl<$Res>
+    extends _$AuthEventCopyWithImpl<$Res, _$SetUserImpl>
+    implements _$$SetUserImplCopyWith<$Res> {
+  __$$SetUserImplCopyWithImpl(
+      _$SetUserImpl _value, $Res Function(_$SetUserImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? user = null,
+  }) {
+    return _then(_$SetUserImpl(
+      null == user
+          ? _value.user
+          : user // ignore: cast_nullable_to_non_nullable
+              as UserEntity,
+    ));
+  }
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @pragma('vm:prefer-inline')
+  $UserEntityCopyWith<$Res> get user {
+    return $UserEntityCopyWith<$Res>(_value.user, (value) {
+      return _then(_value.copyWith(user: value));
+    });
+  }
+}
+
+/// @nodoc
+
+class _$SetUserImpl implements _SetUser {
+  const _$SetUserImpl(this.user);
+
+  @override
+  final UserEntity user;
+
+  @override
+  String toString() {
+    return 'AuthEvent.setUser(user: $user)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$SetUserImpl &&
+            (identical(other.user, user) || other.user == user));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, user);
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$SetUserImplCopyWith<_$SetUserImpl> get copyWith =>
+      __$$SetUserImplCopyWithImpl<_$SetUserImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() started,
+    required TResult Function(SignUpDto signUpDto) signUp,
+    required TResult Function(SignInDto signInDto) signIn,
+    required TResult Function(String refreshToken) refreshToken,
+    required TResult Function() logout,
+    required TResult Function(VerifyOtpDto verifyOtpDto) verifyOtp,
+    required TResult Function(RequestOtpDto requestOtpDto) requestOtp,
+    required TResult Function(UserEntity user) setUser,
+  }) {
+    return setUser(user);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? started,
+    TResult? Function(SignUpDto signUpDto)? signUp,
+    TResult? Function(SignInDto signInDto)? signIn,
+    TResult? Function(String refreshToken)? refreshToken,
+    TResult? Function()? logout,
+    TResult? Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult? Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult? Function(UserEntity user)? setUser,
+  }) {
+    return setUser?.call(user);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? started,
+    TResult Function(SignUpDto signUpDto)? signUp,
+    TResult Function(SignInDto signInDto)? signIn,
+    TResult Function(String refreshToken)? refreshToken,
+    TResult Function()? logout,
+    TResult Function(VerifyOtpDto verifyOtpDto)? verifyOtp,
+    TResult Function(RequestOtpDto requestOtpDto)? requestOtp,
+    TResult Function(UserEntity user)? setUser,
+    required TResult orElse(),
+  }) {
+    if (setUser != null) {
+      return setUser(user);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Started value) started,
+    required TResult Function(_SignUp value) signUp,
+    required TResult Function(_SignIn value) signIn,
+    required TResult Function(_RefreshToken value) refreshToken,
+    required TResult Function(_Logout value) logout,
+    required TResult Function(_VerifyOtp value) verifyOtp,
+    required TResult Function(_RequestOtp value) requestOtp,
+    required TResult Function(_SetUser value) setUser,
+  }) {
+    return setUser(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Started value)? started,
+    TResult? Function(_SignUp value)? signUp,
+    TResult? Function(_SignIn value)? signIn,
+    TResult? Function(_RefreshToken value)? refreshToken,
+    TResult? Function(_Logout value)? logout,
+    TResult? Function(_VerifyOtp value)? verifyOtp,
+    TResult? Function(_RequestOtp value)? requestOtp,
+    TResult? Function(_SetUser value)? setUser,
+  }) {
+    return setUser?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Started value)? started,
+    TResult Function(_SignUp value)? signUp,
+    TResult Function(_SignIn value)? signIn,
+    TResult Function(_RefreshToken value)? refreshToken,
+    TResult Function(_Logout value)? logout,
+    TResult Function(_VerifyOtp value)? verifyOtp,
+    TResult Function(_RequestOtp value)? requestOtp,
+    TResult Function(_SetUser value)? setUser,
+    required TResult orElse(),
+  }) {
+    if (setUser != null) {
+      return setUser(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _SetUser implements AuthEvent {
+  const factory _SetUser(final UserEntity user) = _$SetUserImpl;
+
+  UserEntity get user;
+
+  /// Create a copy of AuthEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$SetUserImplCopyWith<_$SetUserImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 

@@ -1,5 +1,4 @@
 import 'package:coffee_start/core/api_response/api_response.dart';
-import 'package:coffee_start/features/auth/data/datasource/dto/auth.dart';
 import 'package:coffee_start/features/user/data/datasource/dto/user.dart';
 import 'package:coffee_start/features/user/data/model/user.dart';
 import 'package:dio/dio.dart' hide Headers;
@@ -11,10 +10,11 @@ part 'user_api_service.g.dart';
 abstract class UserApiService {
   factory UserApiService(Dio dio) = _UserApiService;
 
-  @POST('/user/{userGuid}')
+  @PUT('/user/profile/{userGuid}')
   @Headers({
     'Content-Type': 'application/json',
   })
   Future<HttpResponse<ApiResponse<UserModel>>> updateProfile(
+    @Path("userGuid") String userGuid,
       @Body() UpdateProfileDto updateProfileDto);
 }

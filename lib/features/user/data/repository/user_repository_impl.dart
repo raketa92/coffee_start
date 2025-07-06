@@ -17,7 +17,7 @@ class UserRepositoryImpl implements UserRepository {
       UpdateProfileDto updateProfileDto) async {
     try {
       final httpResponse =
-          await _userApiService.updateProfile(updateProfileDto);
+          await _userApiService.updateProfile(updateProfileDto.userGuid, updateProfileDto);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         final user = httpResponse.data.result;
         final UserEntity userEntity = UserModel.toEntity(user);

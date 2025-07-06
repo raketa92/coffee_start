@@ -12,6 +12,7 @@ import 'package:coffee_start/features/orders/presentation/bloc/remote/orders/rem
 import 'package:coffee_start/features/products/presentation/bloc/local/liked_products/liked_products_local_bloc.dart';
 import 'package:coffee_start/features/products/presentation/bloc/remote/new_products/remote_new_products_bloc.dart';
 import 'package:coffee_start/features/products/presentation/bloc/remote/popular_products/remote_popular_products_bloc.dart';
+import 'package:coffee_start/features/user/presentation/bloc/remote/user/user_bloc.dart';
 import 'package:coffee_start/injection_container.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -75,6 +76,9 @@ class MainApp extends StatelessWidget {
         ),
         BlocProvider<AuthBloc>(
           create: (context) => sl<AuthBloc>(),
+        ),
+        BlocProvider<UserBloc>(
+          create: (context) => sl<UserBloc>(),
         ),
         BlocProvider<BannerBloc>(
           create: (context) =>
