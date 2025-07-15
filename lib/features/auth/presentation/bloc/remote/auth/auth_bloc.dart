@@ -186,8 +186,7 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
     }
   }
 
-  void onSetUser(_SetUser event, Emitter<AuthState> emit) {
-    print('userprofile->onSetUser: ${event.user.toString()}');
+  void onSetUser(_SetUser event, Emitter<AuthState> emit) async {
     emit(AuthState.authenticated(user: event.user));
   }
   @override

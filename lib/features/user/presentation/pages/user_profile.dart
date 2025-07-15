@@ -56,7 +56,6 @@ class _UserProfilePageState extends State<UserProfilePage> {
   void saveChanges() {
     if (_formKey.currentState!.validate()) {
       final authState = context.read<AuthBloc>().state;
-
       authState.maybeWhen(
           authenticated: (user) {
             final UpdateProfileDto dto = UpdateProfileDto(
@@ -77,7 +76,6 @@ class _UserProfilePageState extends State<UserProfilePage> {
             context.read<AuthBloc>().add(
                   AuthEvent.setUser(updatedUser),
                 );
-            toggleEdit();
           },
           orElse: () {});
     }
@@ -94,39 +92,49 @@ class _UserProfilePageState extends State<UserProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<AuthBloc, AuthState>(
-      listenWhen: (previous, current) {
-        return current.maybeWhen(
-            authenticated: (_) => true, orElse: () => false);
-      },
-      listener: (context, state) {
-        state.maybeWhen(
-          authenticated: (user) {
-            _populateControllers(user);
+    return BlocListener<UserBloc, UserState>(
+      listener: (context, userState) {
+        userState.maybeWhen(
+          profileUpdated: (_) {
+            setState(() {
+              _isEditing = false;
+            });
           },
+          error: (_) {},
           orElse: () {},
         );
       },
-      child: BlocBuilder<AuthBloc, AuthState>(builder: (context, state) {
-        return state.maybeWhen(
-          authenticated: (user) {
-            return _buildProfilePage(user);
-          },
-          orElse: () {
-            return const Center(child: CircularProgressIndicator());
-          },
-        );
-      }),
+      child: BlocListener<AuthBloc, AuthState>(
+        listener: (context, state) {
+          state.maybeWhen(
+            authenticated: (user) {
+              _populateControllers(user);
+            },
+            orElse: () {},
+          );
+        },
+        child: BlocBuilder<AuthBloc, AuthState>(builder: (context, state) {
+          return state.maybeWhen(
+            authenticated: (user) {
+              return _buildProfilePage(user);
+            },
+            orElse: () {
+              return const Center(child: CircularProgressIndicator());
+            },
+          );
+        }),
+      ),
     );
   }
 
   Widget _buildTextField(String label, TextEditingController controller,
-      {bool enabled = true}) {
+      {bool enabled = true, String? Function(String?)? validator}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: TextField(
+      child: TextFormField(
         controller: controller,
         enabled: enabled,
+        validator: validator,
         decoration: InputDecoration(
           labelText: label,
           filled: !enabled,
@@ -162,7 +170,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
           child: Column(
             children: [
               _buildTextField("Username", _userNameController,
-                  enabled: _isEditing),
+                  enabled: _isEditing, validator: validateUsername),
               _buildTextField("First Name", _firstNameController,
                   enabled: _isEditing),
               _buildTextField("Last Name", _lastNameController,
@@ -170,16 +178,46 @@ class _UserProfilePageState extends State<UserProfilePage> {
               _buildTextField("Email", _emailController, enabled: false),
               _buildTextField("Phone", _phoneController, enabled: false),
               _buildTextField("Gender", _genderController, enabled: _isEditing),
-              const SizedBox(height: 20),
-              if (_isEditing)
-                ElevatedButton(
-                  onPressed: saveChanges,
-                  child: const Text("Save"),
-                ),
+              if (_isEditing) ...[
+                const SizedBox(height: 20),
+                _buildSaveButton()
+              ]
             ],
           ),
         ),
       ),
     );
   }
+
+  Widget _buildSaveButton() {
+    return BlocBuilder<UserBloc, UserState>(
+      builder: (context, userState) {
+        final isLoading = userState.maybeWhen(
+          loading: () => true,
+          orElse: () => false,
+        );
+
+        return ElevatedButton(
+          onPressed: isLoading ? null : saveChanges,
+          child: isLoading
+              ? const SizedBox(
+                  width: 20,
+                  height: 20,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Text("Save"),
+        );
+      },
+    );
+  }
+
+  String? validateUsername(String? value) {
+  if (value == null || value.isEmpty) {
+    return null;
+  }
+  if (value.contains(RegExp(r'\s'))) {
+    return 'Username must not contain whitespace';
+  }
+  return null;
+}
 }
