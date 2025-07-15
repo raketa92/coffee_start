@@ -212,12 +212,12 @@ class _UserProfilePageState extends State<UserProfilePage> {
   }
 
   String? validateUsername(String? value) {
-  if (value == null || value.isEmpty) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+    if (value.contains(RegExp(r'\s'))) {
+      return 'Username must not contain whitespace';
+    }
     return null;
   }
-  if (value.contains(RegExp(r'\s'))) {
-    return 'Username must not contain whitespace';
-  }
-  return null;
-}
 }

@@ -1,5 +1,6 @@
 import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
 import 'package:coffee_start/features/user/domain/entities/user.dart';
+import 'package:coffee_start/features/user/presentation/bloc/remote/user/user_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,6 +12,10 @@ class SecurityPage extends StatefulWidget {
 }
 
 class _SecurityPageState extends State<SecurityPage> {
+  final _passwordFormKey = GlobalKey<FormState>();
+  final _phoneFormKey = GlobalKey<FormState>();
+  final _emailFormKey = GlobalKey<FormState>();
+
   final _passwordController = TextEditingController();
   final _newPasswordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
@@ -48,12 +53,34 @@ class _SecurityPageState extends State<SecurityPage> {
     super.dispose();
   }
 
+  void savePasswordChanges() {
+    if (_passwordFormKey.currentState!.validate()) {
+
+    }
+  }
+
+  void savePhoneChanges() {
+    if (_phoneFormKey.currentState!.validate()) {
+      final authState = context.read<AuthBloc>().state;
+      authState.maybeWhen(authenticated: (user) {
+        final UpdatePhoneDto dto = UpdatePhoneDto(
+          userGuid: user.guid,
+          phone: _phoneController.text,
+        );
+        context.read<UserBloc>().add(UserEvent.updatePhone(dto));
+
+        final updatedUser = user.copyWith(phone: _phoneController.text);
+        context.read<AuthBloc>().add(AuthEvent.setUser(updatedUser));
+      }, orElse: (){});
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(builder: (context, state) {
       return state.maybeWhen(
         authenticated: (user) {
-          return _buildProfilePage(user);
+          return _buildSecurityPage(user);
         },
         orElse: () {
           return const Center(child: CircularProgressIndicator());
@@ -62,17 +89,16 @@ class _SecurityPageState extends State<SecurityPage> {
     });
   }
 
-  Widget _buildTextField(
-    String label,
-    TextEditingController controller, {
-    bool obscureText = false,
-    bool isPassword = false,
-  }) {
+  Widget _buildTextField(String label, TextEditingController controller,
+      {bool obscureText = false,
+      bool isPassword = false,
+      String? Function(String?)? validator}) {
     return StatefulBuilder(
       builder: (context, setState) {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: TextField(
+          child: TextFormField(
+            validator: validator,
             controller: controller,
             obscureText: obscureText,
             decoration: InputDecoration(
@@ -116,7 +142,7 @@ class _SecurityPageState extends State<SecurityPage> {
     );
   }
 
-  Widget _buildProfilePage(UserEntity user) {
+  Widget _buildSecurityPage(UserEntity user) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Security"),
@@ -140,20 +166,33 @@ class _SecurityPageState extends State<SecurityPage> {
                   ),
                 ),
               if (isChangingPassword) ...[
-                _buildTextField("Old Password", _passwordController,
-                    obscureText: true, isPassword: true),
-                _buildTextField("New Password", _newPasswordController,
-                    obscureText: true, isPassword: true),
-                _buildTextField("Confirm Password", _confirmPasswordController,
-                    obscureText: true, isPassword: true),
-                const SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: () {
-                    setState(() => isVerifyingPassword = true);
-                    // Send OTP to user's phone
-                  },
-                  child: const Text("Change Password"),
-                ),
+                Form(
+                    key: _passwordFormKey,
+                    child: Column(
+                      children: [
+                        _buildTextField("Old Password", _passwordController,
+                            obscureText: true,
+                            isPassword: true,
+                            validator: validateRequiredField),
+                        _buildTextField("New Password", _newPasswordController,
+                            obscureText: true,
+                            isPassword: true,
+                            validator: validateRequiredField),
+                        _buildTextField(
+                            "Confirm Password", _confirmPasswordController,
+                            obscureText: true,
+                            isPassword: true,
+                            validator: validateRequiredField),
+                        const SizedBox(height: 10),
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() => isVerifyingPassword = true);
+                            // Send OTP to user's phone
+                          },
+                          child: const Text("Change Password"),
+                        ),
+                      ],
+                    ))
               ],
               if (isVerifyingPassword)
                 _buildOtpSection("Enter OTP", () {
@@ -174,15 +213,22 @@ class _SecurityPageState extends State<SecurityPage> {
                   ),
                 ),
               if (isChangingPhone) ...[
-                _buildTextField("New Phone", _phoneController),
-                const SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: () {
-                    setState(() => isVerifyingPhone = true);
-                    // Send OTP to new phone
-                  },
-                  child: const Text("Send OTP"),
-                ),
+                Form(
+                    key: _phoneFormKey,
+                    child: Column(
+                      children: [
+                        _buildTextField("New Phone", _phoneController,
+                            validator: validateRequiredField),
+                        const SizedBox(height: 10),
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() => isVerifyingPhone = true);
+                            // Send OTP to new phone
+                          },
+                          child: const Text("Send OTP"),
+                        ),
+                      ],
+                    ))
               ],
               if (isVerifyingPhone)
                 _buildOtpSection("Enter OTP", () {
@@ -205,15 +251,22 @@ class _SecurityPageState extends State<SecurityPage> {
                   ),
                 ),
               if (isChangingEmail) ...[
-                _buildTextField("New Email", _emailController),
-                const SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: () {
-                    setState(() => isVerifyingEmail = true);
-                    // Send verification link to new email
-                  },
-                  child: const Text("Send Verification Link"),
-                ),
+                Form(
+                    key: _emailFormKey,
+                    child: Column(
+                      children: [
+                        _buildTextField("New Email", _emailController,
+                            validator: validateEmail),
+                        const SizedBox(height: 10),
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() => isVerifyingEmail = true);
+                            // Send verification link to new email
+                          },
+                          child: const Text("Send Verification Link"),
+                        ),
+                      ],
+                    ))
               ],
               if (isVerifyingEmail)
                 _buildOtpSection("Enter Code from Email", () {
@@ -227,5 +280,28 @@ class _SecurityPageState extends State<SecurityPage> {
         ),
       ),
     );
+  }
+
+  String? validateRequiredField(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Field is required';
+    }
+    if (value.contains(RegExp(r'\s'))) {
+      return 'Must not contain whitespace';
+    }
+    return null;
+  }
+
+  String? validateEmail(String? value) {
+    if (value == null || value.isEmpty) {
+      return null;
+    }
+    const emailRegex = r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$';
+
+    if (!RegExp(emailRegex).hasMatch(value)) {
+      return 'Enter a valid email';
+    }
+
+    return null;
   }
 }

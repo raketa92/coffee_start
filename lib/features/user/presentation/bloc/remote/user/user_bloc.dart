@@ -16,6 +16,28 @@ class UserBloc extends Bloc<UserEvent, UserState> with HydratedMixin {
   final UpdateProfileUseCase _updateProfileUseCase;
   UserBloc(this._updateProfileUseCase) : super(_Initial()) {
     on<_UpdateProfile>(onUpdateProfile);
+    on<_UpdatePhone>(onUpdatePhone);
+  }
+
+  FutureOr<void> onUpdatePhone(
+      _UpdatePhone event, Emitter<UserState> emit) async {
+    try {
+      emit(const UserState.loading());
+      final dataState = await _updateProfileUseCase(params: event.dto);
+      if (dataState is DataSuccess && dataState.data != null) {
+        final updatedUser = dataState.data!;
+        emit(UserState.profileUpdated(updatedUser));
+      } else if (dataState is DataFailed) {
+        print('Update Profile Failed:');
+        emit(UserState.error(dataState.error!.response?.data['message'] ??
+            'Update Profile Failed'));
+      } else {
+        emit(const UserState.error('onUpdateProfile Unhandled case'));
+      }
+    } catch (error, stackTrace) {
+      print('Update Profile Error: $error\n$stackTrace');
+      emit(const UserState.error('Update Profile Error'));
+    }
   }
 
   FutureOr<void> onUpdateProfile(
