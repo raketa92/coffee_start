@@ -40,3 +40,44 @@ class UpdatePhoneDto {
     };
   }
 }
+
+class UpdatePasswordDto {
+  String userGuid;
+  String password;
+  String oldPassword;
+
+  UpdatePasswordDto({
+    required this.userGuid,
+    required this.password,
+    required this.oldPassword,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'userGuid': userGuid,
+      'password': password,
+      'oldPassword': oldPassword,
+    };
+  }
+}
+
+
+class ResponseMessage {
+  String message;
+
+  ResponseMessage({
+    required this.message,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'message': message,
+    };
+  }
+
+  factory ResponseMessage.fromJson(Map<String, dynamic> json) {
+    return ResponseMessage(
+      message: json['message'],
+    );
+  }
+}

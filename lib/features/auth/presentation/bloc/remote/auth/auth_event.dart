@@ -8,6 +8,8 @@ class AuthEvent with _$AuthEvent {
   const factory AuthEvent.refreshToken(String refreshToken) = _RefreshToken;
   const factory AuthEvent.logout() = _Logout;
   const factory AuthEvent.verifyOtp(VerifyOtpDto verifyOtpDto) = _VerifyOtp;
+  const factory AuthEvent.verifyChangePhoneOtp(ChangePhoneOtpDto dto) = _VerifyChangePhoneOtp;
+  const factory AuthEvent.verifyChangePassswordOtp(ChangePasswordOtpDto dto) = _VerifyChangePasswordOtp;
   const factory AuthEvent.requestOtp(RequestOtpDto requestOtpDto) = _RequestOtp;
   const factory AuthEvent.setUser(UserEntity user) = _SetUser;
 }

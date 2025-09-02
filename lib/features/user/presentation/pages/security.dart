@@ -1,4 +1,6 @@
+import 'package:coffee_start/features/auth/data/datasource/dto/auth.dart';
 import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
+import 'package:coffee_start/features/user/data/datasource/dto/user.dart';
 import 'package:coffee_start/features/user/domain/entities/user.dart';
 import 'package:coffee_start/features/user/presentation/bloc/remote/user/user_bloc.dart';
 import 'package:flutter/material.dart';
@@ -55,23 +57,35 @@ class _SecurityPageState extends State<SecurityPage> {
 
   void savePasswordChanges() {
     if (_passwordFormKey.currentState!.validate()) {
-
+      final authState = context.read<AuthBloc>().state;
+      authState.maybeWhen(
+          authenticated: (user) {
+            final UpdatePasswordDto dto = UpdatePasswordDto(
+              userGuid: user.guid,
+              password: _newPasswordController.text,
+              oldPassword: _passwordController.text,
+            );
+            context.read<UserBloc>().add(UserEvent.updatePassword(dto));
+          },
+          orElse: () {});
     }
   }
 
   void savePhoneChanges() {
     if (_phoneFormKey.currentState!.validate()) {
       final authState = context.read<AuthBloc>().state;
-      authState.maybeWhen(authenticated: (user) {
-        final UpdatePhoneDto dto = UpdatePhoneDto(
-          userGuid: user.guid,
-          phone: _phoneController.text,
-        );
-        context.read<UserBloc>().add(UserEvent.updatePhone(dto));
+      authState.maybeWhen(
+          authenticated: (user) {
+            final UpdatePhoneDto dto = UpdatePhoneDto(
+              userGuid: user.guid,
+              phone: _phoneController.text,
+            );
+            context.read<UserBloc>().add(UserEvent.updatePhone(dto));
 
-        final updatedUser = user.copyWith(phone: _phoneController.text);
-        context.read<AuthBloc>().add(AuthEvent.setUser(updatedUser));
-      }, orElse: (){});
+            final updatedUser = user.copyWith(phone: _phoneController.text);
+            context.read<AuthBloc>().add(AuthEvent.setUser(updatedUser));
+          },
+          orElse: () {});
     }
   }
 
@@ -187,7 +201,7 @@ class _SecurityPageState extends State<SecurityPage> {
                         ElevatedButton(
                           onPressed: () {
                             setState(() => isVerifyingPassword = true);
-                            // Send OTP to user's phone
+                            savePasswordChanges();
                           },
                           child: const Text("Change Password"),
                         ),
@@ -196,6 +210,18 @@ class _SecurityPageState extends State<SecurityPage> {
               ],
               if (isVerifyingPassword)
                 _buildOtpSection("Enter OTP", () {
+                  String otp = _otpController.text;
+                  String newPhone = _phoneController.text;
+                  print('Entered OTP: $otp');
+
+                  final changePhonePasswordOtp = ChangePasswordOtpDto(
+                    userGuid: user.guid,
+                    phone: newPhone,
+                    otp: otp,
+                  );
+                  context.read<AuthBloc>().add(
+                      AuthEvent.verifyChangePassswordOtp(
+                          changePhonePasswordOtp));
                   setState(() {
                     isVerifyingPassword = false;
                     isChangingPassword = false;
@@ -223,15 +249,27 @@ class _SecurityPageState extends State<SecurityPage> {
                         ElevatedButton(
                           onPressed: () {
                             setState(() => isVerifyingPhone = true);
-                            // Send OTP to new phone
+                            savePhoneChanges();
                           },
-                          child: const Text("Send OTP"),
+                          child: const Text("Save"),
                         ),
                       ],
                     ))
               ],
               if (isVerifyingPhone)
                 _buildOtpSection("Enter OTP", () {
+                  String otp = _otpController.text;
+                  String newPhone = _phoneController.text;
+                  print('Entered OTP: $otp');
+
+                  final changePhoneOtp = ChangePhoneOtpDto(
+                    userGuid: user.guid,
+                    phone: newPhone,
+                    otp: otp,
+                  );
+                  context
+                      .read<AuthBloc>()
+                      .add(AuthEvent.verifyChangePhoneOtp(changePhoneOtp));
                   setState(() {
                     isVerifyingPhone = false;
                     isChangingPhone = false;

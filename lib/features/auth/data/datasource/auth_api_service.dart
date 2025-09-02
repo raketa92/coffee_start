@@ -37,12 +37,28 @@ abstract class AuthApiService {
   Future<HttpResponse<ApiResponse<LogoutResponse>>> logout(
       @Header('Authorization') String refreshToken);
 
-  @POST('/otp/response')
+  @POST('/otp/initial')
   @Headers({
     'Content-Type': 'application/json',
   })
-  Future<HttpResponse<ApiResponse<AuthResponseDto>>> verifyOtp(
-      @Body() VerifyOtpDto verifyOtpDto);
+  Future<HttpResponse<ApiResponse<AuthResponseDto>>> verifyInitialOtp(
+      @Body() VerifyOtpDto dto);
+
+  @POST('/otp/change-phone/{userGuid}')
+  @Headers({
+    'Content-Type': 'application/json',
+  })
+  Future<HttpResponse<ApiResponse<AuthResponseDto>>> verifyChangePhoneOtp(
+      @Path("userGuid") String userGuid,
+      @Body() ChangePhoneOtpDto dto);
+
+  @POST('/otp/change-password/{userGuid}')
+  @Headers({
+    'Content-Type': 'application/json',
+  })
+  Future<HttpResponse<ApiResponse<AuthResponseDto>>> verifyChangePasswordOtp(
+      @Path("userGuid") String userGuid,
+      @Body() ChangePasswordOtpDto dto);
 
   @POST('/otp/request')
   @Headers({

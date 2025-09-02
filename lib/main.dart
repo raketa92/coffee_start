@@ -1,4 +1,3 @@
-import 'package:coffee_start/config/app_config.dart';
 import 'package:coffee_start/config/routes/app_routes.dart';
 import 'package:coffee_start/config/theme/app_theme.dart';
 import 'package:coffee_start/core/constants/routes.dart';

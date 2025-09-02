@@ -74,6 +74,65 @@ class VerifyOtpDto {
       VerifyOtpDto.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
+class ChangePasswordOtpDto {
+  String userGuid;
+  String phone;
+  String otp;
+  ChangePasswordOtpDto({
+    required this.userGuid,
+    required this.phone,
+    required this.otp,
+  });
+
+  factory ChangePasswordOtpDto.fromMap(Map<String, dynamic> map) {
+    return ChangePasswordOtpDto(
+      userGuid: map['userGuid'] as String,
+      phone: map['phone'] as String,
+      otp: map['otp'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'userGuid': userGuid,
+      'phone': phone,
+      'otp': otp,
+    };
+  }
+
+  factory ChangePasswordOtpDto.fromJson(String source) =>
+      ChangePasswordOtpDto.fromMap(json.decode(source) as Map<String, dynamic>);
+}
+
+class ChangePhoneOtpDto {
+  String userGuid;
+  String phone;
+  String otp;
+  ChangePhoneOtpDto({
+    required this.userGuid,
+    required this.phone,
+    required this.otp,
+  });
+
+  factory ChangePhoneOtpDto.fromMap(Map<String, dynamic> map) {
+    return ChangePhoneOtpDto(
+      userGuid: map['userGuid'] as String,
+      phone: map['phone'] as String,
+      otp: map['otp'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'phone': phone,
+      'otp': otp,
+    };
+  }
+
+  factory ChangePhoneOtpDto.fromJson(String source) =>
+      ChangePhoneOtpDto.fromMap(json.decode(source) as Map<String, dynamic>);
+}
+
 class RequestOtpDto {
   String phone;
   RequestOtpDto({

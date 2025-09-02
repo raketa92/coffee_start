@@ -15,6 +15,20 @@ abstract class UserApiService {
     'Content-Type': 'application/json',
   })
   Future<HttpResponse<ApiResponse<UserModel>>> updateProfile(
-    @Path("userGuid") String userGuid,
+      @Path("userGuid") String userGuid,
       @Body() UpdateProfileDto updateProfileDto);
+
+  @PUT('/user/change-phone/{userGuid}')
+  @Headers({
+    'Content-Type': 'application/json',
+  })
+  Future<HttpResponse<ApiResponse<ResponseMessage>>> updatePhone(
+      @Path("userGuid") String userGuid, @Body() UpdatePhoneDto dto);
+
+  @PUT('/user/change-password/{userGuid}')
+  @Headers({
+    'Content-Type': 'application/json',
+  })
+  Future<HttpResponse<ApiResponse<ResponseMessage>>> updatePassword(
+      @Path("userGuid") String userGuid, @Body() UpdatePasswordDto dto);
 }

@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:coffee_start/core/api_service/api_service.dart';
 import 'package:coffee_start/core/resources/data_state.dart';
 import 'package:coffee_start/features/banner/data/datasource/remote/banner_api_service.dart';
-import 'package:coffee_start/features/banner/data/models/banner.dart';
 import 'package:coffee_start/features/banner/domain/entities/banner.dart';
 import 'package:coffee_start/features/banner/domain/repository/banner_repository.dart';
 import 'package:dio/dio.dart';

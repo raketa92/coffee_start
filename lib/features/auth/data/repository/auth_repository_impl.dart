@@ -2,10 +2,13 @@ import 'dart:io';
 
 import 'package:coffee_start/core/api_service/api_service.dart';
 import 'package:coffee_start/core/constants/storage_keys.dart';
+import 'package:coffee_start/core/resources/api_error_mapper.dart';
 import 'package:coffee_start/core/resources/data_state.dart';
+import 'package:coffee_start/core/resources/failure.dart';
 import 'package:coffee_start/features/auth/data/datasource/auth_api_service.dart';
 import 'package:coffee_start/features/auth/data/datasource/dto/auth.dart';
 import 'package:coffee_start/features/auth/domain/repository/auth_repository.dart';
+import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
@@ -123,21 +126,44 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<DataState<AuthResponseDto>> verifyOtp(
-      VerifyOtpDto verifyOtpDto) async {
+  Future<Either<Failure, AuthResponseDto>> verifyOtp(
+      VerifyOtpDto dto) async {
     try {
-      final httpResponse = await _authApiService.verifyOtp(verifyOtpDto);
-      if (httpResponse.response.statusCode == HttpStatus.ok) {
-        return DataSuccess(httpResponse.data.result);
-      } else {
-        return DataFailed(DioException(
-            error: httpResponse.response.statusMessage,
-            response: httpResponse.response,
-            type: DioExceptionType.badResponse,
-            requestOptions: httpResponse.response.requestOptions));
+      final http = await _authApiService.verifyInitialOtp(dto);
+      if (http.response.statusCode == HttpStatus.ok) {
+        return Right(http.data.result);
       }
-    } on DioException catch (e) {
-      return DataFailed(e);
+      return Left(Failure.server(http.response.statusMessage));
+    } catch (e, st) {
+      return Left(mapUnknown(e, st));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AuthResponseDto>> verifyChangePhoneOtp(
+      ChangePhoneOtpDto dto) async {
+    try {
+      final http = await _authApiService.verifyChangePhoneOtp(dto.userGuid, dto);
+      if (http.response.statusCode == HttpStatus.ok) {
+        return Right(http.data.result);
+      }
+      return Left(Failure.server(http.response.statusMessage));
+    } catch (e, st) {
+      return Left(mapUnknown(e, st));
+    }
+  }
+
+   @override
+  Future<Either<Failure, AuthResponseDto>> verifyChangePasswordOtp(
+      ChangePasswordOtpDto dto) async {
+    try {
+      final http = await _authApiService.verifyChangePasswordOtp(dto.userGuid, dto);
+      if (http.response.statusCode == HttpStatus.ok) {
+        return Right(http.data.result);
+      }
+      return Left(Failure.server(http.response.statusMessage));
+    } catch (e, st) {
+      return Left(mapUnknown(e, st));
     }
   }
 

@@ -7,6 +7,8 @@ import 'package:coffee_start/features/auth/domain/usecases/request_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/save_tokens.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_in.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_up.dart';
+import 'package:coffee_start/features/auth/domain/usecases/verify_change_password_otp.dart';
+import 'package:coffee_start/features/auth/domain/usecases/verify_change_phone_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/verify_otp.dart';
 import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
 import 'package:coffee_start/features/banner/data/datasource/remote/banner_api_service.dart';
@@ -79,6 +81,8 @@ import 'package:coffee_start/features/shops/presentation/bloc/remote/shops/remot
 import 'package:coffee_start/features/user/data/datasource/remote/user_api_service.dart';
 import 'package:coffee_start/features/user/data/repository/user_repository_impl.dart';
 import 'package:coffee_start/features/user/domain/repository/user_repository.dart';
+import 'package:coffee_start/features/user/domain/usecases/update_password.dart';
+import 'package:coffee_start/features/user/domain/usecases/update_phone.dart';
 import 'package:coffee_start/features/user/domain/usecases/update_profile.dart';
 import 'package:coffee_start/features/user/presentation/bloc/remote/user/user_bloc.dart';
 import 'package:dio/dio.dart';
@@ -149,9 +153,11 @@ Future<void> initializeDependencies() async {
         sl(),
         sl(),
         sl(),
+        sl(),
+        sl(),
       ));
   sl.registerFactory<BannerBloc>(() => BannerBloc(sl()));
-  sl.registerFactory<UserBloc>(() => UserBloc(sl()));
+  sl.registerFactory<UserBloc>(() => UserBloc(sl(), sl(), sl()));
   sl.registerFactory<SearchBloc>(() => SearchBloc(sl(), sl()));
 
   sl.registerSingleton<GetCategoriesUseCase>(GetCategoriesUseCase(sl()));
@@ -189,8 +195,12 @@ Future<void> initializeDependencies() async {
   sl.registerSingleton<SignUpUseCase>(SignUpUseCase(sl()));
   sl.registerSingleton<GetBannersUseCase>(GetBannersUseCase(sl()));
   sl.registerSingleton<UpdateProfileUseCase>(UpdateProfileUseCase(sl()));
+  sl.registerSingleton<UpdatePhoneUseCase>(UpdatePhoneUseCase(sl()));
+  sl.registerSingleton<UpdatePasswordUseCase>(UpdatePasswordUseCase(sl()));
   sl.registerSingleton<SearchProductsUseCase>(SearchProductsUseCase(sl()));
   sl.registerSingleton<SearchShopsUseCase>(SearchShopsUseCase(sl()));
   sl.registerSingleton<VerifyOtpUseCase>(VerifyOtpUseCase(sl()));
+  sl.registerSingleton<VerifyChangePhoneOtpUseCase>(VerifyChangePhoneOtpUseCase(sl()));
+  sl.registerSingleton<VerifyChangePasswordOtpUseCase>(VerifyChangePasswordOtpUseCase(sl()));
   sl.registerSingleton<RequestOtpUseCase>(RequestOtpUseCase(sl()));
 }

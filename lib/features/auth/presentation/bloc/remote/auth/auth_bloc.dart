@@ -1,5 +1,8 @@
+// ignore_for_file: library_private_types_in_public_api
+
 import 'dart:async';
 
+import 'package:coffee_start/core/resources/api_error_mapper.dart';
 import 'package:coffee_start/core/resources/data_state.dart';
 import 'package:coffee_start/features/auth/data/datasource/dto/auth.dart';
 import 'package:coffee_start/features/auth/domain/usecases/logout.dart';
@@ -8,6 +11,8 @@ import 'package:coffee_start/features/auth/domain/usecases/request_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/save_tokens.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_in.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_up.dart';
+import 'package:coffee_start/features/auth/domain/usecases/verify_change_password_otp.dart';
+import 'package:coffee_start/features/auth/domain/usecases/verify_change_phone_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/verify_otp.dart';
 import 'package:coffee_start/features/user/data/model/user.dart';
 import 'package:coffee_start/features/user/domain/entities/user.dart';
@@ -25,6 +30,8 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
   final RefreshTokenUseCase _refreshTokenUseCase;
   final SaveTokensUseCase _saveTokensUseCase;
   final VerifyOtpUseCase _verifyOtpUseCase;
+  final VerifyChangePhoneOtpUseCase _verifyChangePhoneOtpUseCase;
+  final VerifyChangePasswordOtpUseCase _verifyChangePasswordOtpUseCase;
   final RequestOtpUseCase _requestOtpUseCase;
   AuthBloc(
       this._logoutUseCase,
@@ -33,6 +40,8 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
       this._signUpUseCase,
       this._saveTokensUseCase,
       this._verifyOtpUseCase,
+      this._verifyChangePhoneOtpUseCase,
+      this._verifyChangePasswordOtpUseCase,
       this._requestOtpUseCase)
       : super(const _Initial()) {
     on<_SignUp>(onSignUp);
@@ -40,6 +49,8 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
     on<_Logout>(onLogout);
     on<_RefreshToken>(onRefreshToken);
     on<_VerifyOtp>(onVerifyOtp);
+    on<_VerifyChangePhoneOtp>(onVerifyChangePhoneOtp);
+    on<_VerifyChangePasswordOtp>(onVerifyChangePasswordOtp);
     on<_RequestOtp>(onRequestOtp);
     on<_SetUser>(onSetUser);
   }
@@ -138,30 +149,36 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
   }
 
   FutureOr<void> onVerifyOtp(_VerifyOtp event, Emitter<AuthState> emit) async {
-    try {
       emit(const AuthState.loading());
-      final dataState = await _verifyOtpUseCase(params: event.verifyOtpDto);
-      if (dataState is DataSuccess && dataState.data != null) {
-        final tokens = TokensDto(
-            accessToken: dataState.data!.accessToken,
-            refreshToken: dataState.data!.refreshToken);
-        await _saveTokensUseCase(params: tokens);
+      final r = await _verifyOtpUseCase(params: event.verifyOtpDto);
+      await r.fold((l) async => emit(AuthState.error(failureMessage(l))), (res) async {
+        final tokens = TokensDto(accessToken: res.accessToken,
+            refreshToken: res.refreshToken);
+            await _saveTokensUseCase(params: tokens);
+        emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
+        });
+  }
 
-        emit(AuthState.authenticated(
-            user: UserModel.toEntity(dataState.data!.user)));
-      } else if (dataState is DataFailed) {
-        print('Verify OTP Failed:');
-        print(dataState.error?.response?.data['message']);
-        emit(AuthState.error(
-            dataState.error?.response?.data['message'] ?? 'Verify OTP Failed'));
-      } else {
-        emit(const AuthState.error('onVerifyOtp Unhandled case'));
-      }
-    } catch (error, stackTrace) {
-      print('Verify OTP Error: $error\n$stackTrace');
-      emit(const AuthState.error(
-          'An unexpected error occurred onVerifyOtp. Please try again.'));
-    }
+  FutureOr<void> onVerifyChangePhoneOtp(_VerifyChangePhoneOtp event, Emitter<AuthState> emit) async {
+      emit(const AuthState.loading());
+      final r = await _verifyChangePhoneOtpUseCase(params: event.dto);
+      await r.fold<Future<void>>((fail) async => emit(AuthState.error(failureMessage(fail))), (res) async {
+        final tokens = TokensDto(accessToken: res.accessToken,
+            refreshToken: res.refreshToken);
+            await _saveTokensUseCase(params: tokens);
+        emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
+        });
+  }
+
+  FutureOr<void> onVerifyChangePasswordOtp(_VerifyChangePasswordOtp event, Emitter<AuthState> emit) async {
+      emit(const AuthState.loading());
+      final r = await _verifyChangePasswordOtpUseCase(params: event.dto);
+      await r.fold<Future<void>>((l) async => emit(AuthState.error(failureMessage(l))), (res) async {
+        final tokens = TokensDto(accessToken: res.accessToken,
+            refreshToken: res.refreshToken);
+            await _saveTokensUseCase(params: tokens);
+        emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
+        });
   }
 
   FutureOr<void> onRequestOtp(

@@ -30,7 +30,7 @@ class NetworkInterceptors extends InterceptorsWrapper {
     return handler.next(options);
   }
 
-  @override
+  @override 
   void onResponse(Response response, ResponseInterceptorHandler handler) {
     return handler.next(response);
   }
