@@ -43,8 +43,8 @@ class _ShopsListState extends State<ShopsList> {
       child: GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              crossAxisSpacing: 2,
-              mainAxisSpacing: 2,
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
               childAspectRatio: 3 / 4),
           itemCount: state.shops.length,
           itemBuilder: (context, index) {

@@ -11,6 +11,7 @@ import 'package:coffee_start/features/auth/domain/usecases/request_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/save_tokens.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_in.dart';
 import 'package:coffee_start/features/auth/domain/usecases/sign_up.dart';
+import 'package:coffee_start/features/auth/domain/usecases/verify_change_email_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/verify_change_password_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/verify_change_phone_otp.dart';
 import 'package:coffee_start/features/auth/domain/usecases/verify_otp.dart';
@@ -32,6 +33,7 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
   final VerifyOtpUseCase _verifyOtpUseCase;
   final VerifyChangePhoneOtpUseCase _verifyChangePhoneOtpUseCase;
   final VerifyChangePasswordOtpUseCase _verifyChangePasswordOtpUseCase;
+  final VerifyChangeEmailOtpUseCase _verifyChangeEmailOtpUseCase;
   final RequestOtpUseCase _requestOtpUseCase;
   AuthBloc(
       this._logoutUseCase,
@@ -42,6 +44,7 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
       this._verifyOtpUseCase,
       this._verifyChangePhoneOtpUseCase,
       this._verifyChangePasswordOtpUseCase,
+      this._verifyChangeEmailOtpUseCase,
       this._requestOtpUseCase)
       : super(const _Initial()) {
     on<_SignUp>(onSignUp);
@@ -51,6 +54,7 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
     on<_VerifyOtp>(onVerifyOtp);
     on<_VerifyChangePhoneOtp>(onVerifyChangePhoneOtp);
     on<_VerifyChangePasswordOtp>(onVerifyChangePasswordOtp);
+    on<_VerifyChangeEmailOtp>(onVerifyChangeEmailOtp);
     on<_RequestOtp>(onRequestOtp);
     on<_SetUser>(onSetUser);
   }
@@ -149,36 +153,60 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
   }
 
   FutureOr<void> onVerifyOtp(_VerifyOtp event, Emitter<AuthState> emit) async {
-      emit(const AuthState.loading());
-      final r = await _verifyOtpUseCase(params: event.verifyOtpDto);
-      await r.fold((l) async => emit(AuthState.error(failureMessage(l))), (res) async {
-        final tokens = TokensDto(accessToken: res.accessToken,
-            refreshToken: res.refreshToken);
-            await _saveTokensUseCase(params: tokens);
-        emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
-        });
+    emit(const AuthState.loading());
+    final r = await _verifyOtpUseCase(params: event.verifyOtpDto);
+    await r.fold((l) async => emit(AuthState.error(failureMessage(l))),
+        (res) async {
+      final tokens = TokensDto(
+          accessToken: res.accessToken, refreshToken: res.refreshToken);
+      await _saveTokensUseCase(params: tokens);
+      emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
+    });
   }
 
-  FutureOr<void> onVerifyChangePhoneOtp(_VerifyChangePhoneOtp event, Emitter<AuthState> emit) async {
-      emit(const AuthState.loading());
-      final r = await _verifyChangePhoneOtpUseCase(params: event.dto);
-      await r.fold<Future<void>>((fail) async => emit(AuthState.error(failureMessage(fail))), (res) async {
-        final tokens = TokensDto(accessToken: res.accessToken,
-            refreshToken: res.refreshToken);
-            await _saveTokensUseCase(params: tokens);
-        emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
-        });
+  FutureOr<void> onVerifyChangePhoneOtp(
+      _VerifyChangePhoneOtp event, Emitter<AuthState> emit) async {
+    emit(const AuthState.loading());
+    final r = await _verifyChangePhoneOtpUseCase(params: event.dto);
+    await r.fold<Future<void>>(
+        (fail) async => emit(AuthState.error(failureMessage(fail))),
+        (res) async {
+      final tokens = TokensDto(
+          accessToken: res.accessToken, refreshToken: res.refreshToken);
+      await _saveTokensUseCase(params: tokens);
+      emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
+    });
   }
 
-  FutureOr<void> onVerifyChangePasswordOtp(_VerifyChangePasswordOtp event, Emitter<AuthState> emit) async {
-      emit(const AuthState.loading());
-      final r = await _verifyChangePasswordOtpUseCase(params: event.dto);
-      await r.fold<Future<void>>((l) async => emit(AuthState.error(failureMessage(l))), (res) async {
-        final tokens = TokensDto(accessToken: res.accessToken,
-            refreshToken: res.refreshToken);
-            await _saveTokensUseCase(params: tokens);
-        emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
-        });
+  FutureOr<void> onVerifyChangePasswordOtp(
+      _VerifyChangePasswordOtp event, Emitter<AuthState> emit) async {
+    emit(const AuthState.loading());
+    final r = await _verifyChangePasswordOtpUseCase(params: event.dto);
+    await r.fold<Future<void>>(
+        (l) async => emit(AuthState.error(failureMessage(l))), (res) async {
+      final tokens = TokensDto(
+          accessToken: res.accessToken, refreshToken: res.refreshToken);
+      await _saveTokensUseCase(params: tokens);
+      emit(AuthState.authenticated(user: UserModel.toEntity(res.user)));
+    });
+  }
+
+  FutureOr<void> onVerifyChangeEmailOtp(
+      _VerifyChangeEmailOtp event, Emitter<AuthState> emit) async {
+    final current = state;
+    UserEntity? user;
+    current.maybeWhen(authenticated: (u) => user = u, orElse: () {});
+    if (user == null) {
+      emit(const AuthState.error('Not authenticated'));
+      return;
+    }
+    emit(const AuthState.loading());
+    final r = await _verifyChangeEmailOtpUseCase(params: event.dto);
+    await r.fold<Future<void>>(
+        (l) async => emit(AuthState.error(failureMessage(l))), (_) async {
+      final updated = user!.copyWith(email: event.dto.email);
+      emit(AuthState.authenticated(user: updated));
+    });
   }
 
   FutureOr<void> onRequestOtp(
@@ -206,6 +234,7 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
   void onSetUser(_SetUser event, Emitter<AuthState> emit) async {
     emit(AuthState.authenticated(user: event.user));
   }
+
   @override
   AuthState? fromJson(Map<String, dynamic> json) {
     if (json.containsKey('guid')) {

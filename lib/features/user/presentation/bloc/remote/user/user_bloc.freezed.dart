@@ -22,6 +22,7 @@ mixin _$UserEvent {
     required TResult Function(UpdateProfileDto dto) updateProfile,
     required TResult Function(UpdatePhoneDto dto) updatePhone,
     required TResult Function(UpdatePasswordDto dto) updatePassword,
+    required TResult Function(UpdateEmailDto dto) updateEmail,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -29,6 +30,7 @@ mixin _$UserEvent {
     TResult? Function(UpdateProfileDto dto)? updateProfile,
     TResult? Function(UpdatePhoneDto dto)? updatePhone,
     TResult? Function(UpdatePasswordDto dto)? updatePassword,
+    TResult? Function(UpdateEmailDto dto)? updateEmail,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -36,6 +38,7 @@ mixin _$UserEvent {
     TResult Function(UpdateProfileDto dto)? updateProfile,
     TResult Function(UpdatePhoneDto dto)? updatePhone,
     TResult Function(UpdatePasswordDto dto)? updatePassword,
+    TResult Function(UpdateEmailDto dto)? updateEmail,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -44,6 +47,7 @@ mixin _$UserEvent {
     required TResult Function(_UpdateProfile value) updateProfile,
     required TResult Function(_UpdatePhone value) updatePhone,
     required TResult Function(_UpdatePassword value) updatePassword,
+    required TResult Function(_UpdateEmail value) updateEmail,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -51,6 +55,7 @@ mixin _$UserEvent {
     TResult? Function(_UpdateProfile value)? updateProfile,
     TResult? Function(_UpdatePhone value)? updatePhone,
     TResult? Function(_UpdatePassword value)? updatePassword,
+    TResult? Function(_UpdateEmail value)? updateEmail,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -58,6 +63,7 @@ mixin _$UserEvent {
     TResult Function(_UpdateProfile value)? updateProfile,
     TResult Function(_UpdatePhone value)? updatePhone,
     TResult Function(_UpdatePassword value)? updatePassword,
+    TResult Function(_UpdateEmail value)? updateEmail,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -154,6 +160,7 @@ class _$UpdateProfileImpl implements _UpdateProfile {
     required TResult Function(UpdateProfileDto dto) updateProfile,
     required TResult Function(UpdatePhoneDto dto) updatePhone,
     required TResult Function(UpdatePasswordDto dto) updatePassword,
+    required TResult Function(UpdateEmailDto dto) updateEmail,
   }) {
     return updateProfile(dto);
   }
@@ -164,6 +171,7 @@ class _$UpdateProfileImpl implements _UpdateProfile {
     TResult? Function(UpdateProfileDto dto)? updateProfile,
     TResult? Function(UpdatePhoneDto dto)? updatePhone,
     TResult? Function(UpdatePasswordDto dto)? updatePassword,
+    TResult? Function(UpdateEmailDto dto)? updateEmail,
   }) {
     return updateProfile?.call(dto);
   }
@@ -174,6 +182,7 @@ class _$UpdateProfileImpl implements _UpdateProfile {
     TResult Function(UpdateProfileDto dto)? updateProfile,
     TResult Function(UpdatePhoneDto dto)? updatePhone,
     TResult Function(UpdatePasswordDto dto)? updatePassword,
+    TResult Function(UpdateEmailDto dto)? updateEmail,
     required TResult orElse(),
   }) {
     if (updateProfile != null) {
@@ -188,6 +197,7 @@ class _$UpdateProfileImpl implements _UpdateProfile {
     required TResult Function(_UpdateProfile value) updateProfile,
     required TResult Function(_UpdatePhone value) updatePhone,
     required TResult Function(_UpdatePassword value) updatePassword,
+    required TResult Function(_UpdateEmail value) updateEmail,
   }) {
     return updateProfile(this);
   }
@@ -198,6 +208,7 @@ class _$UpdateProfileImpl implements _UpdateProfile {
     TResult? Function(_UpdateProfile value)? updateProfile,
     TResult? Function(_UpdatePhone value)? updatePhone,
     TResult? Function(_UpdatePassword value)? updatePassword,
+    TResult? Function(_UpdateEmail value)? updateEmail,
   }) {
     return updateProfile?.call(this);
   }
@@ -208,6 +219,7 @@ class _$UpdateProfileImpl implements _UpdateProfile {
     TResult Function(_UpdateProfile value)? updateProfile,
     TResult Function(_UpdatePhone value)? updatePhone,
     TResult Function(_UpdatePassword value)? updatePassword,
+    TResult Function(_UpdateEmail value)? updateEmail,
     required TResult orElse(),
   }) {
     if (updateProfile != null) {
@@ -302,6 +314,7 @@ class _$UpdatePhoneImpl implements _UpdatePhone {
     required TResult Function(UpdateProfileDto dto) updateProfile,
     required TResult Function(UpdatePhoneDto dto) updatePhone,
     required TResult Function(UpdatePasswordDto dto) updatePassword,
+    required TResult Function(UpdateEmailDto dto) updateEmail,
   }) {
     return updatePhone(dto);
   }
@@ -312,6 +325,7 @@ class _$UpdatePhoneImpl implements _UpdatePhone {
     TResult? Function(UpdateProfileDto dto)? updateProfile,
     TResult? Function(UpdatePhoneDto dto)? updatePhone,
     TResult? Function(UpdatePasswordDto dto)? updatePassword,
+    TResult? Function(UpdateEmailDto dto)? updateEmail,
   }) {
     return updatePhone?.call(dto);
   }
@@ -322,6 +336,7 @@ class _$UpdatePhoneImpl implements _UpdatePhone {
     TResult Function(UpdateProfileDto dto)? updateProfile,
     TResult Function(UpdatePhoneDto dto)? updatePhone,
     TResult Function(UpdatePasswordDto dto)? updatePassword,
+    TResult Function(UpdateEmailDto dto)? updateEmail,
     required TResult orElse(),
   }) {
     if (updatePhone != null) {
@@ -336,6 +351,7 @@ class _$UpdatePhoneImpl implements _UpdatePhone {
     required TResult Function(_UpdateProfile value) updateProfile,
     required TResult Function(_UpdatePhone value) updatePhone,
     required TResult Function(_UpdatePassword value) updatePassword,
+    required TResult Function(_UpdateEmail value) updateEmail,
   }) {
     return updatePhone(this);
   }
@@ -346,6 +362,7 @@ class _$UpdatePhoneImpl implements _UpdatePhone {
     TResult? Function(_UpdateProfile value)? updateProfile,
     TResult? Function(_UpdatePhone value)? updatePhone,
     TResult? Function(_UpdatePassword value)? updatePassword,
+    TResult? Function(_UpdateEmail value)? updateEmail,
   }) {
     return updatePhone?.call(this);
   }
@@ -356,6 +373,7 @@ class _$UpdatePhoneImpl implements _UpdatePhone {
     TResult Function(_UpdateProfile value)? updateProfile,
     TResult Function(_UpdatePhone value)? updatePhone,
     TResult Function(_UpdatePassword value)? updatePassword,
+    TResult Function(_UpdateEmail value)? updateEmail,
     required TResult orElse(),
   }) {
     if (updatePhone != null) {
@@ -450,6 +468,7 @@ class _$UpdatePasswordImpl implements _UpdatePassword {
     required TResult Function(UpdateProfileDto dto) updateProfile,
     required TResult Function(UpdatePhoneDto dto) updatePhone,
     required TResult Function(UpdatePasswordDto dto) updatePassword,
+    required TResult Function(UpdateEmailDto dto) updateEmail,
   }) {
     return updatePassword(dto);
   }
@@ -460,6 +479,7 @@ class _$UpdatePasswordImpl implements _UpdatePassword {
     TResult? Function(UpdateProfileDto dto)? updateProfile,
     TResult? Function(UpdatePhoneDto dto)? updatePhone,
     TResult? Function(UpdatePasswordDto dto)? updatePassword,
+    TResult? Function(UpdateEmailDto dto)? updateEmail,
   }) {
     return updatePassword?.call(dto);
   }
@@ -470,6 +490,7 @@ class _$UpdatePasswordImpl implements _UpdatePassword {
     TResult Function(UpdateProfileDto dto)? updateProfile,
     TResult Function(UpdatePhoneDto dto)? updatePhone,
     TResult Function(UpdatePasswordDto dto)? updatePassword,
+    TResult Function(UpdateEmailDto dto)? updateEmail,
     required TResult orElse(),
   }) {
     if (updatePassword != null) {
@@ -484,6 +505,7 @@ class _$UpdatePasswordImpl implements _UpdatePassword {
     required TResult Function(_UpdateProfile value) updateProfile,
     required TResult Function(_UpdatePhone value) updatePhone,
     required TResult Function(_UpdatePassword value) updatePassword,
+    required TResult Function(_UpdateEmail value) updateEmail,
   }) {
     return updatePassword(this);
   }
@@ -494,6 +516,7 @@ class _$UpdatePasswordImpl implements _UpdatePassword {
     TResult? Function(_UpdateProfile value)? updateProfile,
     TResult? Function(_UpdatePhone value)? updatePhone,
     TResult? Function(_UpdatePassword value)? updatePassword,
+    TResult? Function(_UpdateEmail value)? updateEmail,
   }) {
     return updatePassword?.call(this);
   }
@@ -504,6 +527,7 @@ class _$UpdatePasswordImpl implements _UpdatePassword {
     TResult Function(_UpdateProfile value)? updateProfile,
     TResult Function(_UpdatePhone value)? updatePhone,
     TResult Function(_UpdatePassword value)? updatePassword,
+    TResult Function(_UpdateEmail value)? updateEmail,
     required TResult orElse(),
   }) {
     if (updatePassword != null) {
@@ -528,6 +552,159 @@ abstract class _UpdatePassword implements UserEvent {
 }
 
 /// @nodoc
+abstract class _$$UpdateEmailImplCopyWith<$Res> {
+  factory _$$UpdateEmailImplCopyWith(
+          _$UpdateEmailImpl value, $Res Function(_$UpdateEmailImpl) then) =
+      __$$UpdateEmailImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({UpdateEmailDto dto});
+}
+
+/// @nodoc
+class __$$UpdateEmailImplCopyWithImpl<$Res>
+    extends _$UserEventCopyWithImpl<$Res, _$UpdateEmailImpl>
+    implements _$$UpdateEmailImplCopyWith<$Res> {
+  __$$UpdateEmailImplCopyWithImpl(
+      _$UpdateEmailImpl _value, $Res Function(_$UpdateEmailImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of UserEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? dto = null,
+  }) {
+    return _then(_$UpdateEmailImpl(
+      null == dto
+          ? _value.dto
+          : dto // ignore: cast_nullable_to_non_nullable
+              as UpdateEmailDto,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$UpdateEmailImpl implements _UpdateEmail {
+  const _$UpdateEmailImpl(this.dto);
+
+  @override
+  final UpdateEmailDto dto;
+
+  @override
+  String toString() {
+    return 'UserEvent.updateEmail(dto: $dto)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$UpdateEmailImpl &&
+            (identical(other.dto, dto) || other.dto == dto));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, dto);
+
+  /// Create a copy of UserEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$UpdateEmailImplCopyWith<_$UpdateEmailImpl> get copyWith =>
+      __$$UpdateEmailImplCopyWithImpl<_$UpdateEmailImpl>(this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(UpdateProfileDto dto) updateProfile,
+    required TResult Function(UpdatePhoneDto dto) updatePhone,
+    required TResult Function(UpdatePasswordDto dto) updatePassword,
+    required TResult Function(UpdateEmailDto dto) updateEmail,
+  }) {
+    return updateEmail(dto);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(UpdateProfileDto dto)? updateProfile,
+    TResult? Function(UpdatePhoneDto dto)? updatePhone,
+    TResult? Function(UpdatePasswordDto dto)? updatePassword,
+    TResult? Function(UpdateEmailDto dto)? updateEmail,
+  }) {
+    return updateEmail?.call(dto);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(UpdateProfileDto dto)? updateProfile,
+    TResult Function(UpdatePhoneDto dto)? updatePhone,
+    TResult Function(UpdatePasswordDto dto)? updatePassword,
+    TResult Function(UpdateEmailDto dto)? updateEmail,
+    required TResult orElse(),
+  }) {
+    if (updateEmail != null) {
+      return updateEmail(dto);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_UpdateProfile value) updateProfile,
+    required TResult Function(_UpdatePhone value) updatePhone,
+    required TResult Function(_UpdatePassword value) updatePassword,
+    required TResult Function(_UpdateEmail value) updateEmail,
+  }) {
+    return updateEmail(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_UpdateProfile value)? updateProfile,
+    TResult? Function(_UpdatePhone value)? updatePhone,
+    TResult? Function(_UpdatePassword value)? updatePassword,
+    TResult? Function(_UpdateEmail value)? updateEmail,
+  }) {
+    return updateEmail?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_UpdateProfile value)? updateProfile,
+    TResult Function(_UpdatePhone value)? updatePhone,
+    TResult Function(_UpdatePassword value)? updatePassword,
+    TResult Function(_UpdateEmail value)? updateEmail,
+    required TResult orElse(),
+  }) {
+    if (updateEmail != null) {
+      return updateEmail(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _UpdateEmail implements UserEvent {
+  const factory _UpdateEmail(final UpdateEmailDto dto) = _$UpdateEmailImpl;
+
+  @override
+  UpdateEmailDto get dto;
+
+  /// Create a copy of UserEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  _$$UpdateEmailImplCopyWith<_$UpdateEmailImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
 mixin _$UserState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
@@ -536,6 +713,8 @@ mixin _$UserState {
     required TResult Function(UserEntity user) userLoaded,
     required TResult Function(UserEntity user) profileUpdated,
     required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
     required TResult Function(String error) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -546,6 +725,8 @@ mixin _$UserState {
     TResult? Function(UserEntity user)? userLoaded,
     TResult? Function(UserEntity user)? profileUpdated,
     TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
     TResult? Function(String error)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -556,6 +737,8 @@ mixin _$UserState {
     TResult Function(UserEntity user)? userLoaded,
     TResult Function(UserEntity user)? profileUpdated,
     TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
     TResult Function(String error)? error,
     required TResult orElse(),
   }) =>
@@ -567,6 +750,9 @@ mixin _$UserState {
     required TResult Function(_UserLoaded value) userLoaded,
     required TResult Function(_ProfileUpdated value) profileUpdated,
     required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
     required TResult Function(_Error value) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -577,6 +763,8 @@ mixin _$UserState {
     TResult? Function(_UserLoaded value)? userLoaded,
     TResult? Function(_ProfileUpdated value)? profileUpdated,
     TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult? Function(_Error value)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -587,6 +775,8 @@ mixin _$UserState {
     TResult Function(_UserLoaded value)? userLoaded,
     TResult Function(_ProfileUpdated value)? profileUpdated,
     TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) =>
@@ -659,6 +849,8 @@ class _$InitialImpl implements _Initial {
     required TResult Function(UserEntity user) userLoaded,
     required TResult Function(UserEntity user) profileUpdated,
     required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
     required TResult Function(String error) error,
   }) {
     return initial();
@@ -672,6 +864,8 @@ class _$InitialImpl implements _Initial {
     TResult? Function(UserEntity user)? userLoaded,
     TResult? Function(UserEntity user)? profileUpdated,
     TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
     TResult? Function(String error)? error,
   }) {
     return initial?.call();
@@ -685,6 +879,8 @@ class _$InitialImpl implements _Initial {
     TResult Function(UserEntity user)? userLoaded,
     TResult Function(UserEntity user)? profileUpdated,
     TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
     TResult Function(String error)? error,
     required TResult orElse(),
   }) {
@@ -702,6 +898,9 @@ class _$InitialImpl implements _Initial {
     required TResult Function(_UserLoaded value) userLoaded,
     required TResult Function(_ProfileUpdated value) profileUpdated,
     required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
     required TResult Function(_Error value) error,
   }) {
     return initial(this);
@@ -715,6 +914,8 @@ class _$InitialImpl implements _Initial {
     TResult? Function(_UserLoaded value)? userLoaded,
     TResult? Function(_ProfileUpdated value)? profileUpdated,
     TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult? Function(_Error value)? error,
   }) {
     return initial?.call(this);
@@ -728,6 +929,8 @@ class _$InitialImpl implements _Initial {
     TResult Function(_UserLoaded value)? userLoaded,
     TResult Function(_ProfileUpdated value)? profileUpdated,
     TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -788,6 +991,8 @@ class _$LoadingImpl implements _Loading {
     required TResult Function(UserEntity user) userLoaded,
     required TResult Function(UserEntity user) profileUpdated,
     required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
     required TResult Function(String error) error,
   }) {
     return loading();
@@ -801,6 +1006,8 @@ class _$LoadingImpl implements _Loading {
     TResult? Function(UserEntity user)? userLoaded,
     TResult? Function(UserEntity user)? profileUpdated,
     TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
     TResult? Function(String error)? error,
   }) {
     return loading?.call();
@@ -814,6 +1021,8 @@ class _$LoadingImpl implements _Loading {
     TResult Function(UserEntity user)? userLoaded,
     TResult Function(UserEntity user)? profileUpdated,
     TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
     TResult Function(String error)? error,
     required TResult orElse(),
   }) {
@@ -831,6 +1040,9 @@ class _$LoadingImpl implements _Loading {
     required TResult Function(_UserLoaded value) userLoaded,
     required TResult Function(_ProfileUpdated value) profileUpdated,
     required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
     required TResult Function(_Error value) error,
   }) {
     return loading(this);
@@ -844,6 +1056,8 @@ class _$LoadingImpl implements _Loading {
     TResult? Function(_UserLoaded value)? userLoaded,
     TResult? Function(_ProfileUpdated value)? profileUpdated,
     TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult? Function(_Error value)? error,
   }) {
     return loading?.call(this);
@@ -857,6 +1071,8 @@ class _$LoadingImpl implements _Loading {
     TResult Function(_UserLoaded value)? userLoaded,
     TResult Function(_ProfileUpdated value)? profileUpdated,
     TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -956,6 +1172,8 @@ class _$UserLoadedImpl implements _UserLoaded {
     required TResult Function(UserEntity user) userLoaded,
     required TResult Function(UserEntity user) profileUpdated,
     required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
     required TResult Function(String error) error,
   }) {
     return userLoaded(user);
@@ -969,6 +1187,8 @@ class _$UserLoadedImpl implements _UserLoaded {
     TResult? Function(UserEntity user)? userLoaded,
     TResult? Function(UserEntity user)? profileUpdated,
     TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
     TResult? Function(String error)? error,
   }) {
     return userLoaded?.call(user);
@@ -982,6 +1202,8 @@ class _$UserLoadedImpl implements _UserLoaded {
     TResult Function(UserEntity user)? userLoaded,
     TResult Function(UserEntity user)? profileUpdated,
     TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
     TResult Function(String error)? error,
     required TResult orElse(),
   }) {
@@ -999,6 +1221,9 @@ class _$UserLoadedImpl implements _UserLoaded {
     required TResult Function(_UserLoaded value) userLoaded,
     required TResult Function(_ProfileUpdated value) profileUpdated,
     required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
     required TResult Function(_Error value) error,
   }) {
     return userLoaded(this);
@@ -1012,6 +1237,8 @@ class _$UserLoadedImpl implements _UserLoaded {
     TResult? Function(_UserLoaded value)? userLoaded,
     TResult? Function(_ProfileUpdated value)? profileUpdated,
     TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult? Function(_Error value)? error,
   }) {
     return userLoaded?.call(this);
@@ -1025,6 +1252,8 @@ class _$UserLoadedImpl implements _UserLoaded {
     TResult Function(_UserLoaded value)? userLoaded,
     TResult Function(_ProfileUpdated value)? profileUpdated,
     TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -1134,6 +1363,8 @@ class _$ProfileUpdatedImpl implements _ProfileUpdated {
     required TResult Function(UserEntity user) userLoaded,
     required TResult Function(UserEntity user) profileUpdated,
     required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
     required TResult Function(String error) error,
   }) {
     return profileUpdated(user);
@@ -1147,6 +1378,8 @@ class _$ProfileUpdatedImpl implements _ProfileUpdated {
     TResult? Function(UserEntity user)? userLoaded,
     TResult? Function(UserEntity user)? profileUpdated,
     TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
     TResult? Function(String error)? error,
   }) {
     return profileUpdated?.call(user);
@@ -1160,6 +1393,8 @@ class _$ProfileUpdatedImpl implements _ProfileUpdated {
     TResult Function(UserEntity user)? userLoaded,
     TResult Function(UserEntity user)? profileUpdated,
     TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
     TResult Function(String error)? error,
     required TResult orElse(),
   }) {
@@ -1177,6 +1412,9 @@ class _$ProfileUpdatedImpl implements _ProfileUpdated {
     required TResult Function(_UserLoaded value) userLoaded,
     required TResult Function(_ProfileUpdated value) profileUpdated,
     required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
     required TResult Function(_Error value) error,
   }) {
     return profileUpdated(this);
@@ -1190,6 +1428,8 @@ class _$ProfileUpdatedImpl implements _ProfileUpdated {
     TResult? Function(_UserLoaded value)? userLoaded,
     TResult? Function(_ProfileUpdated value)? profileUpdated,
     TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult? Function(_Error value)? error,
   }) {
     return profileUpdated?.call(this);
@@ -1203,6 +1443,8 @@ class _$ProfileUpdatedImpl implements _ProfileUpdated {
     TResult Function(_UserLoaded value)? userLoaded,
     TResult Function(_ProfileUpdated value)? profileUpdated,
     TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -1271,6 +1513,8 @@ class _$PhoneUpdatedImpl implements _PhoneUpdated {
     required TResult Function(UserEntity user) userLoaded,
     required TResult Function(UserEntity user) profileUpdated,
     required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
     required TResult Function(String error) error,
   }) {
     return phoneUpdated();
@@ -1284,6 +1528,8 @@ class _$PhoneUpdatedImpl implements _PhoneUpdated {
     TResult? Function(UserEntity user)? userLoaded,
     TResult? Function(UserEntity user)? profileUpdated,
     TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
     TResult? Function(String error)? error,
   }) {
     return phoneUpdated?.call();
@@ -1297,6 +1543,8 @@ class _$PhoneUpdatedImpl implements _PhoneUpdated {
     TResult Function(UserEntity user)? userLoaded,
     TResult Function(UserEntity user)? profileUpdated,
     TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
     TResult Function(String error)? error,
     required TResult orElse(),
   }) {
@@ -1314,6 +1562,9 @@ class _$PhoneUpdatedImpl implements _PhoneUpdated {
     required TResult Function(_UserLoaded value) userLoaded,
     required TResult Function(_ProfileUpdated value) profileUpdated,
     required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
     required TResult Function(_Error value) error,
   }) {
     return phoneUpdated(this);
@@ -1327,6 +1578,8 @@ class _$PhoneUpdatedImpl implements _PhoneUpdated {
     TResult? Function(_UserLoaded value)? userLoaded,
     TResult? Function(_ProfileUpdated value)? profileUpdated,
     TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult? Function(_Error value)? error,
   }) {
     return phoneUpdated?.call(this);
@@ -1340,6 +1593,8 @@ class _$PhoneUpdatedImpl implements _PhoneUpdated {
     TResult Function(_UserLoaded value)? userLoaded,
     TResult Function(_ProfileUpdated value)? profileUpdated,
     TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -1352,6 +1607,292 @@ class _$PhoneUpdatedImpl implements _PhoneUpdated {
 
 abstract class _PhoneUpdated implements UserState {
   const factory _PhoneUpdated() = _$PhoneUpdatedImpl;
+}
+
+/// @nodoc
+abstract class _$$PasswordUpdatedImplCopyWith<$Res> {
+  factory _$$PasswordUpdatedImplCopyWith(_$PasswordUpdatedImpl value,
+          $Res Function(_$PasswordUpdatedImpl) then) =
+      __$$PasswordUpdatedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$PasswordUpdatedImplCopyWithImpl<$Res>
+    extends _$UserStateCopyWithImpl<$Res, _$PasswordUpdatedImpl>
+    implements _$$PasswordUpdatedImplCopyWith<$Res> {
+  __$$PasswordUpdatedImplCopyWithImpl(
+      _$PasswordUpdatedImpl _value, $Res Function(_$PasswordUpdatedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of UserState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$PasswordUpdatedImpl implements _PasswordUpdated {
+  const _$PasswordUpdatedImpl();
+
+  @override
+  String toString() {
+    return 'UserState.passwordUpdated()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$PasswordUpdatedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(UserEntity user) userLoaded,
+    required TResult Function(UserEntity user) profileUpdated,
+    required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
+    required TResult Function(String error) error,
+  }) {
+    return passwordUpdated();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(UserEntity user)? userLoaded,
+    TResult? Function(UserEntity user)? profileUpdated,
+    TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
+    TResult? Function(String error)? error,
+  }) {
+    return passwordUpdated?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(UserEntity user)? userLoaded,
+    TResult Function(UserEntity user)? profileUpdated,
+    TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
+    TResult Function(String error)? error,
+    required TResult orElse(),
+  }) {
+    if (passwordUpdated != null) {
+      return passwordUpdated();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_UserLoaded value) userLoaded,
+    required TResult Function(_ProfileUpdated value) profileUpdated,
+    required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
+    required TResult Function(_Error value) error,
+  }) {
+    return passwordUpdated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_UserLoaded value)? userLoaded,
+    TResult? Function(_ProfileUpdated value)? profileUpdated,
+    TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
+    TResult? Function(_Error value)? error,
+  }) {
+    return passwordUpdated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_UserLoaded value)? userLoaded,
+    TResult Function(_ProfileUpdated value)? profileUpdated,
+    TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (passwordUpdated != null) {
+      return passwordUpdated(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _PasswordUpdated implements UserState {
+  const factory _PasswordUpdated() = _$PasswordUpdatedImpl;
+}
+
+/// @nodoc
+abstract class _$$EmailUpdatedRequestedImplCopyWith<$Res> {
+  factory _$$EmailUpdatedRequestedImplCopyWith(
+          _$EmailUpdatedRequestedImpl value,
+          $Res Function(_$EmailUpdatedRequestedImpl) then) =
+      __$$EmailUpdatedRequestedImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$EmailUpdatedRequestedImplCopyWithImpl<$Res>
+    extends _$UserStateCopyWithImpl<$Res, _$EmailUpdatedRequestedImpl>
+    implements _$$EmailUpdatedRequestedImplCopyWith<$Res> {
+  __$$EmailUpdatedRequestedImplCopyWithImpl(_$EmailUpdatedRequestedImpl _value,
+      $Res Function(_$EmailUpdatedRequestedImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of UserState
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$EmailUpdatedRequestedImpl implements _EmailUpdatedRequested {
+  const _$EmailUpdatedRequestedImpl();
+
+  @override
+  String toString() {
+    return 'UserState.emailUpdateRequested()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$EmailUpdatedRequestedImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initial,
+    required TResult Function() loading,
+    required TResult Function(UserEntity user) userLoaded,
+    required TResult Function(UserEntity user) profileUpdated,
+    required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
+    required TResult Function(String error) error,
+  }) {
+    return emailUpdateRequested();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initial,
+    TResult? Function()? loading,
+    TResult? Function(UserEntity user)? userLoaded,
+    TResult? Function(UserEntity user)? profileUpdated,
+    TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
+    TResult? Function(String error)? error,
+  }) {
+    return emailUpdateRequested?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initial,
+    TResult Function()? loading,
+    TResult Function(UserEntity user)? userLoaded,
+    TResult Function(UserEntity user)? profileUpdated,
+    TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
+    TResult Function(String error)? error,
+    required TResult orElse(),
+  }) {
+    if (emailUpdateRequested != null) {
+      return emailUpdateRequested();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_Initial value) initial,
+    required TResult Function(_Loading value) loading,
+    required TResult Function(_UserLoaded value) userLoaded,
+    required TResult Function(_ProfileUpdated value) profileUpdated,
+    required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
+    required TResult Function(_Error value) error,
+  }) {
+    return emailUpdateRequested(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_Initial value)? initial,
+    TResult? Function(_Loading value)? loading,
+    TResult? Function(_UserLoaded value)? userLoaded,
+    TResult? Function(_ProfileUpdated value)? profileUpdated,
+    TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
+    TResult? Function(_Error value)? error,
+  }) {
+    return emailUpdateRequested?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_Initial value)? initial,
+    TResult Function(_Loading value)? loading,
+    TResult Function(_UserLoaded value)? userLoaded,
+    TResult Function(_ProfileUpdated value)? profileUpdated,
+    TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
+    TResult Function(_Error value)? error,
+    required TResult orElse(),
+  }) {
+    if (emailUpdateRequested != null) {
+      return emailUpdateRequested(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class _EmailUpdatedRequested implements UserState {
+  const factory _EmailUpdatedRequested() = _$EmailUpdatedRequestedImpl;
 }
 
 /// @nodoc
@@ -1427,6 +1968,8 @@ class _$ErrorImpl implements _Error {
     required TResult Function(UserEntity user) userLoaded,
     required TResult Function(UserEntity user) profileUpdated,
     required TResult Function() phoneUpdated,
+    required TResult Function() passwordUpdated,
+    required TResult Function() emailUpdateRequested,
     required TResult Function(String error) error,
   }) {
     return error(this.error);
@@ -1440,6 +1983,8 @@ class _$ErrorImpl implements _Error {
     TResult? Function(UserEntity user)? userLoaded,
     TResult? Function(UserEntity user)? profileUpdated,
     TResult? Function()? phoneUpdated,
+    TResult? Function()? passwordUpdated,
+    TResult? Function()? emailUpdateRequested,
     TResult? Function(String error)? error,
   }) {
     return error?.call(this.error);
@@ -1453,6 +1998,8 @@ class _$ErrorImpl implements _Error {
     TResult Function(UserEntity user)? userLoaded,
     TResult Function(UserEntity user)? profileUpdated,
     TResult Function()? phoneUpdated,
+    TResult Function()? passwordUpdated,
+    TResult Function()? emailUpdateRequested,
     TResult Function(String error)? error,
     required TResult orElse(),
   }) {
@@ -1470,6 +2017,9 @@ class _$ErrorImpl implements _Error {
     required TResult Function(_UserLoaded value) userLoaded,
     required TResult Function(_ProfileUpdated value) profileUpdated,
     required TResult Function(_PhoneUpdated value) phoneUpdated,
+    required TResult Function(_PasswordUpdated value) passwordUpdated,
+    required TResult Function(_EmailUpdatedRequested value)
+        emailUpdateRequested,
     required TResult Function(_Error value) error,
   }) {
     return error(this);
@@ -1483,6 +2033,8 @@ class _$ErrorImpl implements _Error {
     TResult? Function(_UserLoaded value)? userLoaded,
     TResult? Function(_ProfileUpdated value)? profileUpdated,
     TResult? Function(_PhoneUpdated value)? phoneUpdated,
+    TResult? Function(_PasswordUpdated value)? passwordUpdated,
+    TResult? Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult? Function(_Error value)? error,
   }) {
     return error?.call(this);
@@ -1496,6 +2048,8 @@ class _$ErrorImpl implements _Error {
     TResult Function(_UserLoaded value)? userLoaded,
     TResult Function(_ProfileUpdated value)? profileUpdated,
     TResult Function(_PhoneUpdated value)? phoneUpdated,
+    TResult Function(_PasswordUpdated value)? passwordUpdated,
+    TResult Function(_EmailUpdatedRequested value)? emailUpdateRequested,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {

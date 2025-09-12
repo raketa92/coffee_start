@@ -90,82 +90,106 @@ class _CartItemsListState extends State<CartItemsList> {
   _productInfoBlock({required String imageUrl, required String productName}) {
     return Expanded(
       flex: 6,
-      child: Row(children: [
-        ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(6)),
-          child: CachedNetworkImage(
-            height: 80,
-            width: 100,
-            imageUrl: imageUrl,
-            cacheManager: CustomCacheManager.getInstance(),
-            placeholder: (context, url) => const CircularProgressIndicator(),
-            errorWidget: (context, url, error) => const Icon(Icons.error),
-            fit: BoxFit.cover,
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: const BorderRadius.all(Radius.circular(6)),
+            child: CachedNetworkImage(
+              height: 80,
+              width: 100,
+              imageUrl: imageUrl,
+              cacheManager: CustomCacheManager.getInstance(),
+              placeholder: (context, url) => const CircularProgressIndicator(),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
+              fit: BoxFit.cover,
+            ),
           ),
-        ),
-        const SizedBox(
-          width: 10,
-        ),
-        Expanded(child: Text(productName, maxLines: 3)),
-      ]),
+          const SizedBox(width: 10),
+          // Make the name shrink/ellipsis if needed
+          Expanded(
+            child: Text(
+              productName,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        ],
+      ),
     );
   }
 
-  _actionBlock(
-      {required double price,
-      required CartItemProductEntity cartItemProductEntity,
-      required CartItemEntity cartItem}) {
+  _actionBlock({
+    required double price,
+    required CartItemProductEntity cartItemProductEntity,
+    required CartItemEntity cartItem,
+  }) {
     final totalPriceOfProduct = cartItemProductEntity.quantity * price;
     final cartParams = CartParams(
-        shopGuid: cartItem.shopGuid,
-        product: CartItemProductEntity(product: cartItemProductEntity.product));
+      shopGuid: cartItem.shopGuid,
+      product: CartItemProductEntity(product: cartItemProductEntity.product),
+    );
+
     return BlocBuilder<CartItemsLocalBloc, CartItemsLocalState>(
       builder: (cartItemsLocalcontext, state) {
         return Expanded(
-            flex: 4,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Row(
-                      children: [
-                        IconButton(
-                          icon: const Icon(Icons.delete),
-                          onPressed: () {
-                            cartItemsLocalcontext
-                                .read<CartItemsLocalBloc>()
-                                .add(RemoveFromCart([cartParams]));
-                          },
-                        ),
-                        IconButton(
-                          icon: const Icon(Icons.remove_circle_outline),
-                          onPressed: () {
-                            cartItemsLocalcontext
-                                .read<CartItemsLocalBloc>()
-                                .add(DecreaseQuantity(cartItemProductEntity));
-                          },
-                        ),
-                        Text(cartItemProductEntity.quantity.toString()),
-                        IconButton(
-                          icon: const Icon(Icons.add_circle_outline),
-                          onPressed: () {
-                            cartItemsLocalcontext
-                                .read<CartItemsLocalBloc>()
-                                .add(IncreaseQuantity(cartItemProductEntity));
-                          },
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(left: 50),
-                      child: Text("$totalPriceOfProduct TMT"),
-                    )
-                  ],
-                ),
-              ],
-            ));
+          flex: 4,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.end, // align to the right
+            children: [
+              // Controls row: compact and shrinkable
+              Wrap(
+                // Wrap prevents overflow if it gets too tight
+                spacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints:
+                        const BoxConstraints.tightFor(width: 36, height: 36),
+                    icon: const Icon(Icons.delete),
+                    onPressed: () {
+                      cartItemsLocalcontext
+                          .read<CartItemsLocalBloc>()
+                          .add(RemoveFromCart([cartParams]));
+                    },
+                  ),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints:
+                        const BoxConstraints.tightFor(width: 36, height: 36),
+                    icon: const Icon(Icons.remove_circle_outline),
+                    onPressed: () {
+                      cartItemsLocalcontext
+                          .read<CartItemsLocalBloc>()
+                          .add(DecreaseQuantity(cartItemProductEntity));
+                    },
+                  ),
+                  Text(cartItemProductEntity.quantity.toString()),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints:
+                        const BoxConstraints.tightFor(width: 36, height: 36),
+                    icon: const Icon(Icons.add_circle_outline),
+                    onPressed: () {
+                      cartItemsLocalcontext
+                          .read<CartItemsLocalBloc>()
+                          .add(IncreaseQuantity(cartItemProductEntity));
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 4),
+              // Right align price without fake spacing
+              Align(
+                alignment: Alignment.centerRight,
+                child: Text('$totalPriceOfProduct TMT'),
+              ),
+            ],
+          ),
+        );
       },
     );
   }
@@ -208,19 +232,26 @@ class _CartItemsListState extends State<CartItemsList> {
 
   Widget _shopTotalPriceAndCheckout(double totalPrice, String shopGuid) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text('Total: $totalPrice TMT', style: const TextStyle(fontSize: 16)),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pushNamed(context, checkoutRoute, arguments: shopGuid);
-            },
-            child: const Text('Checkout'),
-          ),
-        ],
-      ),
-    );
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+                child: Text('Total: $totalPrice TMT',
+                    overflow: TextOverflow.ellipsis)),
+            const SizedBox(width: 12),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 110),
+              child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.pushNamed(context, checkoutRoute,
+                            arguments: shopGuid);
+                      },
+                      child: const Text('Checkout'))),
+            ),
+          ],
+        ));
   }
 }

@@ -133,6 +133,36 @@ class ChangePhoneOtpDto {
       ChangePhoneOtpDto.fromMap(json.decode(source) as Map<String, dynamic>);
 }
 
+class ChangeEmailOtpDto {
+  String userGuid;
+  String email;
+  String otp;
+  ChangeEmailOtpDto({
+    required this.userGuid,
+    required this.email,
+    required this.otp,
+  });
+
+  factory ChangeEmailOtpDto.fromMap(Map<String, dynamic> map) {
+    return ChangeEmailOtpDto(
+      userGuid: map['userGuid'] as String,
+      email: map['email'] as String,
+      otp: map['otp'] as String,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'userGuid': userGuid,
+      'email': email,
+      'otp': otp,
+    };
+  }
+
+  factory ChangeEmailOtpDto.fromJson(String source) =>
+      ChangeEmailOtpDto.fromMap(json.decode(source) as Map<String, dynamic>);
+}
+
 class RequestOtpDto {
   String phone;
   RequestOtpDto({
@@ -200,15 +230,15 @@ class TokensDto {
   }
 }
 
-class LogoutResponse {
+class MessageResponse {
   String message;
 
-  LogoutResponse({
+  MessageResponse({
     required this.message,
   });
 
-  factory LogoutResponse.fromJson(Map<String, dynamic> json) {
-    return LogoutResponse(
+  factory MessageResponse.fromJson(Map<String, dynamic> json) {
+    return MessageResponse(
       message: json['message'],
     );
   }

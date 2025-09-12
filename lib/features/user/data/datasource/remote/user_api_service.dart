@@ -31,4 +31,11 @@ abstract class UserApiService {
   })
   Future<HttpResponse<ApiResponse<ResponseMessage>>> updatePassword(
       @Path("userGuid") String userGuid, @Body() UpdatePasswordDto dto);
+
+  @PUT('/user/change-email/{userGuid}')
+  @Headers({
+    'Content-Type': 'application/json',
+  })
+  Future<HttpResponse<ApiResponse<ResponseMessage>>> updateEmail(
+      @Path("userGuid") String userGuid, @Body() UpdateEmailDto dto);
 }

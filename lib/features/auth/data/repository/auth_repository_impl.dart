@@ -126,8 +126,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Failure, AuthResponseDto>> verifyOtp(
-      VerifyOtpDto dto) async {
+  Future<Either<Failure, AuthResponseDto>> verifyOtp(VerifyOtpDto dto) async {
     try {
       final http = await _authApiService.verifyInitialOtp(dto);
       if (http.response.statusCode == HttpStatus.ok) {
@@ -143,7 +142,8 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, AuthResponseDto>> verifyChangePhoneOtp(
       ChangePhoneOtpDto dto) async {
     try {
-      final http = await _authApiService.verifyChangePhoneOtp(dto.userGuid, dto);
+      final http =
+          await _authApiService.verifyChangePhoneOtp(dto.userGuid, dto);
       if (http.response.statusCode == HttpStatus.ok) {
         return Right(http.data.result);
       }
@@ -153,11 +153,12 @@ class AuthRepositoryImpl implements AuthRepository {
     }
   }
 
-   @override
+  @override
   Future<Either<Failure, AuthResponseDto>> verifyChangePasswordOtp(
       ChangePasswordOtpDto dto) async {
     try {
-      final http = await _authApiService.verifyChangePasswordOtp(dto.userGuid, dto);
+      final http =
+          await _authApiService.verifyChangePasswordOtp(dto.userGuid, dto);
       if (http.response.statusCode == HttpStatus.ok) {
         return Right(http.data.result);
       }
@@ -183,6 +184,20 @@ class AuthRepositoryImpl implements AuthRepository {
       }
     } on DioException catch (e) {
       return DataFailed(e);
+    }
+  }
+
+  @override
+  Future<Either<Failure, MessageResponse>> verifyChangeEmail(
+      ChangeEmailOtpDto dto) async {
+    try {
+      final http = await _authApiService.verifyChangeEmail(dto.userGuid, dto);
+      if (http.response.statusCode == HttpStatus.ok) {
+        return Right(http.data.result);
+      }
+      return Left(Failure.server(http.response.statusMessage));
+    } catch (e, st) {
+      return Left(mapUnknown(e, st));
     }
   }
 }

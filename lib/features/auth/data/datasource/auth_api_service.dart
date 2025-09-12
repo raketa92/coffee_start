@@ -34,7 +34,7 @@ abstract class AuthApiService {
   @Headers({
     'Content-Type': 'application/json',
   })
-  Future<HttpResponse<ApiResponse<LogoutResponse>>> logout(
+  Future<HttpResponse<ApiResponse<MessageResponse>>> logout(
       @Header('Authorization') String refreshToken);
 
   @POST('/otp/initial')
@@ -49,16 +49,21 @@ abstract class AuthApiService {
     'Content-Type': 'application/json',
   })
   Future<HttpResponse<ApiResponse<AuthResponseDto>>> verifyChangePhoneOtp(
-      @Path("userGuid") String userGuid,
-      @Body() ChangePhoneOtpDto dto);
+      @Path("userGuid") String userGuid, @Body() ChangePhoneOtpDto dto);
 
   @POST('/otp/change-password/{userGuid}')
   @Headers({
     'Content-Type': 'application/json',
   })
   Future<HttpResponse<ApiResponse<AuthResponseDto>>> verifyChangePasswordOtp(
-      @Path("userGuid") String userGuid,
-      @Body() ChangePasswordOtpDto dto);
+      @Path("userGuid") String userGuid, @Body() ChangePasswordOtpDto dto);
+
+  @POST('/email/verify/{userGuid}')
+  @Headers({
+    'Content-Type': 'application/json',
+  })
+  Future<HttpResponse<ApiResponse<MessageResponse>>> verifyChangeEmail(
+      @Path("userGuid") String userGuid, @Body() ChangeEmailOtpDto dto);
 
   @POST('/otp/request')
   @Headers({

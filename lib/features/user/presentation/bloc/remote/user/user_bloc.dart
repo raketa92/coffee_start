@@ -7,6 +7,7 @@ import 'package:coffee_start/core/resources/api_error_mapper.dart';
 import 'package:coffee_start/core/resources/data_state.dart';
 import 'package:coffee_start/features/user/data/datasource/dto/user.dart';
 import 'package:coffee_start/features/user/domain/entities/user.dart';
+import 'package:coffee_start/features/user/domain/usecases/update_email.dart';
 import 'package:coffee_start/features/user/domain/usecases/update_password.dart';
 import 'package:coffee_start/features/user/domain/usecases/update_phone.dart';
 import 'package:coffee_start/features/user/domain/usecases/update_profile.dart';
@@ -21,34 +22,50 @@ class UserBloc extends Bloc<UserEvent, UserState> with HydratedMixin {
   final UpdateProfileUseCase _updateProfileUseCase;
   final UpdatePhoneUseCase _updatePhoneUseCase;
   final UpdatePasswordUseCase _updatePasswordUseCase;
-  UserBloc(this._updateProfileUseCase, this._updatePhoneUseCase, this._updatePasswordUseCase) : super(_Initial()) {
+  final UpdateEmailUseCase _updateEmailUseCase;
+  UserBloc(this._updateProfileUseCase, this._updatePhoneUseCase,
+      this._updatePasswordUseCase, this._updateEmailUseCase)
+      : super(_Initial()) {
     on<_UpdateProfile>(onUpdateProfile);
     on<_UpdatePhone>(onUpdatePhone);
     on<_UpdatePassword>(onUpdatePassword);
+    on<_UpdateEmail>(onUpdateEmail);
   }
 
   FutureOr<void> onUpdatePhone(
       _UpdatePhone event, Emitter<UserState> emit) async {
-      emit(const UserState.loading());
-      final result = await _updatePhoneUseCase(params: event.dto);
-      result.fold((f) {
-        emit(UserState.error(failureMessage(f)));
-      }, (data) {
-        print('Phone Updated: ${data.message}');
-        emit(const UserState.phoneUpdated());
-      });
+    emit(const UserState.loading());
+    final result = await _updatePhoneUseCase(params: event.dto);
+    result.fold((f) {
+      emit(UserState.error(failureMessage(f)));
+    }, (data) {
+      print('Phone Updated: ${data.message}');
+      emit(const UserState.phoneUpdated());
+    });
   }
 
   FutureOr<void> onUpdatePassword(
       _UpdatePassword event, Emitter<UserState> emit) async {
-      emit(const UserState.loading());
-      final result = await _updatePasswordUseCase(params: event.dto);
-      result.fold((f) {
-        emit(UserState.error(failureMessage(f)));
-      }, (data) {
-        print('Phone Updated: ${data.message}');
-        emit(const UserState.phoneUpdated());
-      });
+    emit(const UserState.loading());
+    final result = await _updatePasswordUseCase(params: event.dto);
+    result.fold((f) {
+      emit(UserState.error(failureMessage(f)));
+    }, (data) {
+      print('Phone Updated: ${data.message}');
+      emit(const UserState.passwordUpdated());
+    });
+  }
+
+  FutureOr<void> onUpdateEmail(
+      _UpdateEmail event, Emitter<UserState> emit) async {
+    emit(const UserState.loading());
+    final result = await _updateEmailUseCase(params: event.dto);
+    result.fold((f) {
+      emit(UserState.error(failureMessage(f)));
+    }, (data) {
+      print('Email Update: ${data.message}');
+      emit(const UserState.emailUpdateRequested());
+    });
   }
 
   FutureOr<void> onUpdateProfile(

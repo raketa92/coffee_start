@@ -19,8 +19,8 @@ class UserRepositoryImpl implements UserRepository {
   Future<DataState<UserEntity>> updateProfile(
       UpdateProfileDto updateProfileDto) async {
     try {
-      final httpResponse =
-          await _userApiService.updateProfile(updateProfileDto.userGuid, updateProfileDto);
+      final httpResponse = await _userApiService.updateProfile(
+          updateProfileDto.userGuid, updateProfileDto);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         final user = httpResponse.data.result;
         final UserEntity userEntity = UserModel.toEntity(user);
@@ -38,7 +38,8 @@ class UserRepositoryImpl implements UserRepository {
   }
 
   @override
-  Future<Either<Failure, ResponseMessage>> updatePhone(UpdatePhoneDto dto) async {
+  Future<Either<Failure, ResponseMessage>> updatePhone(
+      UpdatePhoneDto dto) async {
     try {
       final httpResponse = await _userApiService.updatePhone(dto.userGuid, dto);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
@@ -46,7 +47,7 @@ class UserRepositoryImpl implements UserRepository {
         return Right(message);
       } else {
         final message = httpResponse.response.data['message'] ??
-            'Unknown server error during profile update.';
+            'Unknown server error during phone update.';
         return Left(Failure.server(message));
       }
     } catch (e, st) {
@@ -55,15 +56,35 @@ class UserRepositoryImpl implements UserRepository {
   }
 
   @override
-  Future<Either<Failure, ResponseMessage>> updatePassword(UpdatePasswordDto dto) async {
+  Future<Either<Failure, ResponseMessage>> updatePassword(
+      UpdatePasswordDto dto) async {
     try {
-      final httpResponse = await _userApiService.updatePassword(dto.userGuid, dto);
+      final httpResponse =
+          await _userApiService.updatePassword(dto.userGuid, dto);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         final message = httpResponse.data.result;
         return Right(message);
       } else {
         final message = httpResponse.response.data['message'] ??
-            'Unknown server error during profile update.';
+            'Unknown server error during password update.';
+        return Left(Failure.server(message));
+      }
+    } catch (e, st) {
+      return Future.value(Left(mapUnknown(e, st)));
+    }
+  }
+
+  @override
+  Future<Either<Failure, ResponseMessage>> updateEmail(
+      UpdateEmailDto dto) async {
+    try {
+      final httpResponse = await _userApiService.updateEmail(dto.userGuid, dto);
+      if (httpResponse.response.statusCode == HttpStatus.ok) {
+        final message = httpResponse.data.result;
+        return Right(message);
+      } else {
+        final message = httpResponse.response.data['message'] ??
+            'Unknown server error during email update.';
         return Left(Failure.server(message));
       }
     } catch (e, st) {

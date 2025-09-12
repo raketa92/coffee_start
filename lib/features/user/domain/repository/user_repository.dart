@@ -8,5 +8,7 @@ abstract class UserRepository {
   Future<DataState<UserEntity>> updateProfile(
       UpdateProfileDto updateProfileDto);
   Future<Either<Failure, ResponseMessage>> updatePhone(UpdatePhoneDto dto);
-  Future<Either<Failure, ResponseMessage>> updatePassword(UpdatePasswordDto dto);
+  Future<Either<Failure, ResponseMessage>> updatePassword(
+      UpdatePasswordDto dto);
+  Future<Either<Failure, ResponseMessage>> updateEmail(UpdateEmailDto dto);
 }

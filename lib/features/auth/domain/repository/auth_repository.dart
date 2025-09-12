@@ -7,8 +7,12 @@ abstract class AuthRepository {
   Future<DataState<UserSignUpResponseDto>> signUp(SignUpDto signUpDto);
   Future<DataState<AuthResponseDto>> signIn(SignInDto signInDto);
   Future<Either<Failure, AuthResponseDto>> verifyOtp(VerifyOtpDto dto);
-  Future<Either<Failure, AuthResponseDto>> verifyChangePhoneOtp(ChangePhoneOtpDto dto);
-  Future<Either<Failure, AuthResponseDto>> verifyChangePasswordOtp(ChangePasswordOtpDto dto);
+  Future<Either<Failure, AuthResponseDto>> verifyChangePhoneOtp(
+      ChangePhoneOtpDto dto);
+  Future<Either<Failure, AuthResponseDto>> verifyChangePasswordOtp(
+      ChangePasswordOtpDto dto);
+  Future<Either<Failure, MessageResponse>> verifyChangeEmail(
+      ChangeEmailOtpDto dto);
   Future<DataState<AuthResponseDto>> requestOtp(RequestOtpDto requestOtpDto);
   Future<DataState<AuthResponseDto>> refreshToken(String refreshToken);
   Future<DataState<void>> logout();

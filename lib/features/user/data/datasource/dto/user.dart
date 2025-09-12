@@ -61,6 +61,22 @@ class UpdatePasswordDto {
   }
 }
 
+class UpdateEmailDto {
+  String userGuid;
+  String email;
+
+  UpdateEmailDto({
+    required this.userGuid,
+    required this.email,
+  });
+
+  Map<String, dynamic> toJson() {
+    return {
+      'userGuid': userGuid,
+      'email': email,
+    };
+  }
+}
 
 class ResponseMessage {
   String message;
