@@ -10,6 +10,7 @@ import 'package:coffee_start/features/orders/domain/entities/order.dart';
 import 'package:coffee_start/features/orders/presentation/pages/checkout/checkout_stepper_state.dart';
 import 'package:coffee_start/features/orders/presentation/pages/order_details.dart';
 import 'package:coffee_start/features/orders/presentation/pages/orders_list.dart';
+import 'package:coffee_start/features/orders/presentation/pages/websocket_page.dart';
 import 'package:coffee_start/features/products/presentation/pages/product_details.dart';
 import 'package:coffee_start/features/products/presentation/pages/products_by_category.dart';
 import 'package:coffee_start/features/products/presentation/pages/products_liked.dart';
@@ -92,6 +93,9 @@ class AppRoutes {
       case otpRoute:
         final String userPhone = settings.arguments as String;
         return _materialRoute(OtpPage(userPhone: userPhone));
+
+      case wsRoute:
+        return _materialRoute(const WsPage());
 
       default:
         return _materialRoute(const MainLayout());

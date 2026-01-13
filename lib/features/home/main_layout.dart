@@ -106,7 +106,19 @@ class _MainLayoutState extends State<MainLayout> {
           const ListTile(
             leading: Icon(Icons.location_on_outlined),
             title: Text("Addresses"),
-          )
+          ),
+          GestureDetector(
+            onTap: () {
+              Navigator.pushNamed(
+                context,
+                wsRoute,
+              );
+            },
+            child: const ListTile(
+              leading: Icon(Icons.online_prediction_sharp),
+              title: Text("WS"),
+            ),
+          ),
         ],
       ),
     );
