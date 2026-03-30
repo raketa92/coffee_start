@@ -37,12 +37,16 @@ import 'package:coffee_start/features/categories/domain/repository/category_repo
 import 'package:coffee_start/features/categories/domain/usecases/get_categories.dart';
 import 'package:coffee_start/features/categories/presentation/remote/bloc/remote_category_bloc.dart';
 import 'package:coffee_start/features/orders/data/datasource/orders_api_service.dart';
+import 'package:coffee_start/features/orders/data/datasource/order_status_socket_client.dart';
 import 'package:coffee_start/features/orders/data/repository/orders_repository_impl.dart';
+import 'package:coffee_start/features/orders/data/repository/order_status_live_repository_impl.dart';
 import 'package:coffee_start/features/orders/domain/repository/order_repository.dart';
+import 'package:coffee_start/features/orders/domain/repository/order_status_live_repository.dart';
 import 'package:coffee_start/features/orders/domain/usecases/check_order_status.dart';
 import 'package:coffee_start/features/orders/domain/usecases/create_order.dart';
 import 'package:coffee_start/features/orders/domain/usecases/get_order.dart';
 import 'package:coffee_start/features/orders/domain/usecases/get_orders.dart';
+import 'package:coffee_start/features/orders/presentation/bloc/live_order_status/order_status_live_bloc.dart';
 import 'package:coffee_start/features/orders/presentation/bloc/local/checkout/local_checkout_bloc.dart';
 import 'package:coffee_start/features/orders/presentation/bloc/remote/orders/remote_orders_bloc.dart';
 import 'package:coffee_start/features/products/data/datasource/remote/products_api_service.dart';
@@ -87,6 +91,7 @@ import 'package:coffee_start/features/user/domain/usecases/update_password.dart'
 import 'package:coffee_start/features/user/domain/usecases/update_phone.dart';
 import 'package:coffee_start/features/user/domain/usecases/update_profile.dart';
 import 'package:coffee_start/features/user/presentation/bloc/remote/user/user_bloc.dart';
+import 'package:coffee_start/core/constants/constants.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
@@ -121,6 +126,12 @@ Future<void> initializeDependencies() async {
       CardRepositoryLocalImpl(storage: storage));
   sl.registerSingleton<OrderRepository>(OrderRepositoryImpl());
   sl.registerSingleton<AuthRepository>(AuthRepositoryImpl());
+  sl.registerSingleton<OrderStatusSocketClient>(
+    OrderStatusSocketClient(authRepository: sl<AuthRepository>(), baseUrl: apiBaseUrl),
+  );
+  sl.registerSingleton<OrderStatusLiveRepository>(
+    OrderStatusLiveRepositoryImpl(sl<OrderStatusSocketClient>()),
+  );
   sl.registerSingleton<BannerRepository>(BannerRepositoryImpl());
   sl.registerSingleton<UserRepository>(UserRepositoryImpl());
   sl.registerSingleton<SearchRepository>(SearchRepositoryImpl());
@@ -146,6 +157,7 @@ Future<void> initializeDependencies() async {
       () => CardLocalBloc(sl(), sl(), sl(), sl()));
   sl.registerFactory<RemoteOrdersBloc>(
       () => RemoteOrdersBloc(storage, sl(), sl(), sl(), sl()));
+  sl.registerFactory<OrderStatusLiveBloc>(() => OrderStatusLiveBloc(sl()));
   sl.registerFactory<LocalCheckoutBloc>(() => LocalCheckoutBloc(storage));
   sl.registerFactory<AuthBloc>(() => AuthBloc(
         sl(),

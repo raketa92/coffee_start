@@ -28,3 +28,5 @@ const List<String> deliveryTimeOptions = [
   '14:00-16:00',
   '16:00-20:00',
 ];
+
+enum OrdersFilterTab { inProgress, completed, cancelled }

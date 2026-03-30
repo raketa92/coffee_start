@@ -1,0 +1,291 @@
+import 'dart:async';
+
+import 'package:coffee_start/core/constants/constants.dart';
+import 'package:coffee_start/core/utils/formatters.dart';
+import 'package:coffee_start/features/auth/domain/repository/auth_repository.dart';
+import 'package:coffee_start/features/orders/domain/entities/order_status_live_update.dart';
+import 'package:coffee_start/features/orders/domain/repository/order_status_live_repository.dart';
+import 'package:flutter/foundation.dart';
+import 'package:socket_io_client/socket_io_client.dart' as IO;
+
+class OrderStatusSocketClient {
+  OrderStatusSocketClient({
+    required AuthRepository authRepository,
+    required String baseUrl,
+  })  : _authRepository = authRepository,
+        _baseUrl = _normalizeBaseUrl(baseUrl);
+
+  final AuthRepository _authRepository;
+  final String _baseUrl;
+  IO.Socket? _socket;
+
+  final _updatesController =
+      StreamController<OrderStatusLiveUpdate>.broadcast();
+  final _errorsController = StreamController<String>.broadcast();
+  final _connectionController =
+      StreamController<SocketConnectionStatus>.broadcast();
+  final Set<String> _activeSubscriptions = {};
+
+  bool _isConnecting = false;
+
+  Stream<OrderStatusLiveUpdate> get updates => _updatesController.stream;
+  Stream<SocketConnectionStatus> get connectionStatus =>
+      _connectionController.stream;
+  Stream<String> get errors => _errorsController.stream;
+
+  Future<void> connect() async {
+    if (_isConnecting) return;
+    _isConnecting = true;
+    _connectionController.add(SocketConnectionStatus.connecting);
+
+    if (_baseUrl.trim().isEmpty) {
+      _errorsController.add("base_url_missing");
+      _connectionController.add(SocketConnectionStatus.error);
+      _isConnecting = false;
+      return;
+    }
+
+    final token = await _authRepository.getAccessToken();
+    if (token == null || token.trim().isEmpty) {
+      _connectionController.add(SocketConnectionStatus.unauthorized);
+      _isConnecting = false;
+      return;
+    }
+
+    _socket?.disconnect();
+    _socket?.dispose();
+    _socket = IO.io(
+      "$_baseUrl/orders",
+      <String, dynamic>{
+        'transports': ['websocket'],
+        'autoConnect': true,
+        'reconnection': false,
+        'auth': {'token': token},
+        'extraHeaders': {'Authorization': 'Bearer $token'},
+        'query': {'token': token},
+      },
+    );
+
+    _wireSocket();
+  }
+
+  Future<void> reconnect() async {
+    await disconnect(emitStatus: false);
+    await Future.delayed(const Duration(milliseconds: 300));
+    await connect();
+  }
+
+  Future<void> disconnect({bool emitStatus = true}) async {
+    _socket?.disconnect();
+    _socket?.dispose();
+    _socket = null;
+    _isConnecting = false;
+    if (emitStatus) {
+      _connectionController.add(SocketConnectionStatus.disconnected);
+    }
+  }
+
+  Future<void> subscribe(String orderGuid) async {
+    final trimmed = orderGuid.trim();
+    if (trimmed.isEmpty) return;
+
+    final added = _activeSubscriptions.add(trimmed);
+    final socket = _socket;
+    if (socket == null || socket.disconnected) {
+      return;
+    }
+    if (added) {
+      socket.emit('order_status_live_subscribe', {'orderGuid': orderGuid});
+    }
+  }
+
+  Future<bool> refreshToken() async {
+    final refreshToken = await _authRepository.getRefreshToken();
+
+    if (refreshToken == null || refreshToken.trim().isEmpty) {
+      _errorsController.add("refreshToken missing");
+      _connectionController.add(SocketConnectionStatus.error);
+      return false;
+    }
+
+    try {
+      await _authRepository.refreshToken(refreshToken);
+      return true;
+    } catch (e) {
+      _errorsController.add("refreshToken failed: $e");
+      _connectionController.add(SocketConnectionStatus.error);
+      return false;
+    }
+  }
+
+  Future<void> unsubscribe(String orderGuid) async {
+    _activeSubscriptions.remove(orderGuid);
+    final socket = _socket;
+    if (socket == null || socket.disconnected) return;
+
+    socket.emit('order_status_live_unsubscribe', {'orderGuid': orderGuid});
+  }
+
+  Future<void> dispose() async {
+    await disconnect();
+    await _updatesController.close();
+    await _errorsController.close();
+    await _connectionController.close();
+  }
+
+  void _wireSocket() {
+    final socket = _socket;
+    if (socket == null) return;
+
+    socket.onConnect((_) {
+      _isConnecting = false;
+      _connectionController.add(SocketConnectionStatus.connected);
+      debugPrint(
+          'Socket connected, replaying ${_activeSubscriptions.length} subscriptions');
+      _flushSubscriptions();
+    });
+
+    socket.onDisconnect((_) {
+      _isConnecting = false;
+      _connectionController.add(SocketConnectionStatus.disconnected);
+    });
+
+    socket.onConnectError((err) {
+      _isConnecting = false;
+      _emitErrorWithUnauthorizedCheck("connect_error", err);
+    });
+    socket.on('connect_error', (err) {
+      _isConnecting = false;
+      _emitErrorWithUnauthorizedCheck("connect_error", err);
+    });
+    socket.onError((err) {
+      _isConnecting = false;
+      _emitErrorWithUnauthorizedCheck("error", err);
+    });
+    socket.on('error', (err) {
+      _isConnecting = false;
+      _emitErrorWithUnauthorizedCheck("error", err);
+    });
+    socket.on('exception', (err) {
+      _isConnecting = false;
+      _emitErrorWithUnauthorizedCheck("exception", err);
+    });
+
+    socket.on('order_status_live_error', (data) {
+      _isConnecting = false;
+      _emitErrorWithUnauthorizedCheck("order_status_live_error", data);
+    });
+    socket.on('order_status_initial', (data) {
+      _handleUpdate(data, isInitial: true);
+    });
+    socket.on('order_status_changed', (data) {
+      _handleUpdate(data, isInitial: false);
+    });
+  }
+
+  void _flushSubscriptions() {
+    if (_activeSubscriptions.isEmpty) return;
+    final socket = _socket;
+    if (socket == null || socket.disconnected) return;
+    for (final orderGuid in _activeSubscriptions) {
+      socket.emit('order_status_live_subscribe', {'orderGuid': orderGuid});
+    }
+  }
+
+  void _handleUpdate(dynamic data, {required bool isInitial}) {
+    if (kDebugMode) {
+      debugPrint("socket payload (${isInitial ? 'initial' : 'changed'}): "
+          "${_stringify(data)}");
+    }
+    final payload = _mapPayload(data);
+    if (payload == null) {
+      _errorsController.add("invalid_payload: ${_stringify(data)}");
+      return;
+    }
+
+    _updatesController.add(OrderStatusLiveUpdate(
+      orderGuid: payload.orderGuid,
+      status: payload.status,
+      isInitial: isInitial,
+      receivedAt: DateTime.now(),
+    ));
+  }
+
+  void _emitErrorWithUnauthorizedCheck(String prefix, dynamic err) {
+    final message = "$prefix: ${_stringify(err)}";
+    _errorsController.add(message);
+
+    final lower = message.toLowerCase();
+    if (lower.contains('unauthorized') ||
+        lower.contains('jwt') ||
+        lower.contains('401') ||
+        lower.contains('token expired')) {
+      _connectionController.add(SocketConnectionStatus.unauthorized);
+    } else {
+      _connectionController.add(SocketConnectionStatus.error);
+    }
+  }
+
+  _Payload? _mapPayload(dynamic data) {
+    if (data is! Map) return null;
+    final map = Map<String, dynamic>.from(data);
+    final orderGuid = _extractOrderGuid(map['orderGuid']);
+    final statusRaw = map['status']?.toString().trim();
+
+    if (orderGuid == null ||
+        orderGuid.isEmpty ||
+        statusRaw == null ||
+        statusRaw.isEmpty) {
+      return null;
+    }
+
+    return _Payload(
+      orderGuid: orderGuid,
+      status: stringToOrderStatus(statusRaw),
+    );
+  }
+
+  String? _extractOrderGuid(dynamic value) {
+    if (value == null) return null;
+    if (value is String) {
+      final trimmed = value.trim();
+      return trimmed.isEmpty ? null : trimmed;
+    }
+    if (value is Map) {
+      final map = Map<String, dynamic>.from(value);
+      final candidate = map['value'] ?? map['id'] ?? map['guid'];
+      if (candidate is String) {
+        final trimmed = candidate.trim();
+        return trimmed.isEmpty ? null : trimmed;
+      }
+      if (candidate != null) {
+        final text = candidate.toString().trim();
+        return text.isEmpty ? null : text;
+      }
+    }
+    final fallback = value.toString().trim();
+    return fallback.isEmpty ? null : fallback;
+  }
+
+  static String _normalizeBaseUrl(String baseUrl) {
+    if (baseUrl.endsWith('/')) {
+      return baseUrl.substring(0, baseUrl.length - 1);
+    }
+    return baseUrl;
+  }
+
+  String _stringify(dynamic data) {
+    if (data == null) return "null";
+    return data.toString();
+  }
+}
+
+class _Payload {
+  final String orderGuid;
+  final OrderStatuses status;
+
+  const _Payload({
+    required this.orderGuid,
+    required this.status,
+  });
+}

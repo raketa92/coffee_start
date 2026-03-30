@@ -1,13 +1,13 @@
 import 'package:coffee_start/core/constants/constants.dart';
-import 'package:coffee_start/core/utils/formatters.dart';
 import 'package:coffee_start/features/orders/domain/entities/order.dart';
+import 'package:coffee_start/features/orders/presentation/bloc/live_order_status/order_status_live_bloc.dart';
 import 'package:coffee_start/features/orders/presentation/bloc/remote/orders/remote_orders_bloc.dart';
+import 'package:coffee_start/features/orders/presentation/pages/order_card.dart';
 import 'package:coffee_start/features/orders/presentation/pages/order_details.dart';
 import 'package:coffee_start/injection_container.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
 
 class OrdersList extends StatefulWidget {
   const OrdersList({super.key});
@@ -17,6 +17,61 @@ class OrdersList extends StatefulWidget {
 }
 
 class _OrdersListState extends State<OrdersList> {
+  final Set<String> _subscribedOrderGuids = {};
+  OrderStatusLiveBloc? _liveBloc;
+
+  OrdersFilterTab _tab = OrdersFilterTab.inProgress;
+
+  bool _isTerminal(OrderStatuses s) =>
+      s == OrderStatuses.completed ||
+      s == OrderStatuses.canceled ||
+      s == OrderStatuses.rejected;
+
+  bool _isCancelledOrRejected(OrderStatuses s) =>
+      s == OrderStatuses.canceled || s == OrderStatuses.rejected;
+
+  bool _isCompleted(OrderStatuses s) => s == OrderStatuses.completed;
+
+  bool _isInProgress(OrderStatuses s) => !_isTerminal(s);
+
+  List<OrderEntity> _applyFilter(
+      List<OrderEntity> orders, OrderStatusLiveState liveState) {
+    // IMPORTANT: use effective status (live overrides server)
+    bool matches(OrderEntity o) {
+      final s = _effectiveStatus(o, liveState);
+      switch (_tab) {
+        case OrdersFilterTab.inProgress:
+          return _isInProgress(s);
+        case OrdersFilterTab.completed:
+          return _isCompleted(s);
+        case OrdersFilterTab.cancelled:
+          return _isCancelledOrRejected(s);
+      }
+    }
+
+    final filtered = orders.where(matches).toList();
+
+    filtered.sort((a, b) => b.date.compareTo(a.date));
+
+    return filtered;
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _liveBloc ??= context.read<OrderStatusLiveBloc>();
+  }
+
+  @override
+  void dispose() {
+    for (final orderGuid in _subscribedOrderGuids) {
+      _liveBloc?.add(OrderStatusLiveUnsubscribe(orderGuid));
+    }
+    _subscribedOrderGuids.clear();
+    _liveBloc?.add(const OrderStatusLiveDisconnect());
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -39,7 +94,21 @@ class _OrdersListState extends State<OrdersList> {
               if (orders.isEmpty) {
                 return _emptyOrdersView();
               }
-              return ordersListView(orders);
+              _syncSubscriptions(context, orders);
+              return BlocBuilder<OrderStatusLiveBloc, OrderStatusLiveState>(
+                builder: (context, liveState) {
+                  final filtered = _applyFilter(orders, liveState);
+                  return Column(
+                    children: [
+                      Expanded(
+                        child: filtered.isEmpty
+                            ? _emptyFilteredView()
+                            : ordersListView(filtered, liveState),
+                      ),
+                    ],
+                  );
+                },
+              );
             }
             return const Center(child: Text('Something went wrong.'));
           },
@@ -48,26 +117,59 @@ class _OrdersListState extends State<OrdersList> {
     );
   }
 
-  Widget ordersListView(List<OrderEntity> orders) {
+  Widget _emptyFilteredView() {
+    String msg;
+    switch (_tab) {
+      case OrdersFilterTab.inProgress:
+        msg = 'No active orders.';
+        break;
+      case OrdersFilterTab.completed:
+        msg = 'No completed orders yet.';
+        break;
+      case OrdersFilterTab.cancelled:
+        msg = 'No cancelled/rejected orders.';
+        break;
+    }
+    return Center(
+      child: Text(msg,
+          style: const TextStyle(fontSize: 16, color: Colors.black54)),
+    );
+  }
+
+  Widget ordersListView(
+    List<OrderEntity> orders,
+    OrderStatusLiveState liveState,
+  ) {
     return Padding(
-        padding: const EdgeInsets.only(left: 10, right: 10),
-        child: ListView.separated(
-            itemBuilder: (context, index) {
-              final order = orders[index];
-              return OrderListItem(order: order);
-            },
-            separatorBuilder: (BuildContext context, int index) =>
-                const Divider(
-                  thickness: 2,
-                ),
-            itemCount: orders.length));
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: ListView.separated(
+        itemCount: orders.length,
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final order = orders[index];
+          final status = _effectiveStatus(order, liveState);
+          return GrabStyleOrderCard(
+            order: order,
+            status: status,
+            onTap: () => _navigateToOrderDetails(context, order),
+          );
+        },
+      ),
+    );
   }
 
   _appBar() {
     return AppBar(
-      title: const Text(
-        'Orders',
-        style: TextStyle(fontSize: 18),
+      title: const Text('Orders', style: TextStyle(fontSize: 18)),
+      bottom: PreferredSize(
+        preferredSize: const Size.fromHeight(56),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+          child: _OrdersFilterBar(
+            value: _tab,
+            onChanged: (v) => setState(() => _tab = v),
+          ),
+        ),
       ),
     );
   }
@@ -94,7 +196,6 @@ class _OrdersListState extends State<OrdersList> {
           ),
           TextButton(
             onPressed: () {
-              // Trigger reload
               context.read<RemoteOrdersBloc>().add(const GetOrders());
             },
             child: const Text(
@@ -106,63 +207,111 @@ class _OrdersListState extends State<OrdersList> {
       ),
     );
   }
+
+  void _syncSubscriptions(BuildContext context, List<OrderEntity> orders) {
+    final liveBloc = _liveBloc;
+    if (liveBloc == null) return;
+    final next = orders.map((order) => order.guid).toSet();
+
+    for (final orderGuid in next.difference(_subscribedOrderGuids)) {
+      liveBloc.add(OrderStatusLiveSubscribe(orderGuid));
+    }
+    for (final orderGuid in _subscribedOrderGuids.difference(next)) {
+      liveBloc.add(OrderStatusLiveUnsubscribe(orderGuid));
+    }
+
+    _subscribedOrderGuids
+      ..clear()
+      ..addAll(next);
+  }
+
+  OrderStatuses _effectiveStatus(
+    OrderEntity order,
+    OrderStatusLiveState liveState,
+  ) {
+    return liveState.statuses[order.guid] ?? order.status;
+  }
 }
 
-class OrderListItem extends StatelessWidget {
-  final OrderEntity order;
-  const OrderListItem({super.key, required this.order});
+Future<void> _navigateToOrderDetails(
+    BuildContext context, OrderEntity order) async {
+  final isUpdated = await Navigator.push(
+    context,
+    MaterialPageRoute(builder: (context) => OrderDetails(order: order)),
+  );
+
+  if (!context.mounted) return;
+  if (isUpdated == true) {
+    context.read<RemoteOrdersBloc>().add(const GetOrders());
+  }
+}
+
+class _OrdersFilterBar extends StatelessWidget {
+  final OrdersFilterTab value;
+  final ValueChanged<OrdersFilterTab> onChanged;
+
+  const _OrdersFilterBar({
+    required this.value,
+    required this.onChanged,
+  });
 
   @override
   Widget build(BuildContext context) {
-    DateTime parsedDate = DateTime.parse(order.date.toString()).toLocal();
-    String formattedDate = DateFormat('dd.MM.yyyy – kk:mm').format(parsedDate);
-    return ListTile(
-      leading: Icon(Icons.shopping_bag, color: Colors.blue[700], size: 30),
-      title: Text(
-        'Order № ${order.orderNumber}',
-        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.05),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.black12),
       ),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Text(
-            'Total: ${order.totalPrice.toStringAsFixed(2)} TMT (${getOrderStatus(order.status)})',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-              color: order.status == OrderStatuses.completed
-                  ? Colors.green
-                  : Colors.black54,
-            ),
-          ),
-          const SizedBox(height: 4), // Add some space
-          Text(
-            'Date: $formattedDate',
-            style: const TextStyle(
-                color: Colors.black54,
-                fontWeight: FontWeight.bold,
-                fontSize: 15),
-          ),
+          Expanded(
+              child: _segButton(
+                  context, OrdersFilterTab.inProgress, 'In progress')),
+          const SizedBox(width: 6),
+          Expanded(
+              child:
+                  _segButton(context, OrdersFilterTab.completed, 'Completed')),
+          const SizedBox(width: 6),
+          Expanded(
+              child:
+                  _segButton(context, OrdersFilterTab.cancelled, 'Cancelled')),
         ],
       ),
-      onTap: () {
-        _navigateToOrderDetails(context);
-      },
     );
   }
 
-  Future<void> _navigateToOrderDetails(BuildContext context) async {
-    final isUpdated = await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => OrderDetails(order: order),
+  Widget _segButton(BuildContext context, OrdersFilterTab tab, String text) {
+    final selected = value == tab;
+    return GestureDetector(
+      onTap: () => onChanged(tab),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(
+          color: selected ? Colors.white : Colors.transparent,
+          borderRadius: BorderRadius.circular(10),
+          boxShadow: selected
+              ? const [
+                  BoxShadow(
+                      color: Color(0x14000000),
+                      blurRadius: 8,
+                      offset: Offset(0, 3))
+                ]
+              : null,
+        ),
+        child: Center(
+          child: Text(
+            text,
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 13,
+              color: selected ? Colors.black : Colors.black54,
+            ),
+          ),
+        ),
       ),
     );
-
-    if (!context.mounted) return;
-
-    if (isUpdated == true) {
-      context.read<RemoteOrdersBloc>().add(const GetOrders());
-    }
   }
 }
