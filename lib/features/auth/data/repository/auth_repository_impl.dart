@@ -40,9 +40,12 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<DataState<AuthResponseDto>> refreshToken(String refreshToken) async {
+  Future<DataState<TokensDto>> refreshToken(String refreshToken) async {
     try {
-      final httpResponse = await _authApiService.refreshToken(refreshToken);
+      final authorization = refreshToken.startsWith('Bearer ')
+          ? refreshToken
+          : 'Bearer $refreshToken';
+      final httpResponse = await _authApiService.refreshToken(authorization);
       if (httpResponse.response.statusCode == HttpStatus.ok) {
         final tokens = httpResponse.data.result;
         final newTokens = TokensDto(
@@ -57,6 +60,7 @@ class AuthRepositoryImpl implements AuthRepository {
             requestOptions: httpResponse.response.requestOptions));
       }
     } on DioException catch (e) {
+      await clearTokens();
       return DataFailed(e);
     }
   }

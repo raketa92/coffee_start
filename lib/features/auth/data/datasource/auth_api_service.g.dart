@@ -107,7 +107,7 @@ class _AuthApiService implements AuthApiService {
   }
 
   @override
-  Future<HttpResponse<ApiResponse<AuthResponseDto>>> refreshToken(
+  Future<HttpResponse<ApiResponse<TokensDto>>> refreshToken(
       String refreshToken) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
@@ -118,7 +118,7 @@ class _AuthApiService implements AuthApiService {
     _headers.removeWhere((k, v) => v == null);
     const Map<String, dynamic>? _data = null;
     final _options =
-        _setStreamType<HttpResponse<ApiResponse<AuthResponseDto>>>(Options(
+        _setStreamType<HttpResponse<ApiResponse<TokensDto>>>(Options(
       method: 'POST',
       headers: _headers,
       extra: _extra,
@@ -136,11 +136,11 @@ class _AuthApiService implements AuthApiService {
               baseUrl,
             )));
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late ApiResponse<AuthResponseDto> _value;
+    late ApiResponse<TokensDto> _value;
     try {
-      _value = ApiResponse<AuthResponseDto>.fromJson(
+      _value = ApiResponse<TokensDto>.fromJson(
         _result.data!,
-        (json) => AuthResponseDto.fromJson(json as Map<String, dynamic>),
+        (json) => TokensDto.fromJson(json as Map<String, dynamic>),
       );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options);

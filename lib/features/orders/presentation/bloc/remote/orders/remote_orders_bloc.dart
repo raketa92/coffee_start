@@ -80,6 +80,7 @@ class RemoteOrdersBloc extends Bloc<RemoteOrdersEvent, RemoteOrdersState>
             quantity: item.quantity, productGuid: item.product.guid))
         .toList();
     final payload = CreateOrderDto(
+        userGuid: event.checkoutData.userGuid,
         shopGuid: event.checkoutData.shopGuid,
         phone: event.checkoutData.contactInfo.phone,
         address: event.checkoutData.contactInfo.address,

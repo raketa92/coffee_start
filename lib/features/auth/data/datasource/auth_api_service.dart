@@ -27,7 +27,7 @@ abstract class AuthApiService {
   @Headers({
     'Content-Type': 'application/json',
   })
-  Future<HttpResponse<ApiResponse<AuthResponseDto>>> refreshToken(
+  Future<HttpResponse<ApiResponse<TokensDto>>> refreshToken(
       @Header('Authorization') String refreshToken);
 
   @POST('/auth/logout')

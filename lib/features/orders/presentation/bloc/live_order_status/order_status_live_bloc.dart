@@ -47,7 +47,7 @@ class OrderStatusLiveBloc
     OrderStatusLiveConnect event,
     Emitter<OrderStatusLiveState> emit,
   ) async {
-    await _repository.reconnect();
+    await _repository.connect();
   }
 
   Future<void> _onDisconnect(
@@ -124,12 +124,6 @@ class OrderStatusLiveBloc
     }
     if (event.status == SocketConnectionStatus.unauthorized) {
       add(const _OrderStatusLiveRefreshTokenRequested());
-    }
-
-    if ((event.status == SocketConnectionStatus.disconnected ||
-            event.status == SocketConnectionStatus.error) &&
-        state.subscriptions.isNotEmpty) {
-      add(const _OrderStatusLiveReconnectRequested());
     }
 
     emit(state.copyWith(connectionStatus: event.status));

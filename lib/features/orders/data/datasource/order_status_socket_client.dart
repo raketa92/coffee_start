@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:coffee_start/core/constants/constants.dart';
+import 'package:coffee_start/core/resources/data_state.dart';
 import 'package:coffee_start/core/utils/formatters.dart';
 import 'package:coffee_start/features/auth/domain/repository/auth_repository.dart';
 import 'package:coffee_start/features/orders/domain/entities/order_status_live_update.dart';
@@ -18,6 +19,7 @@ class OrderStatusSocketClient {
   final AuthRepository _authRepository;
   final String _baseUrl;
   IO.Socket? _socket;
+  Timer? _reconnectTimer;
 
   final _updatesController =
       StreamController<OrderStatusLiveUpdate>.broadcast();
@@ -27,6 +29,13 @@ class OrderStatusSocketClient {
   final Set<String> _activeSubscriptions = {};
 
   bool _isConnecting = false;
+  bool _shouldReconnect = false;
+  bool _manualDisconnect = false;
+  bool _isDisposed = false;
+  int _reconnectAttempt = 0;
+
+  static const Duration _initialReconnectDelay = Duration(seconds: 1);
+  static const Duration _maxReconnectDelay = Duration(seconds: 30);
 
   Stream<OrderStatusLiveUpdate> get updates => _updatesController.stream;
   Stream<SocketConnectionStatus> get connectionStatus =>
@@ -34,7 +43,13 @@ class OrderStatusSocketClient {
   Stream<String> get errors => _errorsController.stream;
 
   Future<void> connect() async {
-    if (_isConnecting) return;
+    if (_isDisposed || _isConnecting) return;
+    final socket = _socket;
+    if (socket != null && socket.connected) return;
+
+    _shouldReconnect = true;
+    _manualDisconnect = false;
+    _reconnectTimer?.cancel();
     _isConnecting = true;
     _connectionController.add(SocketConnectionStatus.connecting);
 
@@ -70,12 +85,16 @@ class OrderStatusSocketClient {
   }
 
   Future<void> reconnect() async {
+    if (_isDisposed) return;
+    _shouldReconnect = true;
     await disconnect(emitStatus: false);
-    await Future.delayed(const Duration(milliseconds: 300));
     await connect();
   }
 
   Future<void> disconnect({bool emitStatus = true}) async {
+    _shouldReconnect = false;
+    _manualDisconnect = true;
+    _reconnectTimer?.cancel();
     _socket?.disconnect();
     _socket?.dispose();
     _socket = null;
@@ -92,10 +111,11 @@ class OrderStatusSocketClient {
     final added = _activeSubscriptions.add(trimmed);
     final socket = _socket;
     if (socket == null || socket.disconnected) {
+      await connect();
       return;
     }
     if (added) {
-      socket.emit('order_status_live_subscribe', {'orderGuid': orderGuid});
+      socket.emit('order_status_live_subscribe', {'orderGuid': trimmed});
     }
   }
 
@@ -109,24 +129,49 @@ class OrderStatusSocketClient {
     }
 
     try {
-      await _authRepository.refreshToken(refreshToken);
-      return true;
+      final result = await _authRepository.refreshToken(refreshToken);
+      if (result is DataSuccess && result.data != null) {
+        return true;
+      }
+      final message = result.error?.response?.data ?? result.error?.message;
+      _errorsController.add("refreshToken failed: $message");
+      _connectionController.add(SocketConnectionStatus.error);
+      _shouldReconnect = false;
+      _manualDisconnect = true;
+      _reconnectTimer?.cancel();
+      _socket?.disconnect();
+      _socket?.dispose();
+      _socket = null;
+      _isConnecting = false;
+      return false;
     } catch (e) {
       _errorsController.add("refreshToken failed: $e");
       _connectionController.add(SocketConnectionStatus.error);
+      _shouldReconnect = false;
+      _manualDisconnect = true;
+      _reconnectTimer?.cancel();
+      _socket?.disconnect();
+      _socket?.dispose();
+      _socket = null;
+      _isConnecting = false;
       return false;
     }
   }
 
   Future<void> unsubscribe(String orderGuid) async {
-    _activeSubscriptions.remove(orderGuid);
+    final trimmed = orderGuid.trim();
+    _activeSubscriptions.remove(trimmed);
+    if (_activeSubscriptions.isEmpty) {
+      _reconnectTimer?.cancel();
+    }
     final socket = _socket;
     if (socket == null || socket.disconnected) return;
 
-    socket.emit('order_status_live_unsubscribe', {'orderGuid': orderGuid});
+    socket.emit('order_status_live_unsubscribe', {'orderGuid': trimmed});
   }
 
   Future<void> dispose() async {
+    _isDisposed = true;
     await disconnect();
     await _updatesController.close();
     await _errorsController.close();
@@ -139,6 +184,8 @@ class OrderStatusSocketClient {
 
     socket.onConnect((_) {
       _isConnecting = false;
+      _manualDisconnect = false;
+      _reconnectAttempt = 0;
       _connectionController.add(SocketConnectionStatus.connected);
       debugPrint(
           'Socket connected, replaying ${_activeSubscriptions.length} subscriptions');
@@ -148,6 +195,7 @@ class OrderStatusSocketClient {
     socket.onDisconnect((_) {
       _isConnecting = false;
       _connectionController.add(SocketConnectionStatus.disconnected);
+      _scheduleReconnect();
     });
 
     socket.onConnectError((err) {
@@ -223,7 +271,51 @@ class OrderStatusSocketClient {
       _connectionController.add(SocketConnectionStatus.unauthorized);
     } else {
       _connectionController.add(SocketConnectionStatus.error);
+      _scheduleReconnect();
     }
+  }
+
+  void _scheduleReconnect() {
+    if (_isDisposed ||
+        _manualDisconnect ||
+        !_shouldReconnect ||
+        _isConnecting ||
+        _activeSubscriptions.isEmpty ||
+        _reconnectTimer?.isActive == true) {
+      return;
+    }
+
+    final delay = _nextReconnectDelay();
+    _connectionController.add(SocketConnectionStatus.reconnecting);
+    if (kDebugMode) {
+      debugPrint(
+          'Socket reconnect scheduled in ${delay.inMilliseconds}ms '
+          '(attempt $_reconnectAttempt)');
+    }
+    _reconnectTimer = Timer(delay, () async {
+      if (_isDisposed || _manualDisconnect || !_shouldReconnect) return;
+      try {
+        await reconnect();
+      } catch (e) {
+        _errorsController.add("reconnect failed: $e");
+        _scheduleReconnect();
+      }
+    });
+  }
+
+  Duration _nextReconnectDelay() {
+    final cappedAttempt = _reconnectAttempt.clamp(0, 5).toInt();
+    final multiplier = 1 << cappedAttempt;
+    _reconnectAttempt++;
+    final milliseconds = _initialReconnectDelay.inMilliseconds * multiplier;
+    return Duration(
+      milliseconds: milliseconds
+          .clamp(
+            _initialReconnectDelay.inMilliseconds,
+            _maxReconnectDelay.inMilliseconds,
+          )
+          .toInt(),
+    );
   }
 
   _Payload? _mapPayload(dynamic data) {

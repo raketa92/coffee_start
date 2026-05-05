@@ -97,6 +97,7 @@ class AuthBloc extends HydratedBloc<AuthEvent, AuthState> {
         print(dataState.error?.response?.data['message']);
         if (dataState.error?.response?.data['message'] == 'User not verified') {
           emit(const AuthState.unverified());
+          return;
         }
         emit(AuthState.error(
             dataState.error?.response?.data['message'] ?? 'Sign in Failed'));

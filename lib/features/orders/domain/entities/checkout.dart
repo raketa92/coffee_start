@@ -94,6 +94,7 @@ class OrderItemsInfo {
 
 class CheckoutData {
   String shopGuid;
+  String? userGuid;
   ContactInfo contactInfo;
   PaymentInfo paymentInfo;
   OrderItemsInfo orderItemsInfo;
@@ -102,11 +103,13 @@ class CheckoutData {
       {required this.shopGuid,
       required this.contactInfo,
       required this.paymentInfo,
-      required this.orderItemsInfo});
+      required this.orderItemsInfo,
+      this.userGuid});
 
   factory CheckoutData.fromJson(Map<String, dynamic> json) {
     return CheckoutData(
       shopGuid: json['shopGuid'],
+      userGuid: json['userGuid'],
       contactInfo: ContactInfo.fromJson(json['contactInfo'] ?? {}),
       paymentInfo: PaymentInfo.fromJson(json['paymentInfo'] ?? {}),
       orderItemsInfo: OrderItemsInfo.fromJson(json['orderItemsInfo'] ?? {}),
@@ -116,6 +119,7 @@ class CheckoutData {
   Map<String, dynamic> toJson() {
     return {
       'shopGuid': shopGuid,
+      'userGuid': userGuid,
       'contactInfo': contactInfo.toJson(),
       'paymentInfo': paymentInfo.toJson(),
       'orderItemsInfo': orderItemsInfo.toJson(),
@@ -124,12 +128,14 @@ class CheckoutData {
 
   CheckoutData copyWith({
     String? shopGuid,
+    String? userGuid,
     ContactInfo? contactInfo,
     PaymentInfo? paymentInfo,
     OrderItemsInfo? orderItemsInfo,
   }) {
     return CheckoutData(
       shopGuid: shopGuid ?? this.shopGuid,
+      userGuid: userGuid ?? this.userGuid,
       contactInfo: contactInfo ?? this.contactInfo,
       paymentInfo: paymentInfo ?? this.paymentInfo,
       orderItemsInfo: orderItemsInfo ?? this.orderItemsInfo,

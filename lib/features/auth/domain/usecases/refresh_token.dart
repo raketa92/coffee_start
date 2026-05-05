@@ -3,13 +3,12 @@ import 'package:coffee_start/core/usecases/usecase.dart';
 import 'package:coffee_start/features/auth/data/datasource/dto/auth.dart';
 import 'package:coffee_start/features/auth/domain/repository/auth_repository.dart';
 
-class RefreshTokenUseCase
-    implements UseCase<DataState<AuthResponseDto>, String> {
+class RefreshTokenUseCase implements UseCase<DataState<TokensDto>, String> {
   final AuthRepository _authRepository;
   RefreshTokenUseCase(this._authRepository);
 
   @override
-  Future<DataState<AuthResponseDto>> call({String? params}) {
+  Future<DataState<TokensDto>> call({String? params}) {
     if (params == null) {
       throw ArgumentError('params cannot be null');
     }

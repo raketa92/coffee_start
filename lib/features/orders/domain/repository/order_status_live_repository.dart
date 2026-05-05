@@ -3,6 +3,7 @@ import 'package:coffee_start/features/orders/domain/entities/order_status_live_u
 enum SocketConnectionStatus {
   disconnected,
   connecting,
+  reconnecting,
   connected,
   unauthorized,
   error,

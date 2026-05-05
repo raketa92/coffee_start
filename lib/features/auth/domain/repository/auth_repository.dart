@@ -14,7 +14,7 @@ abstract class AuthRepository {
   Future<Either<Failure, MessageResponse>> verifyChangeEmail(
       ChangeEmailOtpDto dto);
   Future<DataState<AuthResponseDto>> requestOtp(RequestOtpDto requestOtpDto);
-  Future<DataState<AuthResponseDto>> refreshToken(String refreshToken);
+  Future<DataState<TokensDto>> refreshToken(String refreshToken);
   Future<DataState<void>> logout();
   Future<void> saveTokens(TokensDto tokens);
   Future<void> saveAccessToken(String accessToken);

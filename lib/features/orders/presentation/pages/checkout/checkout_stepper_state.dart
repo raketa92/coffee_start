@@ -1,3 +1,4 @@
+import 'package:coffee_start/features/auth/presentation/bloc/remote/auth/auth_bloc.dart';
 import 'package:coffee_start/features/cart/domain/entities/cart_item.dart';
 import 'package:coffee_start/features/cart/domain/usecases/cart_params.dart';
 import 'package:coffee_start/features/cart/presentation/bloc/local/cart_items/cart_items_local_bloc.dart';
@@ -72,10 +73,17 @@ class _CheckoutStepperViewState extends State<CheckoutStepperView> {
                 if (state is LocalCheckoutLoaded) {
                   final orderBloc = context.read<RemoteOrdersBloc>();
                   final checkoutBloc = context.read<LocalCheckoutBloc>();
+                  final authState = context.read<AuthBloc>().state;
+
+                  final userGuid = authState.maybeWhen(
+                    authenticated: (user) => user.guid,
+                    orElse: () => null,
+                  );
                   final checkoutData = state.checkoutData;
+                  final data = checkoutData.copyWith(userGuid: userGuid);
                   final currentStep = state.currentStep;
-                  return _buildStepper(currentStep, checkoutBloc, state,
-                      checkoutData, orderBloc);
+                  return _buildStepper(
+                      currentStep, checkoutBloc, state, data, orderBloc);
                 }
                 return Container();
               },

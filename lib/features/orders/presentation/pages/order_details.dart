@@ -6,7 +6,6 @@ import 'package:coffee_start/core/widgets/cart_product_list.dart';
 import 'package:coffee_start/features/orders/domain/entities/order.dart';
 import 'package:coffee_start/features/orders/presentation/bloc/live_order_status/order_status_live_bloc.dart';
 import 'package:coffee_start/features/orders/presentation/bloc/remote/orders/remote_orders_bloc.dart';
-import 'package:coffee_start/features/orders/presentation/widgets/order_status_live_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -20,16 +19,23 @@ class OrderDetails extends StatefulWidget {
   State<OrderDetails> createState() => _OrderDetailsState();
 }
 
-class _OrderDetailsState extends State<OrderDetails> with TickerProviderStateMixin {
+class _OrderDetailsState extends State<OrderDetails>
+    with TickerProviderStateMixin {
   late OrderEntity order;
   late OrderStatuses orderStatus;
 
   OrderStatusLiveBloc? _liveBloc;
+  bool _didSubscribe = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _liveBloc ??= context.read<OrderStatusLiveBloc>();
+    final liveBloc = _liveBloc ?? context.read<OrderStatusLiveBloc>();
+    _liveBloc = liveBloc;
+    if (!_didSubscribe) {
+      liveBloc.add(OrderStatusLiveSubscribe(order.guid));
+      _didSubscribe = true;
+    }
   }
 
   @override
@@ -37,7 +43,6 @@ class _OrderDetailsState extends State<OrderDetails> with TickerProviderStateMix
     super.initState();
     order = widget.order;
     orderStatus = widget.order.status;
-    _liveBloc?.add(OrderStatusLiveSubscribe(order.guid));
   }
 
   @override
@@ -76,7 +81,8 @@ class _OrderDetailsState extends State<OrderDetails> with TickerProviderStateMix
               const SizedBox(height: 10),
               const Text(
                 'This action cannot be undone.',
-                style: TextStyle(color: Colors.black54, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                    color: Colors.black54, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 16),
               Row(
@@ -93,14 +99,16 @@ class _OrderDetailsState extends State<OrderDetails> with TickerProviderStateMix
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFEF4444),
                         foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12)),
                       ),
                       onPressed: () {
                         Navigator.pop(ctx);
                         // TODO: call cancel API
                         // context.read<RemoteOrdersBloc>().add(CancelOrder(order.guid));
                       },
-                      child: const Text('Cancel', style: TextStyle(fontWeight: FontWeight.w900)),
+                      child: const Text('Cancel',
+                          style: TextStyle(fontWeight: FontWeight.w900)),
                     ),
                   ),
                 ],
@@ -124,15 +132,16 @@ class _OrderDetailsState extends State<OrderDetails> with TickerProviderStateMix
     return Scaffold(
       backgroundColor: const Color(0xFFF5F6F8),
       appBar: AppBar(
-        title: const Text('Order Details', style: TextStyle(fontWeight: FontWeight.w800)),
+        title: const Text('Order Details',
+            style: TextStyle(fontWeight: FontWeight.w800)),
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context, true),
         ),
       ),
-      bottomNavigationBar: _isCancelable ? _BottomCancelBar(onCancel: _onCancelOrder) : null,
-
+      bottomNavigationBar:
+          _isCancelable ? _BottomCancelBar(onCancel: _onCancelOrder) : null,
       body: BlocListener<OrderStatusLiveBloc, OrderStatusLiveState>(
         listenWhen: (previous, current) {
           final prev = previous.statuses[order.guid];
@@ -182,11 +191,11 @@ class _OrderDetailsState extends State<OrderDetails> with TickerProviderStateMix
                                   ),
                                 ),
                                 const SizedBox(width: 10),
-                                _StatusPill(text: statusText, color: statusColor),
+                                _StatusPill(
+                                    text: statusText, color: statusColor),
                               ],
                             ),
                             const SizedBox(height: 10),
-
                             Row(
                               children: [
                                 CircleAvatar(
@@ -215,9 +224,7 @@ class _OrderDetailsState extends State<OrderDetails> with TickerProviderStateMix
                                 ),
                               ],
                             ),
-
                             const SizedBox(height: 10),
-
                             _MetaRow(
                               icon: Icons.calendar_today,
                               label: 'Order date',
@@ -227,39 +234,41 @@ class _OrderDetailsState extends State<OrderDetails> with TickerProviderStateMix
                             _MetaRow(
                               icon: Icons.schedule,
                               label: 'Delivery window',
-                              value: order.deliveryTime.isEmpty ? '—' : order.deliveryTime,
+                              value: order.deliveryTime.isEmpty
+                                  ? '—'
+                                  : order.deliveryTime,
                             ),
                             const SizedBox(height: 6),
                             _MetaRow(
                               icon: Icons.payments,
                               label: 'Total',
-                              value: '${order.totalPrice.toStringAsFixed(2)} TMT',
-                              valueStyle: const TextStyle(fontWeight: FontWeight.w900),
+                              value:
+                                  '${order.totalPrice.toStringAsFixed(2)} TMT',
+                              valueStyle:
+                                  const TextStyle(fontWeight: FontWeight.w900),
                             ),
-
                             const SizedBox(height: 12),
-
-                            _OrderProgressMini(status: orderStatus, activeColor: statusColor),
+                            _OrderProgressMini(
+                                status: orderStatus, activeColor: statusColor),
                           ],
                         ),
                       ),
-
                       const SizedBox(height: 12),
-
                       const Padding(
                         padding: EdgeInsets.symmetric(horizontal: 4),
                         child: Text(
                           'Order Items',
-                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900),
+                          style: TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.w900),
                         ),
                       ),
                       const SizedBox(height: 8),
-
                       _Card(
                         padding: const EdgeInsets.all(10),
                         child: SizedBox(
                           height: 320,
-                          child: CartProductList(products: widget.order.products),
+                          child:
+                              CartProductList(products: widget.order.products),
                         ),
                       ),
                     ],
@@ -340,7 +349,8 @@ class _BottomCancelBar extends StatelessWidget {
               backgroundColor: const Color(0xFFEF4444),
               foregroundColor: Colors.white,
               elevation: 0,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14)),
             ),
             onPressed: onCancel,
             icon: const Icon(Icons.cancel_outlined),
