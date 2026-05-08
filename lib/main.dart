@@ -23,7 +23,8 @@ void main() async {
   await initializeDependencies();
 
   final prefs = await SharedPreferences.getInstance();
-  final bool isFirstTime = prefs.getBool(firstTimeKey) ?? true;
+  final bool isFirstTime = true;
+  // final bool isFirstTime = prefs.getBool(firstTimeKey) ?? true;
   final bool isGuest = prefs.getBool(isGuestKey) ?? false;
   final bool isLoggedIn = prefs.getBool(loggedInKey) ?? false;
 
