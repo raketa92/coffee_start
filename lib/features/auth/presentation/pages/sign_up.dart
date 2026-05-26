@@ -87,50 +87,46 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Sign Up'),
-      ),
+      // appBar: AppBar(),
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
-          state.maybeWhen(
-              loading: () {
-                setState(() {
-                  isLoading = true;
-                  errorMessage = '';
-                });
-              },
-              registered: (user) {
-                setState(() {
-                  isLoading = false;
-                });
-                Navigator.pushNamed(context, otpRoute, arguments: user.phone);
-              },
-              orElse: () {},
-              error: (error) {
-                setState(() {
-                  isLoading = false;
-                  errorMessage = error;
-                });
+          state.maybeWhen(loading: () {
+            setState(() {
+              isLoading = true;
+              errorMessage = '';
+            });
+          }, registered: (user) {
+            setState(() {
+              isLoading = false;
+            });
+            Navigator.pushNamed(context, otpRoute, arguments: user.phone);
+          }, orElse: () {
+            setState(() {
+              isLoading = false;
+            });
+            Navigator.pushNamed(context, otpRoute, arguments: 'user.phone');
+          }, error: (error) {
+            setState(() {
+              isLoading = false;
+              errorMessage = error;
+              setState(() {
+                isLoading = false;
               });
+              Navigator.pushNamed(context, otpRoute, arguments: 'user.phone');
+            });
+          });
         },
         child: Column(
           children: [
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.only(top: 70, left: 30, right: 30),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        alignment: Alignment.center,
-                        height: 250,
-                        child: Image.asset('assets/images/coffee-cup.png'),
-                      ),
-                      const SizedBox(
-                        height: 16,
-                      ),
                       _title(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 240),
                       Form(
                         key: _formKey,
                         child: Column(
@@ -204,7 +200,7 @@ class _SignUpPageState extends State<SignUpPage> {
                               autovalidateMode:
                                   AutovalidateMode.onUserInteraction,
                             ),
-                            const SizedBox(height: 40),
+                            const SizedBox(height: 25),
                             if (errorMessage.isNotEmpty)
                               Padding(
                                 padding: const EdgeInsets.only(top: 8.0),
@@ -213,19 +209,52 @@ class _SignUpPageState extends State<SignUpPage> {
                                   style: const TextStyle(color: Colors.red),
                                 ),
                               ),
-                            const SizedBox(height: 40),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'By signing up, you agree to',
+                                  textAlign: TextAlign.right,
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                        context, forgotPasswordRoute);
+                                  },
+                                  child: const Text(
+                                    'Terms & Privacy.',
+                                    textAlign: TextAlign.right,
+                                    style: TextStyle(
+                                      color: Color.fromARGB(177, 34, 206, 62),
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 15),
                             isLoading
                                 ? const CircularProgressIndicator()
                                 : SizedBox(
                                     width: double.infinity,
                                     height: 50,
                                     child: ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                          elevation: 3,
+                                          shadowColor: const Color(0xFF66C475)
+                                              .withValues(alpha: 0.4),
+                                          backgroundColor:
+                                              const Color(0xFF66C475),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(14),
+                                          )),
                                       onPressed: () {
                                         final authBloc =
                                             context.read<AuthBloc>();
                                         _signUp(authBloc);
                                       },
-                                      child: const Text('Sign Up'),
+                                      child: const Text('SIGN UP'),
                                     ),
                                   ),
                           ],
@@ -246,12 +275,23 @@ class _SignUpPageState extends State<SignUpPage> {
 
   _title() {
     return const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Create new account',
+          'Create Account',
           style: TextStyle(
-            fontSize: 30,
+            fontSize: 28,
             fontWeight: FontWeight.bold,
+            color: Colors.black87,
+          ),
+        ),
+        SizedBox(
+          height: 10,
+        ),
+        Text(
+          'Join Coffee Club for personalized brews.',
+          style: TextStyle(
+            fontSize: 14,
             color: Colors.black87,
           ),
         ),
@@ -271,10 +311,8 @@ class _SignUpPageState extends State<SignUpPage> {
           onTap: () {
             Navigator.pushNamed(context, signInRoute);
           },
-          child: const Text(
-            'Sign in',
-            style: TextStyle(color: Colors.red),
-          ),
+          child:
+              const Text('Sign in', style: TextStyle(color: Color(0xFF66C475))),
         )
       ],
     );

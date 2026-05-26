@@ -82,11 +82,11 @@ class _OtpPageState extends State<OtpPage> {
       String otp = _controllers.map((e) => e.text).join();
       print('Entered OTP: $otp');
 
-      final verifyOtpDto = VerifyOtpDto(
-        phone: widget.userPhone,
-        otp: otp,
-      );
-      authBloc.add(AuthEvent.verifyOtp(verifyOtpDto));
+      // final verifyOtpDto = VerifyOtpDto(
+      //   phone: widget.userPhone,
+      //   otp: otp,
+      // );
+      // authBloc.add(AuthEvent.verifyOtp(verifyOtpDto));
     }
   }
 
@@ -120,9 +120,6 @@ class _OtpPageState extends State<OtpPage> {
 
   Widget _buildOtpPage() {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('OTP Verification'),
-      ),
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           state.maybeWhen(
@@ -139,32 +136,24 @@ class _OtpPageState extends State<OtpPage> {
         },
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.only(top: 70, left: 30, right: 30),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 90),
                 const Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Center(
-                      child: Icon(
-                        Icons.verified_user,
-                        size: 100,
-                        color: Colors.blueGrey,
-                      ),
-                    ),
-                    SizedBox(height: 10),
                     Text("OTP Verification",
                         style: TextStyle(
                             fontSize: 24, fontWeight: FontWeight.bold)),
                   ],
                 ),
-                const SizedBox(height: 90),
-                const Text(
-                  'Enter the OTP sent to your phone',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                const SizedBox(height: 10),
+                Text(
+                  'Enter the 4-digit code sent to ${widget.userPhone}',
+                  style: const TextStyle(fontSize: 14),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 220),
                 Form(
                   key: _otpFormKey,
                   child: Row(
@@ -236,10 +225,11 @@ class _OtpPageState extends State<OtpPage> {
       required int index}) {
     return StatefulBuilder(
       builder: (context, setState) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: SizedBox(
-            width: 50,
+        return SizedBox(
+          width: 50,
+          height: 60,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
             child: TextFormField(
               controller: controller,
               focusNode: focusNode,

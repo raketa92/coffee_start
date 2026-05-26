@@ -95,9 +95,6 @@ class _SignInPageState extends State<SignInPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Sign In'),
-      ),
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           state.maybeWhen(
@@ -135,17 +132,12 @@ class _SignInPageState extends State<SignInPage> {
               child: SingleChildScrollView(
                 child: Padding(
                   padding:
-                      const EdgeInsets.symmetric(vertical: 50, horizontal: 30),
+                      const EdgeInsets.symmetric(vertical: 90, horizontal: 30),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        alignment: Alignment.center,
-                        height: 250,
-                        child: Image.asset('assets/images/coffee-cup.png'),
-                      ),
-                      const SizedBox(height: 16),
                       _title(),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 260),
                       Form(
                         key: _formKey,
                         child: Column(
@@ -187,7 +179,7 @@ class _SignInPageState extends State<SignInPage> {
                               controller: phoneController,
                               focusNode: phoneFocusNode,
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 8),
                             TextFormField(
                               controller: passwordController,
                               focusNode: passwordFocusNode,
@@ -211,6 +203,26 @@ class _SignInPageState extends State<SignInPage> {
                                   style: const TextStyle(color: Colors.red),
                                 ),
                               ),
+                            const SizedBox(height: 6),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                GestureDetector(
+                                  onTap: () {
+                                    Navigator.pushNamed(
+                                        context, forgotPasswordRoute);
+                                  },
+                                  child: const Text(
+                                    'Forgot Password?',
+                                    textAlign: TextAlign.right,
+                                    style: TextStyle(
+                                      color: Color.fromARGB(177, 34, 206, 62),
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
                             const SizedBox(height: 40),
                             isLoading
                                 ? const CircularProgressIndicator()
@@ -218,28 +230,24 @@ class _SignInPageState extends State<SignInPage> {
                                     width: double.infinity,
                                     height: 50,
                                     child: ElevatedButton(
+                                      style: ElevatedButton.styleFrom(
+                                          elevation: 3,
+                                          shadowColor: const Color(0xFF66C475)
+                                              .withValues(alpha: 0.4),
+                                          backgroundColor:
+                                              const Color(0xFF66C475),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(14),
+                                          )),
                                       onPressed: () {
                                         final authBloc =
                                             context.read<AuthBloc>();
                                         _signIn(authBloc);
                                       },
-                                      child: const Text('Sign In'),
+                                      child: const Text('SIGN IN'),
                                     ),
                                   ),
-                            const SizedBox(height: 16),
-                            GestureDetector(
-                              onTap: () {
-                                Navigator.pushNamed(
-                                    context, forgotPasswordRoute);
-                              },
-                              child: const Text(
-                                'Forgot Password?',
-                                style: TextStyle(
-                                  color: Colors.blue,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            ),
                           ],
                         ),
                       ),
@@ -249,7 +257,7 @@ class _SignInPageState extends State<SignInPage> {
               ),
             ),
             _footer(),
-            const SizedBox(height: 16),
+            const SizedBox(height: 20),
           ],
         ),
       ),
@@ -258,19 +266,23 @@ class _SignInPageState extends State<SignInPage> {
 
   Widget _title() {
     return const Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Welcome back',
           style: TextStyle(
-            fontSize: 30,
+            fontSize: 28,
             fontWeight: FontWeight.bold,
             color: Colors.black87,
           ),
         ),
+        SizedBox(
+          height: 10,
+        ),
         Text(
-          'Login to your account',
+          'Sign in to continue your coffee ritual.',
           style: TextStyle(
-            fontSize: 18,
+            fontSize: 14,
             color: Colors.black87,
           ),
         ),
@@ -282,7 +294,7 @@ class _SignInPageState extends State<SignInPage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text('Don\'t have an account?'),
+        const Text('No account?'),
         const SizedBox(
           width: 4,
         ),
@@ -292,7 +304,7 @@ class _SignInPageState extends State<SignInPage> {
           },
           child: const Text(
             'Sign up',
-            style: TextStyle(color: Colors.red),
+            style: TextStyle(color: Color(0xFF66C475)),
           ),
         )
       ],
